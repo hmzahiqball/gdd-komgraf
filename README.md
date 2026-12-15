@@ -17,7 +17,7 @@ Dalam **Lorong Senja**, seorang mahasiswa tertinggal seorang diri di gedung juru
 
 | Nama Lengkap | NIM | GitHub | Peran & Tanggung Jawab Utama |
 | :--- | :--- | :--- | :--- |
-| **Hilmi Kautsar** | 251511041 | [`@HilLDesse`](https://github.com/HilLDesse) | **Peran 1:** Desain level *indoor* & pencahayaan senja (Modul 1), denah GDD, video demo UAS, serta 5 aset Python perabot kelas (`H-01` s.d. `H-05`). |
+| **Hilmi Kautsar** | 251511041 | [`@HilLDesse`](https://github.com/HilLDesse) | **Peran 1:** Desain level *indoor* & pencahayaan senja (Modul 1), denah GDD, video Demo UAS, serta 5 aset Python perabot kelas (`H-01` s.d. `H-05`). |
 | **Putra Suyapratama** | 251511056 | [`@hmzahiqball`](https://github.com/hmzahiqball) | **Peran 2:** Gerak & kamera *first-person* (Modul 2), interaksi `RayCast3D` & teka-teki kunci/panel (Modul 3), arsitektur & integrasi GitHub, serta 5 aset Python objek interaktif (`P-01` s.d. `P-05`). |
 | **Muhammad Rafi Ardiyansyah** | 251511051 | [`@Rafreaakk`](https://github.com/Rafreaakk) | **Peran 3:** UI/HUD, timer senja & *game over* penunggu, audio 3 permukaan (Modul 4), uji main & revisi (Modul 5), dokumen akhir PDF, serta 5 aset Python penanda ruang (`R-01` s.d. `R-05`). |
 
