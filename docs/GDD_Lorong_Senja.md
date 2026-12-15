@@ -1,0 +1,242 @@
+# Dokumen Desain Permainan 3D — Lorong Senja
+
+> Dokumen ini merupakan draf GDD Tim **Not’Okeh** dengan **seluruh bagian Putra Suyapratama (Peran 2)** sudah terisi lengkap. Bagian milik **Hilmi (Peran 1)** dan **Rafi (Peran 3)** tetap dipertahankan dalam bentuk kerangka template agar masing-masing anggota dapat mengisinya dan melakukan commit dari akun GitHub sendiri sebelum pengumpulan GDD paling lambat **16 Desember 2026**. Bagian hasil uji aktual dan revisi akan diperbarui setelah prototipe dapat dimainkan.
+
+---
+
+## Identitas Proyek
+
+| Butir | Isian tim |
+| :--- | :--- |
+| **Judul permainan** | Lorong Senja |
+| **Tim dan kelas** | Not’Okeh, 2B, Semester 3 |
+| **Versi dan tanggal** | Versi 1, 14 Desember 2026 |
+| **Mesin dan platform** | Godot 4.3 .NET (C#), PC (Windows) dengan papan ketik dan tetikus |
+| **Repositori GitHub tim** | https://github.com/hmzahiqball/gdd-komgraf |
+
+---
+
+## Konsep Permainan
+
+Dalam **Lorong Senja**, seorang mahasiswa tertinggal seorang diri di gedung jurusan yang telah terkunci menjelang malam. Sebelum waktu senja habis dan makhluk penunggu jurusan muncul dalam kegelapan, pemain harus menyusuri lorong ruang kelas bernomor untuk mencari kunci ruangan serta kartu akses pembuka pintu keluar utama.
+
+| Butir | Isian tim |
+| :--- | :--- |
+| **Premis** | Seorang mahasiswa yang terkunci di gedung jurusan harus menemukan kunci ruangan dan kartu akses pintu keluar sebelum waktu senja habis dan tertangkap oleh makhluk penunggu gedung. |
+| **Genre dan pemain** | Eksplorasi teka-teki horor ringan orang pertama (*First-Person Escape Room*) untuk mahasiswa dan penikmat game horor semi-misteri, durasi 5–10 menit per sesi. |
+| **Alur inti** | Telusuri lorong kelas bernomor sambil memantau sisa waktu senja → amati sorot cahaya & petunjuk → ambil kunci/kartu akses (`E`) → buka ruangan berikutnya menuju gerbang keluar. |
+| **Kondisi selesai** | **Menang:** Kartu/Kunci akses utama digunakan pada panel pintu lobi dan pemain keluar sebelum waktu habis. **Gagal (*Game Over*):** Waktu senja habis (malam tiba) sehingga pemain tertangkap makhluk penunggu; pemain dapat menekan **Coba Lagi** untuk mengulang sesi permainan. |
+| **Ruang lingkup** | **Fitur inti versi 1:** Taman masuk gedung (pembuka), stage utama *indoor* (lorong jurusan, ruang kelas bernomor, ruang staf/arsip, lobi keluar), timer waktu senja, sekuens *game over* penunggu, `RayCast3D`, dan audio langkah 3 permukaan. **Fitur ditunda:** Tata ruang kelas acak (*procedural*) dan Penunggu (Monster) AI pengejar bebas di sepanjang permainan. |
+
+---
+
+## Pembagian Kerja · 1–3 Mahasiswa
+
+| Nama lengkap / NIM | Akun GitHub | Tanggung jawab | Hasil |
+| :--- | :--- | :--- | :--- |
+| Hilmi Kautsar / 251511041 | `HilLDesse` | Desain level *indoor* & pencahayaan senja (Modul 1), pemodelan 5 aset Python, serta dokumentasi denah dan video demo. | Scene taman & gedung jurusan (`level_utama.tscn`), tata cahaya, denah level, 5 berkas `.py`/`.glb` perabot kelas, dan video demo. |
+| Muhammad Rafi Ardiyansyah / 251511051 | `Rafreaakk` | Pemrograman UI/HUD, timer senja & *game over* penunggu, audio 3 permukaan (Modul 4), uji main (Modul 5), serta pemodelan 5 aset Python. | Scene menu/HUD, skrip timer & sekuens *game over*, sistem audio langkah & latar, 5 berkas `.py`/`.glb` penanda ruang, serta laporan uji & README. |
+| **Putra Suyapratama / 251511056** | `hmzahiqball` | Pemrograman gerak & kamera (Modul 2), interaksi `RayCast3D` & teka-teki kunci (Modul 3), pemodelan 5 aset Python, serta integrasi repositori. | Skrip pemain & kamera (`Player`), sistem interaksi kunci/kartu akses & pintu bernomor, 5 berkas `.py`/`.glb` objek interaktif, dan paket kode. |
+
+---
+
+## Level dan Transisi Layar
+
+### Perjalanan Pemain *(Diisi Hilmi)*
+
+| Level dan lokasi | Tujuan pemain | Tantangan baru | Syarat lanjut / akhir |
+| :--- | :--- | :--- | :--- |
+| [1 · lokasi — Diisi Hilmi] | [Tujuan] | [Rintangan atau mekanik] | [Pemicu → tujuan berikut] |
+| [2 · lokasi — Diisi Hilmi] | [Tujuan] | [Perubahan dari level 1] | [Pemicu → tujuan berikut] |
+
+### Perpindahan Layar *(Diisi Rafi)*
+
+| Layar awal | Aksi / kondisi | Layar tujuan dan umpan balik |
+| :--- | :--- | :--- |
+| Menu utama | Pilih Tombol Mulai | Masuk ke Level 1 (Taman Masuk Gedung) |
+| [Saat bermain — Diisi Rafi] | [Jeda, lalu lanjutkan] | [Menu jeda → kembali ke level aktif] |
+| [Level 1 — Diisi Rafi] | [Syarat level terpenuhi] | [Level 2 dan penanda tujuan] |
+| [Level terakhir — Diisi Rafi] | [Tujuan akhir tercapai] | [Layar akhir; aksi Main Lagi] |
+
+### Prinsip Desain, Sketsa, dan Jadwal *(Diisi Rafi)*
+
+| Butir | Isian tim |
+| :--- | :--- |
+| **Prinsip desain** | [Diisi Rafi — Pengalaman yang dituju dan keputusan desain untuk mencapainya] |
+| **Sketsa antarmuka** | [Diisi Rafi — Tempel rancangan HUD atau menu dan beri label pada informasi penting.] |
+| **Jadwal tim** | [Diisi Rafi — Tanggal prototipe, integrasi, uji dan revisi. Kumpulkan permainan final dan berkas UAS pada 2 Januari 2027 pukul 20.00 WIB.] |
+
+---
+
+## Dunia, Rute, dan Gerak
+
+### Modul 1 · Lingkungan 3D *(Diisi Hilmi)*
+
+| Butir | Isian tim |
+| :--- | :--- |
+| **Tema dan suasana** | [Diisi Hilmi — Lokasi, waktu, palet warna dan sumber cahaya] |
+| **Denah level** | [Diisi Hilmi — Gambar denah stage utama indoor. Tandai pintu masuk, hubungan antarruang, objek interaktif dan lokasi tujuan.] |
+| **Komposisi rute** | [Diisi Hilmi — Sebutkan penanda arah, letak objek dan batas yang memiliki tumbukan.] |
+| **Uji jarak pandang** | [Diisi Hilmi — Dari ambang pintu, apa yang terlihat oleh pemain? Ubah letak objek atau arah cahaya, lalu bandingkan.] |
+| **Bukti visual** | [Diisi Hilmi — Tempel dua gambar atau tautannya, sebelum dan sesudah dari sudut yang sama.] |
+
+### Modul 2 · Gerak dan Kamera *(Bagian Putra — Terisi)*
+
+**Patokan uji gerak:** Pemain dapat menyusuri lorong sempit dan celah antarmeja kelas tanpa tersangkut, berhenti tepat di depan nomor pintu atau meja objek tanpa terlewat, serta membidik objek kecil (kunci/kartu akses) secara akurat.
+
+| Butir | Isian tim |
+| :--- | :--- |
+| **Kontrol** | - **`W` / `A` / `S` / `D`** atau **Tombol Panah**: Berjalan maju, kiri, mundur, dan kanan menggunakan `CharacterBody3D`.<br>- **`Shift` (tahan)**: Berlari (*sprint*) untuk berpindah cepat antarruangan saat waktu senja menipis.<br>- **`Spasi`**: Melompat terbatas (*jump*) untuk melewati undakan rendah atau ambang pintu.<br>- **Tetikus (*Mouse*)**: Menggerakkan arah pandang kamera secara bebas (*first-person look*).<br>- **`E`**: Berinteraksi dengan objek yang dibidik titik tengah layar (terhubung ke Modul 3).<br>- **`Esc`**: Membuka/menutup Menu Jeda serta mengganti mode kursor (`Captured` ↔ `Visible`). |
+| **Sudut pandang** | - **Posisi kamera**: Kamera orang pertama (`Camera3D`) dipasang pada node `Head` pada ketinggian mata `1,65 m` dari lantai dengan *Field of View* (FOV) `75°` agar ruang kelas terasa proporsional.<br>- **Sensitivitas**: Rancangan awal `0,0025 rad/piksel` sehingga pemain mudah menoleh di tikungan lorong sekaligus presisi saat membidik objek kecil.<br>- **Batas menengadah/menunduk (*pitch clamp*)**: Dibatasi `−85°` hingga `+85°` agar kamera tidak berputar terbalik (*camera flip*) saat memeriksa lantai atau langit-langit.<br>- **Batas area & jalur sempit**: Kapsul tumbukan pemain (`CollisionShape3D`) berukuran radius `0,3 m` dan tinggi `1,8 m` agar leluasa melewati kusen pintu (lebar ≥ `1,0 m`) dan lorong antarmeja tanpa tersangkut, sementara seluruh dinding gedung, pintu terkunci, dan pagar taman diberi `StaticBody3D`. |
+| **Percobaan gerak** | **Rencana rute uji:** Mulai dari pintu masuk gedung → menyusuri lorong kelas bernomor → berbelok masuk melalui pintu ruang kelas dan celah meja → berhenti di depan meja lampu/kunci → berlari kembali menuju pintu lobi keluar.<br>**Skenario perbandingan:** Menguji kecepatan jalan `3,5 m/detik` vs `4,5 m/detik` dan kecepatan lari `6,5 m/detik` vs `7,5 m/detik`, kecepatan lompat vertikal `4,5 m/detik` (gravitasi `9,8 m/detik²`), serta kestabilan menoleh saat berbelok cepat.<br>*(Catatan: Data hasil pengukuran waktu tempuh dan observasi aktual akan ditambahkan setelah integrasi prototipe Modul 1 dan Modul 2.)* |
+| **Keputusan** | **Nilai pilihan rancangan awal:**<br>- Kecepatan jalan **`4,0 m/detik`**: Cukup terkendali agar pemain sempat membaca papan nomor kelas, mengamati sorot cahaya petunjuk, dan berhenti tepat di depan meja objek tanpa terlewat.<br>- Kecepatan lari **`6,8 m/detik`**: Memberi rasa mendesak untuk kembali ke lobi saat timer senja mendekati `00:00` tanpa membuat kontrol terasa licin di tikungan.<br>- Kecepatan lompat **`4,5 m/detik`**, sensitivitas **`0,0025 rad/piksel`**, batas *pitch* **`±85°`**.<br>**Masalah gerak yang diantisipasi:** Potensi tersangkut (*snagging*) pada sudut kolisi meja kelas atau undakan tangga taman; akan diverifikasi ulang menggunakan `floor_max_angle` dan penyesuaian *collider* saat prototipe level *indoor* selesai. |
+
+---
+
+## Interaksi dan Suara
+
+### Modul 3 · Interaksi dan Umpan Balik *(Bagian Putra — Terisi)*
+
+Deteksi interaksi menggunakan `RayCast3D` yang terpasang di pusat `Camera3D` menghadap lurus ke titik bidik (*crosshair*) dengan jarak efektif **`2,5 m`** (`TargetPosition = new Vector3(0, 0, -2.5f)`).
+
+| Objek / syarat | Masukan dan teks petunjuk | Perubahan yang terlihat |
+| :--- | :--- | :--- |
+| **Lampu Meja Interaktif** (`P-04`, jarak ≤ `2,5 m`, di ruang kelas & ruang staf) | Arahkan bidikan ke lampu meja dan tekan **`E`**.<br>- Saat padam: `[E] Nyalakan lampu`<br>- Saat menyala: `[E] Padamkan lampu` | Lampu (`OmniLight3D`/`SpotLight3D`) dan material emisi bohlam menyala atau padam secara langsung, menerangi area meja/petunjuk di sekitarnya; teks petunjuk berganti sesuai status terbaru. |
+| **Loker Penyimpanan** (`P-05`, jarak ≤ `2,5 m`, di ruang kelas & ruang staf) | Arahkan bidikan ke pintu loker dan tekan **`E`**.<br>- Saat tertutup: `[E] Buka loker`<br>- Saat terbuka: `[E] Tutup loker` | Daun pintu loker berotasi terbuka `90°` pada engselnya sehingga objek di dalamnya (kunci/kartu) dapat dilihat dan dibidik pemain; teks petunjuk berganti menjadi `[E] Tutup loker`. |
+| **Kunci Ruangan Staf/Arsip** (`P-01`, jarak ≤ `2,5 m`, di ruang kelas bernomor) | Arahkan bidikan ke kunci dan tekan **`E`**.<br>- Teks sebelum aksi: `[E] Ambil Kunci Ruang Staf` | Model 3D kunci menghilang dari meja/loker, status inventaris pemain mencatat kunci telah dimiliki, dan HUD menampilkan indikator **`Kunci Ruang Staf: 1/1`**. |
+| **Pintu Ruang Staf/Arsip (Terkunci)** (jarak ≤ `2,5 m`; syarat: memiliki Kunci Ruang Staf) | Arahkan bidikan ke pintu dan tekan **`E`**.<br>- Teks sebelum aksi: `[E] Buka Pintu Ruang Staf` | - **Syarat belum terpenuhi:** Pintu tetap tertutup; HUD menampilkan umpan balik `"Pintu terkunci. Cari Kunci Ruang Staf di ruang kelas."`<br>- **Syarat terpenuhi:** Kunci digunakan, pintu berotasi terbuka sehingga akses ke Ruang Staf/Arsip terbuka, dan HUD menampilkan `"Pintu Ruang Staf terbuka."` |
+| **Kartu Akses Utama** (`P-02`, jarak ≤ `2,5 m`, di dalam Ruang Staf/Arsip) | Arahkan bidikan ke kartu akses dan tekan **`E`**.<br>- Teks sebelum aksi: `[E] Ambil Kartu Akses Keluar` | Model 3D kartu akses menghilang dari lokasi, status inventaris mencatat kartu akses dimiliki, dan HUD memperbarui indikator menjadi **`Kartu Akses: 1/1 — Menuju Pintu Lobi`**. |
+| **Objek Tujuan: Panel Pembaca Kartu Pintu Lobi** (`P-03`, jarak ≤ `2,5 m`; syarat: memiliki Kartu Akses Utama sebelum timer `00:00`) | Arahkan bidikan ke panel di samping pintu keluar lobi dan tekan **`E`**.<br>- Teks sebelum aksi: `[E] Tempelkan Kartu Akses` | - **Syarat belum terpenuhi:** Lampu indikator panel berkedip merah dan HUD menampilkan `"Akses ditolak. Temukan Kartu Akses Utama terlebih dahulu."`<br>- **Syarat terpenuhi:** Lampu indikator panel berubah dari merah ke hijau, pintu keluar lobi terbuka, timer senja berhenti, dan permainan berpindah ke **Layar Menang**. |
+
+| Butir | Isian tim |
+| :--- | :--- |
+| **Uji lentera (Lampu Meja Interaktif)** | **Teks lama → teks baru:** `[E] Nyalakan lampu` → `[E] Padamkan lampu` → `[E] Nyalakan lampu`.<br>**Rencana pengujian:** Pemain membidik Lampu Meja Interaktif (`P-04`) dari jarak ≤ `2,5 m` dalam kondisi awal padam. Pada tekanan **`E` pertama**, sumber cahaya dan emisi bohlam harus menyala menerangi area meja serta teks langsung berubah menjadi `[E] Padamkan lampu`. Pada tekanan **`E` kedua**, cahaya dan emisi kembali padam serta teks kembali menjadi `[E] Nyalakan lampu`. *(Hasil uji eksekusi aktual akan dicatat setelah prototipe skrip `ToggleLamp.cs` berjalan di Godot).* |
+
+### Modul 4 · Suara Lingkungan dan Langkah *(Diisi Rafi)*
+
+| Permukaan | Karakter bunyi yang dirancang | Bunyi saat diuji |
+| :--- | :--- | :--- |
+| **Kayu** | [Diisi Rafi — Ciri bunyi] | [Hasil setelah uji] |
+| **Batu** | [Diisi Rafi — Ciri bunyi] | [Hasil setelah uji] |
+| **Rumput** | [Diisi Rafi — Ciri bunyi] | [Hasil setelah uji] |
+
+| Butir | Isian tim |
+| :--- | :--- |
+| **Suara latar** | [Diisi Rafi — Sumber angin/suasana gedung, volume awal/akhir dalam dB, alasan pilihan] |
+| **Efek interaksi** | [Diisi Rafi — Objek merujuk Modul 3 (sakelar lampu, loker, kunci, pintu terkunci/terbuka, kartu akses, beep panel kartu), bunyi yang diputar dan peristiwa pemicu] |
+
+---
+
+## Uji Main dan Revisi *(Diisi Rafi — Modul 5)*
+
+### Skenario Pengujian
+
+| Butir | Isian tim |
+| :--- | :--- |
+| **Sesi uji** | [Diisi Rafi — Tanggal, versi permainan, penguji, perangkat dan durasi] |
+| **Alur versi tim** | [Diisi Rafi — Mulai → jeda/lanjut → tujuan inti → akhir → main lagi] |
+| **Tanda berhasil** | [Diisi Rafi — Apa yang perlu dilakukan pemain tanpa bantuan?] |
+
+### Catatan Pengamat
+
+| Tahap | Yang dilakukan pemain | Hasil / bukti |
+| :--- | :--- | :--- |
+| [Tahap alur — Diisi Rafi] | [Tindakan dan waktu kejadian] | [Berhasil / tersendat, tautan bukti] |
+| [Tahap alur — Diisi Rafi] | [Tindakan dan waktu kejadian] | [Hasil] |
+
+### Perbaikan dan Uji Ulang
+
+| Butir | Isian tim |
+| :--- | :--- |
+| **Temuan prioritas** | [Diisi setelah uji main — Kejadian, dampak bagi pemain dan dugaan penyebab] |
+| **Revisi** | [Diisi setelah uji main — Perubahan spesifik, penanggung jawab dan versi] |
+| **Hasil uji ulang** | [Diisi setelah uji main — Ulangi skenario yang sama. Bandingkan hasil sebelum/sesudah.] |
+| **Tindak lanjut** | [Diisi setelah uji main — Masalah yang tersisa, siapa yang memperbaiki, dan kapan] |
+
+---
+
+## Lembar Aset per Anggota
+
+### Lembar 1 · Hilmi Kautsar *(Diisi Hilmi)*
+
+| Butir | Isian tim |
+| :--- | :--- |
+| **Anggota** | Hilmi Kautsar, 251511041, Desainer Level & Pencahayaan (Modul 1) |
+| **Lingkup kerja** | [Diisi Hilmi — 5 aset Python kategori struktur & perabot kelas] |
+
+| ID / nama aset | Proses Python | Skrip `.py` | Hasil ekspor | Level / fungsi |
+| :--- | :--- | :--- | :--- | :--- |
+| [H-01 · nama] | [Objek yang dibuat skrip] | [Lokasi `.py`] | [Nama berkas] | [Level, fungsi] |
+| [H-02 · nama] | [Objek yang dibuat skrip] | [Lokasi `.py`] | [Nama berkas] | [Level, fungsi] |
+| [H-03 · nama] | [Objek yang dibuat skrip] | [Lokasi `.py`] | [Nama berkas] | [Level, fungsi] |
+| [H-04 · nama] | [Objek yang dibuat skrip] | [Lokasi `.py`] | [Nama berkas] | [Level, fungsi] |
+| [H-05 · nama] | [Objek yang dibuat skrip] | [Lokasi `.py`] | [Nama berkas] | [Level, fungsi] |
+
+---
+
+### Lembar 2 · Putra Suyapratama *(Bagian Putra — Terisi)*
+
+| Butir | Isian tim |
+| :--- | :--- |
+| **Anggota** | Putra Suyapratama, 251511056, Pemrogram Gerak & Kamera (Modul 2), Interaksi `RayCast3D` & Teka-Teki (Modul 3), Pemodelan 5 Aset Python, dan Integrator GitHub |
+| **Lingkup kerja** | Pemodelan 3D prosedural berbasis skrip Python Blender (`bpy`) untuk 5 aset kategori objek interaktif beserta material dasar, ekspor `.glb`, serta integrasi *collider* dan skrip interaksi C# di Godot. |
+
+#### Aset yang Dikerjakan
+
+| ID / nama aset | Proses Python | Skrip `.py` | Hasil ekspor | Level / fungsi |
+| :--- | :--- | :--- | :--- | :--- |
+| **P-01 · Kunci Ruangan** | Membentuk kepala kunci (silinder pipih/torus berlubang), batang silinder, dan 3 gerigi kotak menggunakan `bpy.ops.mesh` serta material logam kuningan terang agar mudah terlihat di cahaya senja. | `python_assets/putra/kunci_ruangan.py` | `kunci_ruangan.glb` | Level 2 (Ruang kelas bernomor) — Objek interaktif yang diambil pemain (`E`) untuk membuka pintu Ruang Staf/Arsip. |
+| **P-02 · Kartu Akses Utama** | Membentuk pelat kartu tipis ber-`bevel`, strip magnetik belakang, detail chip/badge depan, dan gantungan tali (*lanyard*) sederhana dengan warna kontras tinggi agar mudah dikenali. | `python_assets/putra/kartu_akses.py` | `kartu_akses.glb` | Level 2 (Ruang Staf/Arsip) — Objek kunci tujuan akhir yang diambil pemain (`E`) untuk membuka pintu keluar lobi. |
+| **P-03 · Panel Pembaca Kartu** | Membentuk boks panel tempel dinding, bidang sensor miring, serta 2 mesh lampu indikator terpisah (status merah/hijau) yang material emisinya diubah dinamis oleh skrip C#. | `python_assets/putra/panel_kartu.py` | `panel_kartu.glb` | Level 2 (Lobi keluar utama) — Objek tujuan akhir; memvalidasi kartu akses saat pemain menekan `E` untuk memicu kondisi Menang. |
+| **P-04 · Lampu Meja Interaktif** | Membentuk alas silinder berundak, tiang penyangga miring, kap kerucut terpancung, tombol sakelar, dan mesh bohlam terpisah bermaterial emisi untuk umpan balik nyala/padam. | `python_assets/putra/lampu_meja.py` | `lampu_meja.glb` | Level 2 (Ruang kelas & Ruang Staf/Arsip) — Objek uji interaksi nyala/padam (`E`) sekaligus penanda visual area objek/petunjuk. |
+| **P-05 · Loker Penyimpanan** | Membentuk badan lemari berongga dengan rak dalam, kisi ventilasi, gagang, dan objek daun pintu terpisah dengan titik asal (*origin*) pada engsel kiri agar dapat diputar terbuka lewat skrip. | `python_assets/putra/loker_penyimpanan.py` | `loker_penyimpanan.glb` | Level 2 (Ruang kelas & Ruang Staf/Arsip) — Wadah interaktif yang dapat dibuka/ditutup (`E`) untuk menyimpan kunci atau kartu akses. |
+
+#### Bukti Pembuatan dan Penggunaan
+
+| Butir | Isian tim |
+| :--- | :--- |
+| **Proses pembuatan** | Kelima aset (`P-01` s.d. `P-05`) direncanakan dibuat menggunakan skrip Python di Blender (`bpy`) dimulai dari pembersihan adegan kosong, penyusunan primitif mesh dan modifikator (`bevel`/boolean/join) dalam skala metrik nyata (1 unit = 1 meter), pengaturan *origin* (di alas untuk `P-01`–`P-04` dan di sumbu engsel pintu untuk `P-05`), pemberian `Principled BSDF` kontras senja, lalu ekspor otomatis ke `.glb` (`bpy.ops.export_scene.gltf`). |
+| **Pratinjau** | *[Akan dilampirkan pada fase produksi 17–24 Desember 2026: 1 gambar tangkapan layar viewport Blender dan 1 gambar setelah model terpasang di Godot untuk masing-masing aset `P-01` s.d. `P-05`.]* |
+| **Integrasi** | Seluruh berkas `.glb` diimpor ke `res://assets/models/putra/` pada proyek Godot (`godot_project/scenes/levels/level_utama.tscn`). Setiap model dijadikan *scene* interaktif tersendiri lengkap dengan `CollisionShape3D` pada *collision layer* interaksi `RayCast3D` dan skrip C# (`PickupItem.cs`, `CardReaderPanel.cs`, `ToggleLamp.cs`, `LockerDoor.cs`), kemudian ditempatkan di ruangan bersama Hilmi sesuai denah. |
+| **Aset dasar eksternal** | Tidak ada. Kelima model (`P-01` s.d. `P-05`) dibangun 100% dari bentuk dasar melalui skrip Python Blender tanpa memodifikasi model 3D eksternal. *(Efek audio saat interaksi mengacu pada daftar sumber eksternal yang dikelola Rafi).* |
+
+---
+
+### Lembar 3 · Muhammad Rafi Ardiyansyah *(Diisi Rafi)*
+
+| Butir | Isian tim |
+| :--- | :--- |
+| **Anggota** | Muhammad Rafi Ardiyansyah, 251511051, Pemrogram UI/Timer, Audio (Modul 4) & Uji Main (Modul 5) |
+| **Lingkup kerja** | [Diisi Rafi — 5 aset Python kategori penanda ruang & properti lobi/penunggu] |
+
+| ID / nama aset | Proses Python | Skrip `.py` | Hasil ekspor | Level / fungsi |
+| :--- | :--- | :--- | :--- | :--- |
+| [R-01 · nama] | [Objek yang dibuat skrip] | [Lokasi `.py`] | [Nama berkas] | [Level, fungsi] |
+| [R-02 · nama] | [Objek yang dibuat skrip] | [Lokasi `.py`] | [Nama berkas] | [Level, fungsi] |
+| [R-03 · nama] | [Objek yang dibuat skrip] | [Lokasi `.py`] | [Nama berkas] | [Level, fungsi] |
+| [R-04 · nama] | [Objek yang dibuat skrip] | [Lokasi `.py`] | [Nama berkas] | [Level, fungsi] |
+| [R-05 · nama] | [Objek yang dibuat skrip] | [Lokasi `.py`] | [Nama berkas] | [Level, fungsi] |
+
+---
+
+## Aset Eksternal dan Inspirasi
+
+### Sumber Aset Eksternal *(Diisi Rafi)*
+
+| ID / aset | Pembuat dan sumber | Lisensi / kredit | Penggunaan dan perubahan tim |
+| :--- | :--- | :--- | :--- |
+| [E-01 · nama berkas] | [Kreator, paket, URL sumber] | [Nama lisensi, tautan dan ketentuan kredit] | [Lokasi, fungsi, perubahan oleh tim] |
+| [E-02 · nama berkas] | [Kreator, paket, URL] | [Lisensi / kredit] | [Lokasi dan perubahan] |
+
+### Rekap Jumlah Aset Tim
+
+Aset Python per anggota: **1 (Hilmi) · [5 rencana]**, **2 (Putra) · 5 aset (`P-01` s.d. `P-05`)**, **3 (Rafi) · [5 rencana]**. Total Python `P = 15` *(rencana)*. Total eksternal `E = [diisi Rafi]`. Batas eksternal = `3 × P = 45`. Syarat `E ≤ 3 × P` dan minimal 5 aset Python per anggota terpenuhi pada rencana; akan dihitung ulang berdasarkan aset yang benar-benar terpasang saat pengumpulan final.
+
+### Inspirasi dan Modifikasi Desain
+
+| Butir | Isian tim |
+| :--- | :--- |
+| **Karya rujukan** | *DOORS* karya LSPLASH (https://www.roblox.com/games/6516141723/DOORS) |
+| **Unsur yang diamati** | Progresi membuka rangkaian pintu ruangan bernomor secara bertahap, pencahayaan lorong yang remang, serta petunjuk suara spasial (*audio cue*) untuk menemukan kunci tersembunyi. |
+| **Modifikasi tim** | Mengubah latar hotel acak (*procedural*) dengan monster pengejar bebas pada *DOORS* menjadi tata ruang tetap gedung jurusan kampus saat senja dengan mekanik timer hitung mundur menuju malam (pemain tertangkap penunggu saat waktu habis). **Alasan perubahan:** Agar pemain lebih fokus mengamati penanda cahaya dan petunjuk ruangan tanpa panik dikejar sepanjang waktu, namun tetap merasakan ketegangan manajemen waktu. |
+| **Bukti penerapan** | Rancangan denah lorong kelas bernomor (`level_utama.tscn`), HUD timer waktu senja, objek kunci/kartu akses dengan petunjuk, serta aset pintu bernomor dan panel pembaca kartu buatan Python. |
