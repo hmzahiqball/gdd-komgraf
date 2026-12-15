@@ -1,0 +1,36 @@
+# Normalize text files to LF to prevent cross-platform merge conflicts
+* text=auto
+
+# Source code & Godot text resources
+*.cs text eol=lf
+*.csproj text eol=lf
+*.sln text eol=crlf
+*.gd text eol=lf
+*.tscn text eol=lf
+*.tres text eol=lf
+*.godot text eol=lf
+*.import text eol=lf
+*.cfg text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.json text eol=lf
+*.txt text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf
+
+# Binary assets (do not alter line endings)
+*.glb binary
+*.gltf binary
+*.bin binary
+*.blend binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ogg binary
+*.wav binary
+*.mp3 binary
+*.ttf binary
+*.otf binary
+*.pdf binary
+*.docx binary

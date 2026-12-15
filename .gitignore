@@ -1,0 +1,53 @@
+# === Godot 4.x (.NET / C#) ===
+.godot/
+.mono/
+data_*/
+mono_crash.*.json
+
+# C# / .NET build artifacts
+bin/
+obj/
+.vs/
+*.csproj.user
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.tmp
+
+# Godot export & build outputs
+builds/
+exports/
+*.exe
+*.pck
+*.console.exe
+
+# === Blender & Python ===
+*.blend1
+*.blend2
+*.blend@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+
+# === IDE & Editors ===
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+
+# === OS Files ===
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# === Packaging / Temporary Archives ===
+*.zip
+*.rar
+*.7z
