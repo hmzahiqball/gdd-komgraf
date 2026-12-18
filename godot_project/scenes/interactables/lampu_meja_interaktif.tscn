@@ -1,0 +1,29 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/ToggleLamp.cs" id="1_toggle_lamp"]
+[ext_resource type="PackedScene" path="res://assets/models/putra/lampu_meja.glb" id="2_lamp_model"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_lamp"]
+radius = 0.14
+height = 0.44
+
+[node name="LampuMejaInteraktif" type="StaticBody3D"]
+collision_layer = 5
+collision_mask = 0
+script = ExtResource("1_toggle_lamp")
+IsLit = false
+LightNodePath = NodePath("SpotLight3D")
+
+[node name="Model" parent="." instance=ExtResource("2_lamp_model")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+shape = SubResource("CylinderShape3D_lamp")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.898794, 0.438371, 0, -0.438371, 0.898794, 0, 0.31, 0.06)
+light_color = Color(1, 0.84, 0.56, 1)
+light_energy = 2.6
+shadow_enabled = true
+spot_range = 3.5
+spot_angle = 48.0

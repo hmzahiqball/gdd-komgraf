@@ -1,0 +1,143 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/lampu_meja_interaktif.tscn" id="2_lamp"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/kunci_lobi_utama.tscn" id="3_key"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/kartu_akses_staf.tscn" id="4_card"]
+[ext_resource type="Script" path="res://scripts/ui/SandboxHud.cs" id="5_hud_script"]
+
+[sub_resource type="ProceduralSkyMaterial" id="SkyMat_senja"]
+sky_top_color = Color(0.11, 0.14, 0.24, 1)
+sky_horizon_color = Color(0.72, 0.36, 0.22, 1)
+ground_horizon_color = Color(0.28, 0.18, 0.14, 1)
+
+[sub_resource type="Sky" id="Sky_senja"]
+sky_material = SubResource("SkyMat_senja")
+
+[sub_resource type="Environment" id="Env_senja"]
+background_mode = 2
+sky = SubResource("Sky_senja")
+ambient_light_source = 2
+ambient_light_color = Color(0.35, 0.28, 0.26, 1)
+ambient_light_energy = 0.55
+
+[sub_resource type="StandardMaterial3D" id="Mat_floor"]
+albedo_color = Color(0.22, 0.23, 0.26, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_floor"]
+material = SubResource("Mat_floor")
+size = Vector3(14, 0.2, 14)
+
+[sub_resource type="BoxShape3D" id="Shape_floor"]
+size = Vector3(14, 0.2, 14)
+
+[sub_resource type="StandardMaterial3D" id="Mat_table"]
+albedo_color = Color(0.32, 0.22, 0.14, 1)
+
+[sub_resource type="BoxMesh" id="Mesh_table"]
+material = SubResource("Mat_table")
+size = Vector3(1.6, 0.8, 0.8)
+
+[sub_resource type="BoxShape3D" id="Shape_table"]
+size = Vector3(1.6, 0.8, 0.8)
+
+[node name="SandboxPutra" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_senja")
+
+[node name="SunSenja" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.866025, -0.25, 0.433013, 0, 0.866025, 0.5, -0.5, -0.433013, 0.75, 0, 6, 0)
+light_color = Color(1, 0.74, 0.52, 1)
+light_energy = 0.75
+shadow_enabled = true
+
+[node name="Lantai" type="StaticBody3D" parent="."]
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Lantai"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+mesh = SubResource("Mesh_floor")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Lantai"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 0)
+shape = SubResource("Shape_floor")
+
+[node name="MejaUji" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, -2.6)
+collision_layer = 1
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="MejaUji"]
+mesh = SubResource("Mesh_table")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="MejaUji"]
+shape = SubResource("Shape_table")
+
+[node name="Player" parent="." instance=ExtResource("1_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.8)
+
+[node name="LampuMejaInteraktif" parent="." instance=ExtResource("2_lamp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.45, 0.8, -2.65)
+IsLit = true
+
+[node name="KunciLobiUtama" parent="." instance=ExtResource("3_key")]
+transform = Transform3D(0.939693, 0, 0.34202, 0, 1, 0, -0.34202, 0, 0.939693, 0.05, 0.8, -2.55)
+
+[node name="KartuAksesStaf" parent="." instance=ExtResource("4_card")]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, 0.45, 0.8, -2.55)
+
+[node name="SandboxHud" type="CanvasLayer" parent="."]
+script = ExtResource("5_hud_script")
+PlayerPath = NodePath("../Player")
+
+[node name="Crosshair" type="Label" parent="SandboxHud"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -10.0
+offset_top = -14.0
+offset_right = 10.0
+offset_bottom = 14.0
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="SandboxHud"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -105.0
+offset_right = 220.0
+offset_bottom = -70.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FeedbackLabel" type="Label" parent="SandboxHud"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -360.0
+offset_top = -65.0
+offset_right = 360.0
+offset_bottom = -25.0
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InventoryLabel" type="Label" parent="SandboxHud"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -360.0
+offset_top = 16.0
+offset_right = -20.0
+offset_bottom = 48.0
+horizontal_alignment = 2
