@@ -56,27 +56,54 @@ albedo_color = Color(0.54901963, 0.56078434, 0.5803922, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_y7fgu"]
 material = SubResource("StandardMaterial3D_88jwi")
-size = Vector3(10, 0.2, 18)
+size = Vector3(3.2, 0.2, 27.5)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_k5un7"]
-size = Vector3(10, 0.2, 18)
+size = Vector3(3.2, 0.2, 27.5)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cua5o"]
 albedo_color = Color(0.54901963, 0.56078434, 0.5803922, 1)
 
+[sub_resource type="BoxMesh" id="BoxMesh_rg8go"]
+material = SubResource("StandardMaterial3D_cua5o")
+size = Vector3(7, 0.2, 9)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_82yhy"]
+size = Vector3(7, 0.2, 9)
+
+[sub_resource type="BoxMesh" id="BoxMesh_h48ut"]
+material = SubResource("StandardMaterial3D_cua5o")
+size = Vector3(19, 0.2, 6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vtisv"]
+size = Vector3(19, 0.2, 6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ycyxi"]
+material = SubResource("StandardMaterial3D_cua5o")
+size = Vector3(7, 0.2, 4.6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l4pre"]
+size = Vector3(7, 0.2, 4.6)
+
 [sub_resource type="BoxMesh" id="BoxMesh_88jwi"]
 material = SubResource("StandardMaterial3D_cua5o")
-size = Vector3(7, 0.2, 12)
+size = Vector3(19, 0.2, 10.6)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_myu3c"]
-size = Vector3(7, 0.2, 12)
+size = Vector3(19, 0.2, 10.6)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x0myo"]
 albedo_color = Color(0.8392157, 0.827451, 0.7882353, 1)
 roughness = 0.85
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_rg8go"]
+size = Vector3(12.5, 2.5, 0.2)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_y7fgu"]
-size = Vector3(12.4, 2.5, 0.2)
+size = Vector3(0.8, 2.5, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h48ut"]
+size = Vector3(0.8, 2.5, 0.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cua5o"]
 size = Vector3(0.2, 2.5, 6.5)
@@ -115,11 +142,11 @@ collision_layer = 9
 collision_mask = 0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Floors/LantaiKayu_RuangStaf" unique_id=824017900]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -0.1, -15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, -0.1, -24.5)
 mesh = SubResource("BoxMesh_k5un7")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floors/LantaiKayu_RuangStaf" unique_id=1707256658]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -0.1, -15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, -0.1, -24.5)
 shape = SubResource("BoxShape3D_5ap7w")
 
 [node name="LantaiKeramik_Gedung" type="StaticBody3D" parent="Floors" unique_id=1191910504 groups=["Surface_Stone"]]
@@ -135,19 +162,43 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 3)
 shape = SubResource("BoxShape3D_88jwi")
 
 [node name="MeshInstance3D2" type="MeshInstance3D" parent="Floors/LantaiKeramik_Gedung" unique_id=1485724443]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, -0.1, -9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -13.75)
 mesh = SubResource("BoxMesh_y7fgu")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Floors/LantaiKeramik_Gedung" unique_id=351074897]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, -0.1, -9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, -13.75)
 shape = SubResource("BoxShape3D_k5un7")
 
 [node name="MeshInstance3D3" type="MeshInstance3D" parent="Floors/LantaiKeramik_Gedung" unique_id=297147840]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -0.1, -6)
-mesh = SubResource("BoxMesh_88jwi")
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1, -0.1, -4.5)
+mesh = SubResource("BoxMesh_rg8go")
 
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="Floors/LantaiKeramik_Gedung" unique_id=1786298506]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -0.1, -6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1, -0.1, -4.5)
+shape = SubResource("BoxShape3D_82yhy")
+
+[node name="MeshInstance3D4" type="MeshInstance3D" parent="Floors/LantaiKeramik_Gedung" unique_id=1728240977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.1, -0.1, -4.5)
+mesh = SubResource("BoxMesh_h48ut")
+
+[node name="CollisionShape3D4" type="CollisionShape3D" parent="Floors/LantaiKeramik_Gedung" unique_id=768419919]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.1, -0.1, -4.5)
+shape = SubResource("BoxShape3D_vtisv")
+
+[node name="MeshInstance3D5" type="MeshInstance3D" parent="Floors/LantaiKeramik_Gedung" unique_id=718385422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, -0.1, 0.8)
+mesh = SubResource("BoxMesh_ycyxi")
+
+[node name="CollisionShape3D5" type="CollisionShape3D" parent="Floors/LantaiKeramik_Gedung" unique_id=888012642]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, -0.1, 0.8)
+shape = SubResource("BoxShape3D_l4pre")
+
+[node name="MeshInstance3D6" type="MeshInstance3D" parent="Floors/LantaiKeramik_Gedung" unique_id=1968803042]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.1, -0.1, -15.8)
+mesh = SubResource("BoxMesh_88jwi")
+
+[node name="CollisionShape3D6" type="CollisionShape3D" parent="Floors/LantaiKeramik_Gedung" unique_id=1773686842]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.1, -0.1, -15.8)
 shape = SubResource("BoxShape3D_myu3c")
 
 [node name="BuildingShell" type="CSGCombiner3D" parent="." unique_id=1429162426]
@@ -159,44 +210,75 @@ collision_mask = 0
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 3)
 size = Vector3(10.4, 3.4, 6.2)
 
-[node name="BlokUtama" type="CSGBox3D" parent="BuildingShell" unique_id=1747551779]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, -9)
-size = Vector3(17.4, 3.4, 18.4)
+[node name="BlokPorosLorong" type="CSGBox3D" parent="BuildingShell" unique_id=1747551779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, -13.7)
+size = Vector3(3.4, 3.4, 27.8)
+
+[node name="BlokLabR101" type="CSGBox3D" parent="BuildingShell" unique_id=713063522]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1, 1.7, -4.5)
+size = Vector3(7.2, 3.4, 9.1)
+
+[node name="BlokSayapTimurSelatan" type="CSGBox3D" parent="BuildingShell" unique_id=737731415]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.1, 1.7, -2.2)
+size = Vector3(19.2, 3.4, 10.8)
+
+[node name="BlokSayapTimurUtara" type="CSGBox3D" parent="BuildingShell" unique_id=2010653500]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.1, 1.7, -15.8)
+size = Vector3(19.2, 3.4, 10.8)
+
+[node name="BlokRuangStaf" type="CSGBox3D" parent="BuildingShell" unique_id=944358878]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 1.7, -24.5)
+size = Vector3(7.2, 3.4, 6.2)
 
 [node name="Ruang_Lobi" type="CSGBox3D" parent="BuildingShell" unique_id=205009588]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 3)
 operation = 2
 size = Vector3(10, 3.2, 5.8)
 
-[node name="Ruang_Lorong" type="CSGBox3D" parent="BuildingShell" unique_id=678653490]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -8.8)
-operation = 2
-size = Vector3(3, 3.2, 18.4)
-
 [node name="Ruang_LabR101" type="CSGBox3D" parent="BuildingShell" unique_id=1461549793]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1, 1.6, -4.5)
 operation = 2
 size = Vector3(6.8, 3.2, 8.7)
 
-[node name="Ruang_KelasR102" type="CSGBox3D" parent="BuildingShell" unique_id=1965380685]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1, 1.6, -13.5)
+[node name="Ruang_Lorong" type="CSGBox3D" parent="BuildingShell" unique_id=678653490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -13.5)
 operation = 2
-size = Vector3(6.8, 3.2, 8.7)
+size = Vector3(3, 3.2, 27.8)
+
+[node name="Ruang_LorongSelatan" type="CSGBox3D" parent="BuildingShell" unique_id=637702875]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, 1.6, -4.5)
+operation = 2
+size = Vector3(12.2, 3.2, 3)
+
+[node name="Ruang_LorongUtara" type="CSGBox3D" parent="BuildingShell" unique_id=2015937786]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.4, 1.6, -13.5)
+operation = 2
+size = Vector3(12.2, 3.2, 3)
+
+[node name="Ruang_KelasR102" type="CSGBox3D" parent="BuildingShell" unique_id=1965380685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.6, -18.1)
+operation = 2
+size = Vector3(6.8, 3.2, 5.8)
 
 [node name="Ruang_KelasR103" type="CSGBox3D" parent="BuildingShell" unique_id=1403242489]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 1.6, -3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.1, 1.6, -13.5)
 operation = 2
-size = Vector3(6.8, 3.2, 5.7)
+size = Vector3(6.8, 3.2, 5.8)
 
 [node name="Ruang_KelasR104" type="CSGBox3D" parent="BuildingShell" unique_id=1433595610]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 1.6, -9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.6, 0.1)
 operation = 2
-size = Vector3(6.8, 3.2, 5.7)
+size = Vector3(6.8, 3.2, 5.8)
+
+[node name="Ruang_KelasR105" type="CSGBox3D" parent="BuildingShell" unique_id=1547851240]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.1, 1.6, -4.5)
+operation = 2
+size = Vector3(6.8, 3.2, 5.8)
 
 [node name="Ruang_Staf" type="CSGBox3D" parent="BuildingShell" unique_id=848399413]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 1.6, -15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 1.6, -24.5)
 operation = 2
-size = Vector3(6.8, 3.2, 5.7)
+size = Vector3(6.8, 3.2, 5.8)
 
 [node name="LubangPintu_Lobi" type="CSGBox3D" parent="BuildingShell" unique_id=1127244354]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 6)
@@ -209,22 +291,27 @@ operation = 2
 size = Vector3(0.6, 2.32, 1.24)
 
 [node name="LubangPintu_R102" type="CSGBox3D" parent="BuildingShell" unique_id=1016394155]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.1, -13.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.1, -15.1)
 operation = 2
-size = Vector3(0.6, 2.32, 1.24)
+size = Vector3(1.24, 2.32, 0.6)
 
 [node name="LubangPintu_R103" type="CSGBox3D" parent="BuildingShell" unique_id=188713726]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.1, -3)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.6, 1.1, -13.5)
 operation = 2
 size = Vector3(0.6, 2.32, 1.24)
 
 [node name="LubangPintu_R104" type="CSGBox3D" parent="BuildingShell" unique_id=128027722]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.1, -9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 1.1, -2.9)
+operation = 2
+size = Vector3(1.24, 2.32, 0.6)
+
+[node name="LubangPintu_R105" type="CSGBox3D" parent="BuildingShell" unique_id=1912402709]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.6, 1.1, -4.5)
 operation = 2
 size = Vector3(0.6, 2.32, 1.24)
 
 [node name="LubangPintu_RuangStaf" type="CSGBox3D" parent="BuildingShell" unique_id=1396568751]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.1, -15)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.1, -24.5)
 operation = 2
 size = Vector3(0.6, 2.32, 1.24)
 
@@ -233,18 +320,23 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.6, 1.95, -4.5)
 operation = 2
 size = Vector3(0.6, 1.1, 3.6)
 
-[node name="Jendela_R102" type="CSGBox3D" parent="BuildingShell" unique_id=649283784]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.6, 1.95, -13.5)
+[node name="Jendela_LorongBarat" type="CSGBox3D" parent="BuildingShell" unique_id=649283784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.95, -16)
 operation = 2
-size = Vector3(0.6, 1.1, 3.6)
+size = Vector3(0.6, 1.1, 4)
 
 [node name="Jendela_UjungLorong" type="CSGBox3D" parent="BuildingShell" unique_id=49840309]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, -18.1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, -27.5)
 operation = 2
 size = Vector3(1.8, 1.1, 0.6)
 
-[node name="Jendela_R104" type="CSGBox3D" parent="BuildingShell" unique_id=1660306224]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 1.95, -9)
+[node name="Jendela_R103" type="CSGBox3D" parent="BuildingShell" unique_id=1660306224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.6, 1.95, -13.5)
+operation = 2
+size = Vector3(0.6, 1.1, 2.8)
+
+[node name="Jendela_R105" type="CSGBox3D" parent="BuildingShell" unique_id=1225793871]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.6, 1.95, -4.5)
 operation = 2
 size = Vector3(0.6, 1.1, 2.8)
 
@@ -263,43 +355,64 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.6
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.54, 0, 0)
 
 [node name="Pintu_KelasR102" parent="Doors" unique_id=230675457 instance=ExtResource("2_mh15b")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.6, 0, -13.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9, 0, -15.1)
 
 [node name="DaunPintu" parent="Doors/Pintu_KelasR102" index="1" unique_id=149200221]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.54, 0, 0)
 
 [node name="Pintu_KelasR103" parent="Doors" unique_id=1729369509 instance=ExtResource("2_mh15b")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.6, 0, -3)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 13.6, 0, -13.5)
 
 [node name="DaunPintu" parent="Doors/Pintu_KelasR103" index="1" unique_id=149200221]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.54, 0, 0)
 
 [node name="Pintu_KelasR104" parent="Doors" unique_id=229537888 instance=ExtResource("2_mh15b")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.6, 0, -9)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9, 0, -2.9)
 
 [node name="DaunPintu" parent="Doors/Pintu_KelasR104" index="1" unique_id=149200221]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.54, 0, 0)
 
+[node name="Pintu_KelasR105" parent="Doors" unique_id=1093290977 instance=ExtResource("2_mh15b")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 13.6, 0, -4.5)
+
+[node name="DaunPintu" parent="Doors/Pintu_KelasR105" index="1" unique_id=149200221]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.54, 0, 0)
+
 [node name="Pintu_RuangStaf" parent="Doors" unique_id=392046418 instance=ExtResource("2_mh15b")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.6, 0, -15)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.6, 0, -24.5)
 
 [node name="CorridorLights" type="Node3D" parent="." unique_id=614778645]
 script = ExtResource("3_rg8go")
 
 [node name="LampuLorong_1" parent="CorridorLights" unique_id=775994042 instance=ExtResource("3_1w1lr")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.5, 2.25, -0.8)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.5, 2.25, -1.2)
 
 [node name="LampuLorong_2" parent="CorridorLights" unique_id=1287511743 instance=ExtResource("3_1w1lr")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.5, 2.25, -2.2)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.5, 2.25, -2)
 
 [node name="LampuLorong_3" parent="CorridorLights" unique_id=790434458 instance=ExtResource("3_1w1lr")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.5, 2.25, -6)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.5, 2.25, -9)
 
 [node name="LampuLorong_4" parent="CorridorLights" unique_id=501286163 instance=ExtResource("3_1w1lr")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.5, 2.25, -9)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.5, 2.25, -10.5)
 
 [node name="LampuLorong_5" parent="CorridorLights" unique_id=236035933 instance=ExtResource("3_1w1lr")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.5, 2.25, -16.5)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.5, 2.25, -19.5)
+
+[node name="LampuLorong_6" parent="CorridorLights" unique_id=1866219278 instance=ExtResource("3_1w1lr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.5, 2.25, -26)
+
+[node name="LampuCabangSelatan_1" parent="CorridorLights" unique_id=2043064933 instance=ExtResource("3_1w1lr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 2.25, -6)
+
+[node name="LampuCabangSelatan_2" parent="CorridorLights" unique_id=85488907 instance=ExtResource("3_1w1lr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 2.25, -6)
+
+[node name="LampuCabangUtara_1" parent="CorridorLights" unique_id=1692255528 instance=ExtResource("3_1w1lr")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 5, 2.25, -12)
+
+[node name="LampuCabangUtara_2" parent="CorridorLights" unique_id=1620087766 instance=ExtResource("3_1w1lr")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 11, 2.25, -12)
 
 [node name="RoomProps" type="Node3D" parent="." unique_id=937630796]
 
@@ -337,77 +450,103 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6, 
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6, 0, -7)
 
 [node name="MejaDosen_R102" parent="RoomProps" unique_id=1550075512 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.5, 0, -16.6)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.2, 0, -19.4)
 
 [node name="MejaDosen_R103" parent="RoomProps" unique_id=759541925 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.1, 0, -1.5)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 19.1, 0, -12)
 
 [node name="MejaDosen_R104" parent="RoomProps" unique_id=1346813428 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.1, 0, -7.5)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 11.1, 0, 1.4)
+
+[node name="MejaDosen_R105" parent="RoomProps" unique_id=1640371615 instance=ExtResource("4_rg8go")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 19.1, 0, -3)
 
 [node name="KursiDosen_R102" parent="RoomProps" unique_id=959038450 instance=ExtResource("5_82yhy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, -17.3)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11.8, 0, -19.4)
 
 [node name="KursiDosen_R103" parent="RoomProps" unique_id=1317775686 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.8, 0, -1.5)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.8, 0, -12)
 
 [node name="KursiDosen_R104" parent="RoomProps" unique_id=1001351390 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.8, 0, -7.5)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 11.8, 0, 1.4)
+
+[node name="KursiDosen_R105" parent="RoomProps" unique_id=108393954 instance=ExtResource("5_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 19.8, 0, -3)
 
 [node name="KursiMahasiswa_R102_1" parent="RoomProps" unique_id=154696638 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.5, 0, -14.2)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.4, 0, -17.2)
 
 [node name="KursiMahasiswa_R102_2" parent="RoomProps" unique_id=167170303 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.2, 0, -14.2)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.4, 0, -19.2)
 
 [node name="KursiMahasiswa_R102_3" parent="RoomProps" unique_id=1632520958 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.5, 0, -12.2)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.9, 0, -17.2)
 
 [node name="KursiMahasiswa_R102_4" parent="RoomProps" unique_id=1259279742 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.2, 0, -12.2)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.9, 0, -19.2)
 
 [node name="KursiMahasiswa_R103_1" parent="RoomProps" unique_id=280883826 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.2, 0, -2)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 16.2, 0, -12.5)
 
 [node name="KursiMahasiswa_R103_2" parent="RoomProps" unique_id=1741048830 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.2, 0, -4)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 16.2, 0, -14.5)
 
 [node name="KursiMahasiswa_R103_3" parent="RoomProps" unique_id=1797831893 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.6, 0, -2)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 17.6, 0, -12.5)
 
 [node name="KursiMahasiswa_R103_4" parent="RoomProps" unique_id=18937577 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.6, 0, -4)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 17.6, 0, -14.5)
 
 [node name="KursiMahasiswa_R104_1" parent="RoomProps" unique_id=1028974558 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.2, 0, -8)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.4, 0, -0.8)
 
 [node name="KursiMahasiswa_R104_2" parent="RoomProps" unique_id=892785440 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.2, 0, -10)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.4, 0, 1.2)
 
 [node name="KursiMahasiswa_R104_3" parent="RoomProps" unique_id=1636815398 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.6, 0, -8)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.9, 0, -0.8)
 
 [node name="KursiMahasiswa_R104_4" parent="RoomProps" unique_id=930566402 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.6, 0, -10)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.9, 0, 1.2)
+
+[node name="KursiMahasiswa_R105_1" parent="RoomProps" unique_id=1533550181 instance=ExtResource("5_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 16.2, 0, -3.5)
+
+[node name="KursiMahasiswa_R105_2" parent="RoomProps" unique_id=2010715086 instance=ExtResource("5_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 16.2, 0, -5.5)
+
+[node name="KursiMahasiswa_R105_3" parent="RoomProps" unique_id=1470362715 instance=ExtResource("5_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 17.6, 0, -3.5)
+
+[node name="KursiMahasiswa_R105_4" parent="RoomProps" unique_id=1827681909 instance=ExtResource("5_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 17.6, 0, -5.5)
 
 [node name="MejaStaf_Utama" parent="RoomProps" unique_id=97058134 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.4, 0, -15)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.4, 0, -24.5)
 
 [node name="KursiStaf_Utama" parent="RoomProps" unique_id=988713829 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.2, 0, -15)
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.2, 0, -24.5)
 
 [node name="MejaStaf_2" parent="RoomProps" unique_id=1241165465 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.6, 0, -13.2)
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.6, 0, -22.7)
 
 [node name="KursiStaf_2" parent="RoomProps" unique_id=1447512372 instance=ExtResource("5_82yhy")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, -12.55)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, -22.05)
 
 [node name="BatasPelataran" type="StaticBody3D" parent="." unique_id=1359195033]
 collision_mask = 0
 
 [node name="Batas_Selatan" type="CollisionShape3D" parent="BatasPelataran" unique_id=1412550922]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 12.1)
+shape = SubResource("BoxShape3D_rg8go")
+
+[node name="Batas_UtaraKiri" type="CollisionShape3D" parent="BatasPelataran" unique_id=1762190871]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.6, 1.25, 6)
 shape = SubResource("BoxShape3D_y7fgu")
+
+[node name="Batas_UtaraKanan" type="CollisionShape3D" parent="BatasPelataran" unique_id=573533061]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.6, 1.25, 6)
+shape = SubResource("BoxShape3D_h48ut")
 
 [node name="Batas_Barat" type="CollisionShape3D" parent="BatasPelataran" unique_id=1573612248]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1, 1.25, 9)
@@ -439,4 +578,5 @@ script = ExtResource("8_82yhy")
 [editable path="Doors/Pintu_KelasR102"]
 [editable path="Doors/Pintu_KelasR103"]
 [editable path="Doors/Pintu_KelasR104"]
+[editable path="Doors/Pintu_KelasR105"]
 [editable path="Doors/Pintu_RuangStaf"]
