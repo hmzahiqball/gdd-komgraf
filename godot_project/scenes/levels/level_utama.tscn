@@ -1,0 +1,233 @@
+[gd_scene format=3 uid="uid://dhayq2ui80a1n"]
+
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_f5x73"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_b7qpo"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_f5x73"]
+sky_material = SubResource("ProceduralSkyMaterial_b7qpo")
+
+[sub_resource type="Environment" id="Environment_70kv3"]
+background_mode = 2
+sky = SubResource("Sky_f5x73")
+glow_enabled = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k5un7"]
+albedo_color = Color(0.23137255, 0.36862746, 0.21960784, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_5ap7w"]
+material = SubResource("StandardMaterial3D_k5un7")
+size = Vector3(12, 0.2, 6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x0myo"]
+size = Vector3(12, 0.2, 6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_myu3c"]
+albedo_color = Color(0.41960785, 0.26666668, 0.16470589, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_k5un7"]
+material = SubResource("StandardMaterial3D_myu3c")
+size = Vector3(7, 0.2, 6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_5ap7w"]
+size = Vector3(7, 0.2, 6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y7fgu"]
+albedo_color = Color(0.54901963, 0.56078434, 0.5803922, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_myu3c"]
+material = SubResource("StandardMaterial3D_y7fgu")
+size = Vector3(10, 0.2, 6)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_88jwi"]
+size = Vector3(10, 0.2, 6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_88jwi"]
+albedo_color = Color(0.54901963, 0.56078434, 0.5803922, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_y7fgu"]
+material = SubResource("StandardMaterial3D_88jwi")
+size = Vector3(10, 0.2, 18)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_k5un7"]
+size = Vector3(10, 0.2, 18)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cua5o"]
+albedo_color = Color(0.54901963, 0.56078434, 0.5803922, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_88jwi"]
+material = SubResource("StandardMaterial3D_cua5o")
+size = Vector3(7, 0.2, 12)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_myu3c"]
+size = Vector3(7, 0.2, 12)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_x0myo"]
+albedo_color = Color(0.8392157, 0.827451, 0.7882353, 1)
+roughness = 0.85
+
+[node name="LevelUtama" type="Node3D" unique_id=115130800]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2114856487]
+transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1216375314]
+environment = SubResource("Environment_70kv3")
+
+[node name="Floors" type="Node3D" parent="." unique_id=1119145307]
+
+[node name="LantaiRumput_Pelataran" type="StaticBody3D" parent="Floors" unique_id=24691707 groups=["Surface_Grass"]]
+collision_layer = 9
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floors/LantaiRumput_Pelataran" unique_id=26154958]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 9)
+mesh = SubResource("BoxMesh_5ap7w")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floors/LantaiRumput_Pelataran" unique_id=2074663997]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 9)
+shape = SubResource("BoxShape3D_x0myo")
+
+[node name="LantaiKayu_RuangStaf" type="StaticBody3D" parent="Floors" unique_id=1320690750 groups=["Surface_Wood"]]
+collision_layer = 9
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floors/LantaiKayu_RuangStaf" unique_id=824017900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -0.1, -15)
+mesh = SubResource("BoxMesh_k5un7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floors/LantaiKayu_RuangStaf" unique_id=1707256658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -0.1, -15)
+shape = SubResource("BoxShape3D_5ap7w")
+
+[node name="LantaiKeramik_Gedung" type="StaticBody3D" parent="Floors" unique_id=1191910504 groups=["Surface_Stone"]]
+collision_layer = 9
+collision_mask = 0
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floors/LantaiKeramik_Gedung" unique_id=1303269287]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 3)
+mesh = SubResource("BoxMesh_myu3c")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floors/LantaiKeramik_Gedung" unique_id=1423364202]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.1, 3)
+shape = SubResource("BoxShape3D_88jwi")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Floors/LantaiKeramik_Gedung" unique_id=1485724443]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, -0.1, -9)
+mesh = SubResource("BoxMesh_y7fgu")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Floors/LantaiKeramik_Gedung" unique_id=351074897]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, -0.1, -9)
+shape = SubResource("BoxShape3D_k5un7")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Floors/LantaiKeramik_Gedung" unique_id=297147840]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -0.1, -6)
+mesh = SubResource("BoxMesh_88jwi")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Floors/LantaiKeramik_Gedung" unique_id=1786298506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, -0.1, -6)
+shape = SubResource("BoxShape3D_myu3c")
+
+[node name="BuildingShell" type="CSGCombiner3D" parent="." unique_id=1429162426]
+material_override = SubResource("StandardMaterial3D_x0myo")
+use_collision = true
+collision_mask = 0
+
+[node name="BlokLobi" type="CSGBox3D" parent="BuildingShell" unique_id=1012404813]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, 3)
+size = Vector3(10.4, 3.4, 6.2)
+
+[node name="BlokUtama" type="CSGBox3D" parent="BuildingShell" unique_id=1747551779]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.7, -9)
+size = Vector3(17.4, 3.4, 18.4)
+
+[node name="Ruang_Lobi" type="CSGBox3D" parent="BuildingShell" unique_id=205009588]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 3)
+operation = 2
+size = Vector3(10, 3.2, 5.8)
+
+[node name="Ruang_Lorong" type="CSGBox3D" parent="BuildingShell" unique_id=678653490]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, -8.8)
+operation = 2
+size = Vector3(3, 3.2, 18.4)
+
+[node name="Ruang_LabR101" type="CSGBox3D" parent="BuildingShell" unique_id=1461549793]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1, 1.6, -4.5)
+operation = 2
+size = Vector3(6.8, 3.2, 8.7)
+
+[node name="Ruang_KelasR102" type="CSGBox3D" parent="BuildingShell" unique_id=1965380685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1, 1.6, -13.5)
+operation = 2
+size = Vector3(6.8, 3.2, 8.7)
+
+[node name="Ruang_KelasR103" type="CSGBox3D" parent="BuildingShell" unique_id=1403242489]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 1.6, -3)
+operation = 2
+size = Vector3(6.8, 3.2, 5.7)
+
+[node name="Ruang_KelasR104" type="CSGBox3D" parent="BuildingShell" unique_id=1433595610]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 1.6, -9)
+operation = 2
+size = Vector3(6.8, 3.2, 5.7)
+
+[node name="Ruang_Staf" type="CSGBox3D" parent="BuildingShell" unique_id=848399413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1, 1.6, -15)
+operation = 2
+size = Vector3(6.8, 3.2, 5.7)
+
+[node name="LubangPintu_Lobi" type="CSGBox3D" parent="BuildingShell" unique_id=1127244354]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 6)
+operation = 2
+size = Vector3(1.1, 2.2, 0.6)
+
+[node name="LubangPintu_LabR101" type="CSGBox3D" parent="BuildingShell" unique_id=1557329331]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.1, -4.5)
+operation = 2
+size = Vector3(0.6, 2.2, 1.1)
+
+[node name="LubangPintu_R102" type="CSGBox3D" parent="BuildingShell" unique_id=1016394155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.1, -13.5)
+operation = 2
+size = Vector3(0.6, 2.2, 1.1)
+
+[node name="LubangPintu_R103" type="CSGBox3D" parent="BuildingShell" unique_id=188713726]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.1, -3)
+operation = 2
+size = Vector3(0.6, 2.2, 1.1)
+
+[node name="LubangPintu_R104" type="CSGBox3D" parent="BuildingShell" unique_id=128027722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.1, -9)
+operation = 2
+size = Vector3(0.6, 2.2, 1.1)
+
+[node name="LubangPintu_RuangStaf" type="CSGBox3D" parent="BuildingShell" unique_id=1396568751]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.1, -15)
+operation = 2
+size = Vector3(0.6, 2.2, 1.1)
+
+[node name="Jendela_LabR101" type="CSGBox3D" parent="BuildingShell" unique_id=233153274]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.6, 1.95, -4.5)
+operation = 2
+size = Vector3(0.6, 1.1, 3.6)
+
+[node name="Jendela_R102" type="CSGBox3D" parent="BuildingShell" unique_id=649283784]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.6, 1.95, -13.5)
+operation = 2
+size = Vector3(0.6, 1.1, 3.6)
+
+[node name="Jendela_UjungLorong" type="CSGBox3D" parent="BuildingShell" unique_id=49840309]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, -18.1)
+operation = 2
+size = Vector3(1.8, 1.1, 0.6)
+
+[node name="Jendela_R104" type="CSGBox3D" parent="BuildingShell" unique_id=1660306224]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 1.95, -9)
+operation = 2
+size = Vector3(0.6, 1.1, 2.8)
+
+[node name="Player" parent="." unique_id=1256154166 instance=ExtResource("1_f5x73")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 10)

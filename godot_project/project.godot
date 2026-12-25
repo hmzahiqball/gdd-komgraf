@@ -16,7 +16,7 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 
 config/name="Lorong Senja"
 config/description="Game 3D First-Person Escape Room - Tim Not'Okeh (25IF2115 POLBAN)"
-run/main_scene="res://scenes/levels/sandbox_putra.tscn"
+run/main_scene="uid://dhayq2ui80a1n"
 config/features=PackedStringArray("4.7", "C#", "Forward Plus")
 
 [display]
