@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://b7lncpd502jlv"]
+
+[ext_resource type="PackedScene" uid="uid://c3iq7i6art3vp" path="res://assets/models/hilmi/komputer_lab.glb" id="1_xjp1q"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x0myo"]
+size = Vector3(0.78, 0.42, 0.4)
+
+[node name="PropKomputerLab" type="StaticBody3D" unique_id=1795256792]
+collision_layer = 5
+collision_mask = 0
+
+[node name="komputer_lab" parent="." unique_id=220433348 instance=ExtResource("1_xjp1q")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=358635200]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.21, 0.02)
+shape = SubResource("BoxShape3D_x0myo")
