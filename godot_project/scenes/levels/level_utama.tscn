@@ -3,9 +3,11 @@
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_f5x73"]
 [ext_resource type="PackedScene" uid="uid://b06w1hwf4uixo" path="res://scenes/levels/props/prop_pintu_gedung.tscn" id="2_mh15b"]
 [ext_resource type="PackedScene" uid="uid://c2anbun6uou0j" path="res://scenes/levels/props/prop_lampu_lorong.tscn" id="3_1w1lr"]
+[ext_resource type="Script" uid="uid://brak2bwkbi73h" path="res://scripts/environment/CorridorLightFlicker.cs" id="3_rg8go"]
 [ext_resource type="PackedScene" uid="uid://c8w75fqsx7oyp" path="res://scenes/levels/props/prop_meja_dosen.tscn" id="4_rg8go"]
 [ext_resource type="PackedScene" uid="uid://b4k8up7ydg4kk" path="res://scenes/levels/props/prop_kursi_kelas.tscn" id="5_82yhy"]
 [ext_resource type="PackedScene" uid="uid://b7lncpd502jlv" path="res://scenes/levels/props/prop_komputer_lab.tscn" id="6_h48ut"]
+[ext_resource type="Script" uid="uid://c16lmosww7g5c" path="res://scripts/environment/LightingManager.cs" id="8_82yhy"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_b7qpo"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -199,32 +201,32 @@ size = Vector3(6.8, 3.2, 5.7)
 [node name="LubangPintu_Lobi" type="CSGBox3D" parent="BuildingShell" unique_id=1127244354]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 6)
 operation = 2
-size = Vector3(1.1, 2.2, 0.6)
+size = Vector3(1.24, 2.32, 0.6)
 
 [node name="LubangPintu_LabR101" type="CSGBox3D" parent="BuildingShell" unique_id=1557329331]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.1, -4.5)
 operation = 2
-size = Vector3(0.6, 2.2, 1.1)
+size = Vector3(0.6, 2.32, 1.24)
 
 [node name="LubangPintu_R102" type="CSGBox3D" parent="BuildingShell" unique_id=1016394155]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.6, 1.1, -13.5)
 operation = 2
-size = Vector3(0.6, 2.2, 1.1)
+size = Vector3(0.6, 2.32, 1.24)
 
 [node name="LubangPintu_R103" type="CSGBox3D" parent="BuildingShell" unique_id=188713726]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.1, -3)
 operation = 2
-size = Vector3(0.6, 2.2, 1.1)
+size = Vector3(0.6, 2.32, 1.24)
 
 [node name="LubangPintu_R104" type="CSGBox3D" parent="BuildingShell" unique_id=128027722]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.1, -9)
 operation = 2
-size = Vector3(0.6, 2.2, 1.1)
+size = Vector3(0.6, 2.32, 1.24)
 
 [node name="LubangPintu_RuangStaf" type="CSGBox3D" parent="BuildingShell" unique_id=1396568751]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.6, 1.1, -15)
 operation = 2
-size = Vector3(0.6, 2.2, 1.1)
+size = Vector3(0.6, 2.32, 1.24)
 
 [node name="Jendela_LabR101" type="CSGBox3D" parent="BuildingShell" unique_id=233153274]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.6, 1.95, -4.5)
@@ -250,6 +252,9 @@ size = Vector3(0.6, 1.1, 2.8)
 
 [node name="Pintu_LobiUtama" parent="Doors" unique_id=906574793 instance=ExtResource("2_mh15b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+
+[node name="DaunPintu" parent="Doors/Pintu_LobiUtama" index="1" unique_id=149200221]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.54, 0, 0)
 
 [node name="Pintu_LabR101" parent="Doors" unique_id=140004444 instance=ExtResource("2_mh15b")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.6, 0, -4.5)
@@ -279,6 +284,7 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.5
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.6, 0, -15)
 
 [node name="CorridorLights" type="Node3D" parent="." unique_id=614778645]
+script = ExtResource("3_rg8go")
 
 [node name="LampuLorong_1" parent="CorridorLights" unique_id=775994042 instance=ExtResource("3_1w1lr")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.5, 2.25, -0.8)
@@ -410,6 +416,23 @@ shape = SubResource("BoxShape3D_cua5o")
 [node name="Batas_Timur" type="CollisionShape3D" parent="BatasPelataran" unique_id=298932678]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1, 1.25, 9)
 shape = SubResource("BoxShape3D_73sfd")
+
+[node name="DayCeilingLights" type="Node3D" parent="." unique_id=1346648233]
+
+[node name="LampuPlafon_Lobi" type="OmniLight3D" parent="DayCeilingLights" unique_id=79480052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, 3)
+light_color = Color(0.9839807, 0.9536566, 0.9817017, 1)
+light_energy = 1.2
+omni_range = 9.0
+
+[node name="LampuPlafon_LabR101" type="OmniLight3D" parent="DayCeilingLights" unique_id=1264881783]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.1, 3, -4.5)
+light_color = Color(0.9490196, 0.9647059, 1, 1)
+light_energy = 1.3
+omni_range = 9.0
+
+[node name="LightingManager" type="Node3D" parent="." unique_id=1206630978]
+script = ExtResource("8_82yhy")
 
 [editable path="Doors/Pintu_LobiUtama"]
 [editable path="Doors/Pintu_LabR101"]
