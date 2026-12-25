@@ -1,6 +1,11 @@
 [gd_scene format=3 uid="uid://dhayq2ui80a1n"]
 
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_f5x73"]
+[ext_resource type="PackedScene" uid="uid://b06w1hwf4uixo" path="res://scenes/levels/props/prop_pintu_gedung.tscn" id="2_mh15b"]
+[ext_resource type="PackedScene" uid="uid://c2anbun6uou0j" path="res://scenes/levels/props/prop_lampu_lorong.tscn" id="3_1w1lr"]
+[ext_resource type="PackedScene" uid="uid://c8w75fqsx7oyp" path="res://scenes/levels/props/prop_meja_dosen.tscn" id="4_rg8go"]
+[ext_resource type="PackedScene" uid="uid://b4k8up7ydg4kk" path="res://scenes/levels/props/prop_kursi_kelas.tscn" id="5_82yhy"]
+[ext_resource type="PackedScene" uid="uid://b7lncpd502jlv" path="res://scenes/levels/props/prop_komputer_lab.tscn" id="6_h48ut"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_b7qpo"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -68,7 +73,19 @@ size = Vector3(7, 0.2, 12)
 albedo_color = Color(0.8392157, 0.827451, 0.7882353, 1)
 roughness = 0.85
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_y7fgu"]
+size = Vector3(12.4, 2.5, 0.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cua5o"]
+size = Vector3(0.2, 2.5, 6.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_73sfd"]
+size = Vector3(0.2, 2.5, 6.2)
+
 [node name="LevelUtama" type="Node3D" unique_id=115130800]
+
+[node name="Player" parent="." unique_id=1256154166 instance=ExtResource("1_f5x73")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 10)
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2114856487]
 transform = Transform3D(-0.8660254, -0.43301278, 0.25, 0, 0.49999997, 0.86602545, -0.50000006, 0.75, -0.43301266, 0, 0, 0)
@@ -229,5 +246,174 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.6, 1.95, -9)
 operation = 2
 size = Vector3(0.6, 1.1, 2.8)
 
-[node name="Player" parent="." unique_id=1256154166 instance=ExtResource("1_f5x73")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 10)
+[node name="Doors" type="Node3D" parent="." unique_id=1399855802]
+
+[node name="Pintu_LobiUtama" parent="Doors" unique_id=906574793 instance=ExtResource("2_mh15b")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 6)
+
+[node name="Pintu_LabR101" parent="Doors" unique_id=140004444 instance=ExtResource("2_mh15b")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.6, 0, -4.5)
+
+[node name="DaunPintu" parent="Doors/Pintu_LabR101" index="1" unique_id=149200221]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.54, 0, 0)
+
+[node name="Pintu_KelasR102" parent="Doors" unique_id=230675457 instance=ExtResource("2_mh15b")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.6, 0, -13.5)
+
+[node name="DaunPintu" parent="Doors/Pintu_KelasR102" index="1" unique_id=149200221]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.54, 0, 0)
+
+[node name="Pintu_KelasR103" parent="Doors" unique_id=1729369509 instance=ExtResource("2_mh15b")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.6, 0, -3)
+
+[node name="DaunPintu" parent="Doors/Pintu_KelasR103" index="1" unique_id=149200221]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.54, 0, 0)
+
+[node name="Pintu_KelasR104" parent="Doors" unique_id=229537888 instance=ExtResource("2_mh15b")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.6, 0, -9)
+
+[node name="DaunPintu" parent="Doors/Pintu_KelasR104" index="1" unique_id=149200221]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.54, 0, 0)
+
+[node name="Pintu_RuangStaf" parent="Doors" unique_id=392046418 instance=ExtResource("2_mh15b")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.6, 0, -15)
+
+[node name="CorridorLights" type="Node3D" parent="." unique_id=614778645]
+
+[node name="LampuLorong_1" parent="CorridorLights" unique_id=775994042 instance=ExtResource("3_1w1lr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.5, 2.25, -0.8)
+
+[node name="LampuLorong_2" parent="CorridorLights" unique_id=1287511743 instance=ExtResource("3_1w1lr")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.5, 2.25, -2.2)
+
+[node name="LampuLorong_3" parent="CorridorLights" unique_id=790434458 instance=ExtResource("3_1w1lr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.5, 2.25, -6)
+
+[node name="LampuLorong_4" parent="CorridorLights" unique_id=501286163 instance=ExtResource("3_1w1lr")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.5, 2.25, -9)
+
+[node name="LampuLorong_5" parent="CorridorLights" unique_id=236035933 instance=ExtResource("3_1w1lr")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.5, 2.25, -16.5)
+
+[node name="RoomProps" type="Node3D" parent="." unique_id=937630796]
+
+[node name="Meja_Resepsionis" parent="RoomProps" unique_id=174211088 instance=ExtResource("4_rg8go")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3.4, 0, 3)
+
+[node name="Kursi_Resepsionis" parent="RoomProps" unique_id=100173832 instance=ExtResource("5_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.2, 0, 3)
+
+[node name="MejaLab_TugasUtama" parent="RoomProps" unique_id=2002792541 instance=ExtResource("4_rg8go")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.8, 0, -4.5)
+
+[node name="Komputer_TugasUtama" parent="RoomProps" unique_id=1795256792 instance=ExtResource("6_h48ut")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.8, 0.78, -4.5)
+
+[node name="KursiLab_TugasUtama" parent="RoomProps" unique_id=772098771 instance=ExtResource("5_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6, 0, -4.5)
+
+[node name="MejaLab_2" parent="RoomProps" unique_id=1204760372 instance=ExtResource("4_rg8go")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.8, 0, -2)
+
+[node name="MejaLab_3" parent="RoomProps" unique_id=1263273390 instance=ExtResource("4_rg8go")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.8, 0, -7)
+
+[node name="KomputerLab_2" parent="RoomProps" unique_id=591570641 instance=ExtResource("6_h48ut")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.8, 0.78, -2)
+
+[node name="KomputerLab_3" parent="RoomProps" unique_id=1043048543 instance=ExtResource("6_h48ut")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.8, 0.78, -7)
+
+[node name="KursiLab_2" parent="RoomProps" unique_id=1577222575 instance=ExtResource("5_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6, 0, -2)
+
+[node name="KursiLab_3" parent="RoomProps" unique_id=1288690220 instance=ExtResource("5_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -6, 0, -7)
+
+[node name="MejaDosen_R102" parent="RoomProps" unique_id=1550075512 instance=ExtResource("4_rg8go")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -3.5, 0, -16.6)
+
+[node name="MejaDosen_R103" parent="RoomProps" unique_id=759541925 instance=ExtResource("4_rg8go")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.1, 0, -1.5)
+
+[node name="MejaDosen_R104" parent="RoomProps" unique_id=1346813428 instance=ExtResource("4_rg8go")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.1, 0, -7.5)
+
+[node name="KursiDosen_R102" parent="RoomProps" unique_id=959038450 instance=ExtResource("5_82yhy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, -17.3)
+
+[node name="KursiDosen_R103" parent="RoomProps" unique_id=1317775686 instance=ExtResource("5_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.8, 0, -1.5)
+
+[node name="KursiDosen_R104" parent="RoomProps" unique_id=1001351390 instance=ExtResource("5_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.8, 0, -7.5)
+
+[node name="KursiMahasiswa_R102_1" parent="RoomProps" unique_id=154696638 instance=ExtResource("5_82yhy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.5, 0, -14.2)
+
+[node name="KursiMahasiswa_R102_2" parent="RoomProps" unique_id=167170303 instance=ExtResource("5_82yhy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.2, 0, -14.2)
+
+[node name="KursiMahasiswa_R102_3" parent="RoomProps" unique_id=1632520958 instance=ExtResource("5_82yhy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -4.5, 0, -12.2)
+
+[node name="KursiMahasiswa_R102_4" parent="RoomProps" unique_id=1259279742 instance=ExtResource("5_82yhy")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.2, 0, -12.2)
+
+[node name="KursiMahasiswa_R103_1" parent="RoomProps" unique_id=280883826 instance=ExtResource("5_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.2, 0, -2)
+
+[node name="KursiMahasiswa_R103_2" parent="RoomProps" unique_id=1741048830 instance=ExtResource("5_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.2, 0, -4)
+
+[node name="KursiMahasiswa_R103_3" parent="RoomProps" unique_id=1797831893 instance=ExtResource("5_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.6, 0, -2)
+
+[node name="KursiMahasiswa_R103_4" parent="RoomProps" unique_id=18937577 instance=ExtResource("5_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.6, 0, -4)
+
+[node name="KursiMahasiswa_R104_1" parent="RoomProps" unique_id=1028974558 instance=ExtResource("5_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.2, 0, -8)
+
+[node name="KursiMahasiswa_R104_2" parent="RoomProps" unique_id=892785440 instance=ExtResource("5_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 4.2, 0, -10)
+
+[node name="KursiMahasiswa_R104_3" parent="RoomProps" unique_id=1636815398 instance=ExtResource("5_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.6, 0, -8)
+
+[node name="KursiMahasiswa_R104_4" parent="RoomProps" unique_id=930566402 instance=ExtResource("5_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 5.6, 0, -10)
+
+[node name="MejaStaf_Utama" parent="RoomProps" unique_id=97058134 instance=ExtResource("4_rg8go")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 6.4, 0, -15)
+
+[node name="KursiStaf_Utama" parent="RoomProps" unique_id=988713829 instance=ExtResource("5_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.2, 0, -15)
+
+[node name="MejaStaf_2" parent="RoomProps" unique_id=1241165465 instance=ExtResource("4_rg8go")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 4.6, 0, -13.2)
+
+[node name="KursiStaf_2" parent="RoomProps" unique_id=1447512372 instance=ExtResource("5_82yhy")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.6, 0, -12.55)
+
+[node name="BatasPelataran" type="StaticBody3D" parent="." unique_id=1359195033]
+collision_mask = 0
+
+[node name="Batas_Selatan" type="CollisionShape3D" parent="BatasPelataran" unique_id=1412550922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.25, 12.1)
+shape = SubResource("BoxShape3D_y7fgu")
+
+[node name="Batas_Barat" type="CollisionShape3D" parent="BatasPelataran" unique_id=1573612248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.1, 1.25, 9)
+shape = SubResource("BoxShape3D_cua5o")
+
+[node name="Batas_Timur" type="CollisionShape3D" parent="BatasPelataran" unique_id=298932678]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.1, 1.25, 9)
+shape = SubResource("BoxShape3D_73sfd")
+
+[editable path="Doors/Pintu_LobiUtama"]
+[editable path="Doors/Pintu_LabR101"]
+[editable path="Doors/Pintu_KelasR102"]
+[editable path="Doors/Pintu_KelasR103"]
+[editable path="Doors/Pintu_KelasR104"]
+[editable path="Doors/Pintu_RuangStaf"]
