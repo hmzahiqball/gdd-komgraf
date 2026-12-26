@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://trhmdipfl6s8"]
+
+[ext_resource type="PackedScene" uid="uid://dkcirajk1iawg" path="res://assets/models/external/kursi_dosen_kantor.glb" id="1_ha0ah"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ycyxi"]
+albedo_color = Color(0.5411765, 0.5647059, 0.6, 1)
+metallic = 0.75
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ui32p"]
+albedo_color = Color(0.5411765, 0.5647059, 0.6, 1)
+metallic = 0.75
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pbsg2"]
+albedo_color = Color(0.11764706, 0.1254902, 0.14117648, 1)
+roughness = 0.55
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hpxsd"]
+albedo_color = Color(0.17254902, 0.1882353, 0.21176471, 1)
+roughness = 0.45
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x0myo"]
+size = Vector3(0.54, 0.97, 0.5)
+
+[node name="PropKursiDosenExt" type="StaticBody3D" unique_id=1230401584]
+collision_mask = 0
+
+[node name="kursi_dosen_kantor" parent="." unique_id=1355446326 instance=ExtResource("1_ha0ah")]
+transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, -0.27, 0, 0.25)
+
+[node name="chairDesk(Clone)" parent="kursi_dosen_kantor" index="0" unique_id=2005917617]
+material_override = SubResource("StandardMaterial3D_ycyxi")
+surface_material_override/0 = SubResource("StandardMaterial3D_ui32p")
+
+[node name="chair" parent="kursi_dosen_kantor/chairDesk(Clone)" index="0" unique_id=199691568]
+surface_material_override/0 = SubResource("StandardMaterial3D_pbsg2")
+surface_material_override/1 = SubResource("StandardMaterial3D_hpxsd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1815175251]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.485, 0)
+shape = SubResource("BoxShape3D_x0myo")
+
+[editable path="kursi_dosen_kantor"]

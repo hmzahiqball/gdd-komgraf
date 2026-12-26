@@ -7,7 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://c8w75fqsx7oyp" path="res://scenes/levels/props/prop_meja_dosen.tscn" id="4_rg8go"]
 [ext_resource type="PackedScene" uid="uid://b4k8up7ydg4kk" path="res://scenes/levels/props/prop_kursi_kelas.tscn" id="5_82yhy"]
 [ext_resource type="PackedScene" uid="uid://b7lncpd502jlv" path="res://scenes/levels/props/prop_komputer_lab.tscn" id="6_h48ut"]
+[ext_resource type="PackedScene" uid="uid://trhmdipfl6s8" path="res://scenes/levels/props/prop_kursi_dosen_ext.tscn" id="6_vtisv"]
+[ext_resource type="PackedScene" uid="uid://dybj0vi4lrnyo" path="res://scenes/levels/props/prop_kursi_kuliah.tscn" id="7_82yhy"]
 [ext_resource type="Script" uid="uid://c16lmosww7g5c" path="res://scripts/environment/LightingManager.cs" id="8_82yhy"]
+[ext_resource type="PackedScene" uid="uid://b7uitagt4l5fp" path="res://scenes/levels/props/prop_kursi_staf_ext.tscn" id="10_vtisv"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_b7qpo"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -36,10 +39,10 @@ albedo_color = Color(0.41960785, 0.26666668, 0.16470589, 1)
 
 [sub_resource type="BoxMesh" id="BoxMesh_k5un7"]
 material = SubResource("StandardMaterial3D_myu3c")
-size = Vector3(12.2, 0.2, 10.2)
+size = Vector3(15.8, 0.2, 10.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_5ap7w"]
-size = Vector3(12.2, 0.2, 10.2)
+size = Vector3(15.8, 0.2, 10.2)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y7fgu"]
 albedo_color = Color(0.54901963, 0.56078434, 0.5803922, 1)
@@ -157,11 +160,11 @@ collision_layer = 9
 collision_mask = 0
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Floors/LantaiKayu_RuangStaf" unique_id=824017900]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7, -0.1, -31.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, -0.1, -31.6)
 mesh = SubResource("BoxMesh_k5un7")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floors/LantaiKayu_RuangStaf" unique_id=1707256658]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7, -0.1, -31.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, -0.1, -31.6)
 shape = SubResource("BoxShape3D_5ap7w")
 
 [node name="LantaiKeramik_Gedung" type="StaticBody3D" parent="Floors" unique_id=1191910504 groups=["Surface_Stone"]]
@@ -282,8 +285,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.5, 1.7, -5.5)
 size = Vector3(10, 3.4, 8)
 
 [node name="BlokRuangStaf" type="CSGBox3D" parent="BuildingShell" unique_id=944358878]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7, 1.7, -31.6)
-size = Vector3(12.4, 3.4, 10.4)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 1.7, -31.6)
+size = Vector3(16, 3.4, 10.4)
 
 [node name="Ruang_Lobi" type="CSGBox3D" parent="BuildingShell" unique_id=205009588]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 4.5)
@@ -331,9 +334,9 @@ operation = 2
 size = Vector3(9.6, 3.2, 7.6)
 
 [node name="Ruang_Staf" type="CSGBox3D" parent="BuildingShell" unique_id=848399413]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.7, 1.6, -31.6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.5, 1.6, -31.6)
 operation = 2
-size = Vector3(12, 3.2, 10)
+size = Vector3(15.6, 3.2, 10)
 
 [node name="LubangPintu_Lobi" type="CSGBox3D" parent="BuildingShell" unique_id=1127244354]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 9)
@@ -446,6 +449,9 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.5
 [node name="Pintu_RuangStaf" parent="Doors" unique_id=392046418 instance=ExtResource("2_mh15b")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.6, 0, -31.6)
 
+[node name="DaunPintu" parent="Doors/Pintu_RuangStaf" index="1" unique_id=149200221]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.54, 0, 0)
+
 [node name="CorridorLights" type="Node3D" parent="." unique_id=614778645]
 script = ExtResource("3_rg8go")
 
@@ -487,191 +493,389 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 16, 
 
 [node name="RoomProps" type="Node3D" parent="." unique_id=937630796]
 
-[node name="Meja_Resepsionis" parent="RoomProps" unique_id=174211088 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -4.8, 0, 4.5)
-
-[node name="Kursi_Resepsionis" parent="RoomProps" unique_id=100173832 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.6, 0, 4.5)
-
 [node name="SetPerabot_R102" type="Node3D" parent="RoomProps" unique_id=1931566384]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0, -22)
 
 [node name="MejaDosen" parent="RoomProps/SetPerabot_R102" unique_id=1989432245 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.5, 0, -1.8)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.6, 0, -1.8)
 
-[node name="KursiDosen" parent="RoomProps/SetPerabot_R102" unique_id=1084677027 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.2, 0, -1.8)
+[node name="KursiDosen" parent="RoomProps/SetPerabot_R102" unique_id=1230401584 instance=ExtResource("6_vtisv")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.28, 0, -1.8)
 
-[node name="MejaMahasiswa" parent="RoomProps/SetPerabot_R102" unique_id=865635673 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3, 0, -1.4)
+[node name="Baris_1" type="Node3D" parent="RoomProps/SetPerabot_R102" unique_id=1420853549]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, 0)
 
-[node name="MejaMahasiswa2" parent="RoomProps/SetPerabot_R102" unique_id=971595482 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.8, 0, -1.4)
+[node name="Kursi1" parent="RoomProps/SetPerabot_R102/Baris_1" unique_id=357452188 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -2.4)
 
-[node name="MejaMahasiswa3" parent="RoomProps/SetPerabot_R102" unique_id=490861843 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.4, 0, -1.4)
+[node name="Kursi2" parent="RoomProps/SetPerabot_R102/Baris_1" unique_id=969430763 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -1.2)
 
-[node name="MejaMahasiswa4" parent="RoomProps/SetPerabot_R102" unique_id=659383147 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3, 0, 1.4)
+[node name="Kursi3" parent="RoomProps/SetPerabot_R102/Baris_1" unique_id=1966774099 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 
-[node name="MejaMahasiswa5" parent="RoomProps/SetPerabot_R102" unique_id=1717356129 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.8, 0, 1.4)
+[node name="Kursi4" parent="RoomProps/SetPerabot_R102/Baris_1" unique_id=1011262523 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 1.2)
 
-[node name="MejaMahasiswa6" parent="RoomProps/SetPerabot_R102" unique_id=787898293 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.4, 0, 1.4)
+[node name="Kursi5" parent="RoomProps/SetPerabot_R102/Baris_1" unique_id=1454460429 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 2.4)
 
-[node name="KursiMahasiswa" parent="RoomProps/SetPerabot_R102" unique_id=435480406 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.75, 0, -1.4)
+[node name="Baris_2" type="Node3D" parent="RoomProps/SetPerabot_R102" unique_id=1217082738]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0, 0)
 
-[node name="KursiMahasiswa2" parent="RoomProps/SetPerabot_R102" unique_id=1065599450 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.55, 0, -1.4)
+[node name="Kursi1" parent="RoomProps/SetPerabot_R102/Baris_2" unique_id=852843777 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -2.4)
 
-[node name="KursiMahasiswa3" parent="RoomProps/SetPerabot_R102" unique_id=1102657148 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.65, 0, -1.4)
+[node name="Kursi2" parent="RoomProps/SetPerabot_R102/Baris_2" unique_id=1711031417 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -1.2)
 
-[node name="KursiMahasiswa4" parent="RoomProps/SetPerabot_R102" unique_id=2028159361 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.75, 0, 1.4)
+[node name="Kursi3" parent="RoomProps/SetPerabot_R102/Baris_2" unique_id=416470200 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 
-[node name="KursiMahasiswa5" parent="RoomProps/SetPerabot_R102" unique_id=1256631321 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.55, 0, 1.4)
+[node name="Kursi4" parent="RoomProps/SetPerabot_R102/Baris_2" unique_id=1909387018 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 1.2)
 
-[node name="KursiMahasiswa6" parent="RoomProps/SetPerabot_R102" unique_id=1603129768 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.65, 0, 1.4)
+[node name="Kursi5" parent="RoomProps/SetPerabot_R102/Baris_2" unique_id=1423758567 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 2.4)
 
-[node name="SetPerabot_R103" type="Node3D" parent="RoomProps" unique_id=2061745388]
+[node name="Baris_3" type="Node3D" parent="RoomProps/SetPerabot_R102" unique_id=938977470]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0, 0)
+
+[node name="Kursi1" parent="RoomProps/SetPerabot_R102/Baris_3" unique_id=1283556298 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -2.4)
+
+[node name="Kursi2" parent="RoomProps/SetPerabot_R102/Baris_3" unique_id=1281756189 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -1.2)
+
+[node name="Kursi3" parent="RoomProps/SetPerabot_R102/Baris_3" unique_id=1702389232 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="Kursi4" parent="RoomProps/SetPerabot_R102/Baris_3" unique_id=1965339052 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 1.2)
+
+[node name="Kursi5" parent="RoomProps/SetPerabot_R102/Baris_3" unique_id=838230330 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 2.4)
+
+[node name="Baris_4" type="Node3D" parent="RoomProps/SetPerabot_R102" unique_id=1606674913]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.95, 0, 0)
+
+[node name="Kursi1" parent="RoomProps/SetPerabot_R102/Baris_4" unique_id=2139350293 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -2.4)
+
+[node name="Kursi2" parent="RoomProps/SetPerabot_R102/Baris_4" unique_id=899496033 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -1.2)
+
+[node name="Kursi3" parent="RoomProps/SetPerabot_R102/Baris_4" unique_id=1167233772 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="Kursi4" parent="RoomProps/SetPerabot_R102/Baris_4" unique_id=34446856 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 1.2)
+
+[node name="Kursi5" parent="RoomProps/SetPerabot_R102/Baris_4" unique_id=1993266921 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 2.4)
+
+[node name="Baris_5" type="Node3D" parent="RoomProps/SetPerabot_R102" unique_id=2065242557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, 0)
+
+[node name="Kursi1" parent="RoomProps/SetPerabot_R102/Baris_5" unique_id=1008380385 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -2.4)
+
+[node name="Kursi2" parent="RoomProps/SetPerabot_R102/Baris_5" unique_id=275350140 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -1.2)
+
+[node name="Kursi3" parent="RoomProps/SetPerabot_R102/Baris_5" unique_id=318447116 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="Kursi4" parent="RoomProps/SetPerabot_R102/Baris_5" unique_id=908157576 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 1.2)
+
+[node name="SetPerabot_R103" type="Node3D" parent="RoomProps" unique_id=199406141]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.5, 0, -16.5)
 
-[node name="MejaDosen" parent="RoomProps/SetPerabot_R103" unique_id=1383058797 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.5, 0, -1.8)
+[node name="MejaDosen" parent="RoomProps/SetPerabot_R103" unique_id=174211088 instance=ExtResource("4_rg8go")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.6, 0, -1.8)
 
-[node name="KursiDosen" parent="RoomProps/SetPerabot_R103" unique_id=1438338183 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.2, 0, -1.8)
+[node name="KursiDosen" parent="RoomProps/SetPerabot_R103" unique_id=1773667238 instance=ExtResource("6_vtisv")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.28, 0, -1.8)
 
-[node name="MejaMahasiswa" parent="RoomProps/SetPerabot_R103" unique_id=1240466324 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3, 0, -1.4)
+[node name="Baris_1" type="Node3D" parent="RoomProps/SetPerabot_R103" unique_id=1645607023]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, 0)
 
-[node name="MejaMahasiswa2" parent="RoomProps/SetPerabot_R103" unique_id=1398863977 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.8, 0, -1.4)
+[node name="Kursi1" parent="RoomProps/SetPerabot_R103/Baris_1" unique_id=631677113 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -2.4)
 
-[node name="MejaMahasiswa3" parent="RoomProps/SetPerabot_R103" unique_id=779903171 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.4, 0, -1.4)
+[node name="Kursi2" parent="RoomProps/SetPerabot_R103/Baris_1" unique_id=1178592474 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -1.2)
 
-[node name="MejaMahasiswa4" parent="RoomProps/SetPerabot_R103" unique_id=1614042218 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3, 0, 1.4)
+[node name="Kursi3" parent="RoomProps/SetPerabot_R103/Baris_1" unique_id=142885203 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 
-[node name="MejaMahasiswa5" parent="RoomProps/SetPerabot_R103" unique_id=988016075 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.8, 0, 1.4)
+[node name="Kursi4" parent="RoomProps/SetPerabot_R103/Baris_1" unique_id=844198441 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 1.2)
 
-[node name="MejaMahasiswa6" parent="RoomProps/SetPerabot_R103" unique_id=1391828974 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.4, 0, 1.4)
+[node name="Kursi5" parent="RoomProps/SetPerabot_R103/Baris_1" unique_id=1653001620 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 2.4)
 
-[node name="KursiMahasiswa" parent="RoomProps/SetPerabot_R103" unique_id=674290592 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.75, 0, -1.4)
+[node name="Baris_2" type="Node3D" parent="RoomProps/SetPerabot_R103" unique_id=1851774046]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0, 0)
 
-[node name="KursiMahasiswa2" parent="RoomProps/SetPerabot_R103" unique_id=973823818 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.55, 0, -1.4)
+[node name="Kursi1" parent="RoomProps/SetPerabot_R103/Baris_2" unique_id=879593007 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -2.4)
 
-[node name="KursiMahasiswa3" parent="RoomProps/SetPerabot_R103" unique_id=150030352 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.65, 0, -1.4)
+[node name="Kursi2" parent="RoomProps/SetPerabot_R103/Baris_2" unique_id=1249175508 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -1.2)
 
-[node name="KursiMahasiswa4" parent="RoomProps/SetPerabot_R103" unique_id=299829062 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.75, 0, 1.4)
+[node name="Kursi3" parent="RoomProps/SetPerabot_R103/Baris_2" unique_id=545050359 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 
-[node name="KursiMahasiswa5" parent="RoomProps/SetPerabot_R103" unique_id=1131315274 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.55, 0, 1.4)
+[node name="Kursi4" parent="RoomProps/SetPerabot_R103/Baris_2" unique_id=358699744 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 1.2)
 
-[node name="KursiMahasiswa6" parent="RoomProps/SetPerabot_R103" unique_id=1135917257 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.65, 0, 1.4)
+[node name="Kursi5" parent="RoomProps/SetPerabot_R103/Baris_2" unique_id=1760533573 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 2.4)
 
-[node name="SetPerabot_R104" type="Node3D" parent="RoomProps" unique_id=1535180450]
+[node name="Baris_3" type="Node3D" parent="RoomProps/SetPerabot_R103" unique_id=1294293231]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0, 0)
+
+[node name="Kursi1" parent="RoomProps/SetPerabot_R103/Baris_3" unique_id=690708726 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -2.4)
+
+[node name="Kursi2" parent="RoomProps/SetPerabot_R103/Baris_3" unique_id=48005020 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -1.2)
+
+[node name="Kursi3" parent="RoomProps/SetPerabot_R103/Baris_3" unique_id=1268312586 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="Kursi4" parent="RoomProps/SetPerabot_R103/Baris_3" unique_id=1682853650 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 1.2)
+
+[node name="Kursi5" parent="RoomProps/SetPerabot_R103/Baris_3" unique_id=1691457045 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 2.4)
+
+[node name="Baris_4" type="Node3D" parent="RoomProps/SetPerabot_R103" unique_id=1969408475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.95, 0, 0)
+
+[node name="Kursi1" parent="RoomProps/SetPerabot_R103/Baris_4" unique_id=2060656716 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -2.4)
+
+[node name="Kursi2" parent="RoomProps/SetPerabot_R103/Baris_4" unique_id=2119911129 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -1.2)
+
+[node name="Kursi3" parent="RoomProps/SetPerabot_R103/Baris_4" unique_id=988540464 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="Kursi4" parent="RoomProps/SetPerabot_R103/Baris_4" unique_id=846876053 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 1.2)
+
+[node name="Kursi5" parent="RoomProps/SetPerabot_R103/Baris_4" unique_id=1701627225 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 2.4)
+
+[node name="Baris_5" type="Node3D" parent="RoomProps/SetPerabot_R103" unique_id=1937678984]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, 0)
+
+[node name="Kursi1" parent="RoomProps/SetPerabot_R103/Baris_5" unique_id=630204920 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -2.4)
+
+[node name="Kursi2" parent="RoomProps/SetPerabot_R103/Baris_5" unique_id=1397259820 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -1.2)
+
+[node name="Kursi4" parent="RoomProps/SetPerabot_R103/Baris_5" unique_id=1129362350 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 1.2)
+
+[node name="Kursi5" parent="RoomProps/SetPerabot_R103/Baris_5" unique_id=1148185956 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 2.4)
+
+[node name="SetPerabot_R104" type="Node3D" parent="RoomProps" unique_id=1896948358]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4, 0, 0)
 
-[node name="MejaDosen" parent="RoomProps/SetPerabot_R104" unique_id=1463310012 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.5, 0, -1.8)
+[node name="MejaDosen" parent="RoomProps/SetPerabot_R104" unique_id=1773682703 instance=ExtResource("4_rg8go")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.6, 0, -1.8)
 
-[node name="KursiDosen" parent="RoomProps/SetPerabot_R104" unique_id=1831068229 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.2, 0, -1.8)
+[node name="KursiDosen" parent="RoomProps/SetPerabot_R104" unique_id=2074107161 instance=ExtResource("6_vtisv")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.28, 0, -1.8)
 
-[node name="MejaMahasiswa" parent="RoomProps/SetPerabot_R104" unique_id=1547379973 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3, 0, -1.4)
+[node name="Baris_1" type="Node3D" parent="RoomProps/SetPerabot_R104" unique_id=1765579635]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, 0)
 
-[node name="MejaMahasiswa2" parent="RoomProps/SetPerabot_R104" unique_id=511268735 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.8, 0, -1.4)
+[node name="Kursi1" parent="RoomProps/SetPerabot_R104/Baris_1" unique_id=903574296 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -2.4)
 
-[node name="MejaMahasiswa3" parent="RoomProps/SetPerabot_R104" unique_id=1251748966 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.4, 0, -1.4)
+[node name="Kursi2" parent="RoomProps/SetPerabot_R104/Baris_1" unique_id=1916390525 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -1.2)
 
-[node name="MejaMahasiswa4" parent="RoomProps/SetPerabot_R104" unique_id=1608125561 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3, 0, 1.4)
+[node name="Kursi3" parent="RoomProps/SetPerabot_R104/Baris_1" unique_id=803446408 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 
-[node name="MejaMahasiswa5" parent="RoomProps/SetPerabot_R104" unique_id=750063299 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.8, 0, 1.4)
+[node name="Kursi4" parent="RoomProps/SetPerabot_R104/Baris_1" unique_id=843978393 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 1.2)
 
-[node name="MejaMahasiswa6" parent="RoomProps/SetPerabot_R104" unique_id=1384964599 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.4, 0, 1.4)
+[node name="Kursi5" parent="RoomProps/SetPerabot_R104/Baris_1" unique_id=1756736423 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 2.4)
 
-[node name="KursiMahasiswa" parent="RoomProps/SetPerabot_R104" unique_id=360381308 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.75, 0, -1.4)
+[node name="Baris_2" type="Node3D" parent="RoomProps/SetPerabot_R104" unique_id=941022644]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0, 0)
 
-[node name="KursiMahasiswa2" parent="RoomProps/SetPerabot_R104" unique_id=797999581 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.55, 0, -1.4)
+[node name="Kursi1" parent="RoomProps/SetPerabot_R104/Baris_2" unique_id=1552378862 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -2.4)
 
-[node name="KursiMahasiswa3" parent="RoomProps/SetPerabot_R104" unique_id=240257649 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.65, 0, -1.4)
+[node name="Kursi2" parent="RoomProps/SetPerabot_R104/Baris_2" unique_id=162135392 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -1.2)
 
-[node name="KursiMahasiswa4" parent="RoomProps/SetPerabot_R104" unique_id=159296398 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.75, 0, 1.4)
+[node name="Kursi3" parent="RoomProps/SetPerabot_R104/Baris_2" unique_id=1138772881 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 
-[node name="KursiMahasiswa5" parent="RoomProps/SetPerabot_R104" unique_id=249067506 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.55, 0, 1.4)
+[node name="Kursi4" parent="RoomProps/SetPerabot_R104/Baris_2" unique_id=1238948209 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 1.2)
 
-[node name="KursiMahasiswa6" parent="RoomProps/SetPerabot_R104" unique_id=1031414537 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.65, 0, 1.4)
+[node name="Kursi5" parent="RoomProps/SetPerabot_R104/Baris_2" unique_id=1154401081 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 2.4)
 
-[node name="SetPerabot_R105" type="Node3D" parent="RoomProps" unique_id=1693296321]
+[node name="Baris_3" type="Node3D" parent="RoomProps/SetPerabot_R104" unique_id=1225126063]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0, 0)
+
+[node name="Kursi1" parent="RoomProps/SetPerabot_R104/Baris_3" unique_id=1922995450 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -2.4)
+
+[node name="Kursi2" parent="RoomProps/SetPerabot_R104/Baris_3" unique_id=550398306 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -1.2)
+
+[node name="Kursi3" parent="RoomProps/SetPerabot_R104/Baris_3" unique_id=1284315723 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="Kursi4" parent="RoomProps/SetPerabot_R104/Baris_3" unique_id=1841856231 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 1.2)
+
+[node name="Kursi5" parent="RoomProps/SetPerabot_R104/Baris_3" unique_id=181516510 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 2.4)
+
+[node name="Baris_4" type="Node3D" parent="RoomProps/SetPerabot_R104" unique_id=1758838148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.95, 0, 0)
+
+[node name="Kursi1" parent="RoomProps/SetPerabot_R104/Baris_4" unique_id=684020857 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -2.4)
+
+[node name="Kursi2" parent="RoomProps/SetPerabot_R104/Baris_4" unique_id=1862292127 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -1.2)
+
+[node name="Kursi3" parent="RoomProps/SetPerabot_R104/Baris_4" unique_id=1359015247 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="Kursi4" parent="RoomProps/SetPerabot_R104/Baris_4" unique_id=1832382134 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 1.2)
+
+[node name="Kursi5" parent="RoomProps/SetPerabot_R104/Baris_4" unique_id=604464391 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 2.4)
+
+[node name="Baris_5" type="Node3D" parent="RoomProps/SetPerabot_R104" unique_id=1930305920]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, 0)
+
+[node name="Kursi2" parent="RoomProps/SetPerabot_R104/Baris_5" unique_id=354692494 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -1.2)
+
+[node name="Kursi3" parent="RoomProps/SetPerabot_R104/Baris_5" unique_id=1036260579 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="Kursi4" parent="RoomProps/SetPerabot_R104/Baris_5" unique_id=564631389 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 1.2)
+
+[node name="Kursi5" parent="RoomProps/SetPerabot_R104/Baris_5" unique_id=190220268 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 2.4)
+
+[node name="SetPerabot_R105" type="Node3D" parent="RoomProps" unique_id=806222611]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 23.5, 0, -5.5)
 
-[node name="MejaDosen" parent="RoomProps/SetPerabot_R105" unique_id=575474473 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.5, 0, -1.8)
+[node name="MejaDosen" parent="RoomProps/SetPerabot_R105" unique_id=1922853179 instance=ExtResource("4_rg8go")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.6, 0, -1.8)
 
-[node name="KursiDosen" parent="RoomProps/SetPerabot_R105" unique_id=486655663 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.2, 0, -1.8)
+[node name="KursiDosen" parent="RoomProps/SetPerabot_R105" unique_id=470251198 instance=ExtResource("6_vtisv")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.28, 0, -1.8)
 
-[node name="MejaMahasiswa" parent="RoomProps/SetPerabot_R105" unique_id=2134938992 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3, 0, -1.4)
+[node name="Baris_1" type="Node3D" parent="RoomProps/SetPerabot_R105" unique_id=1320491758]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.25, 0, 0)
 
-[node name="MejaMahasiswa2" parent="RoomProps/SetPerabot_R105" unique_id=314016634 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.8, 0, -1.4)
+[node name="Kursi1" parent="RoomProps/SetPerabot_R105/Baris_1" unique_id=1015979614 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -2.4)
 
-[node name="MejaMahasiswa3" parent="RoomProps/SetPerabot_R105" unique_id=565037507 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.4, 0, -1.4)
+[node name="Kursi2" parent="RoomProps/SetPerabot_R105/Baris_1" unique_id=859081289 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -1.2)
 
-[node name="MejaMahasiswa4" parent="RoomProps/SetPerabot_R105" unique_id=1275293792 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3, 0, 1.4)
+[node name="Kursi3" parent="RoomProps/SetPerabot_R105/Baris_1" unique_id=1740295700 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 
-[node name="MejaMahasiswa5" parent="RoomProps/SetPerabot_R105" unique_id=1474012543 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -0.8, 0, 1.4)
+[node name="Kursi4" parent="RoomProps/SetPerabot_R105/Baris_1" unique_id=972323565 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 1.2)
 
-[node name="MejaMahasiswa6" parent="RoomProps/SetPerabot_R105" unique_id=7188715 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.4, 0, 1.4)
+[node name="Kursi5" parent="RoomProps/SetPerabot_R105/Baris_1" unique_id=188220527 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 2.4)
 
-[node name="KursiMahasiswa" parent="RoomProps/SetPerabot_R105" unique_id=46657883 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.75, 0, -1.4)
+[node name="Baris_2" type="Node3D" parent="RoomProps/SetPerabot_R105" unique_id=1821181645]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.85, 0, 0)
 
-[node name="KursiMahasiswa2" parent="RoomProps/SetPerabot_R105" unique_id=1011994550 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.55, 0, -1.4)
+[node name="Kursi1" parent="RoomProps/SetPerabot_R105/Baris_2" unique_id=1077202056 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -2.4)
 
-[node name="KursiMahasiswa3" parent="RoomProps/SetPerabot_R105" unique_id=1744729527 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.65, 0, -1.4)
+[node name="Kursi2" parent="RoomProps/SetPerabot_R105/Baris_2" unique_id=1015577617 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -1.2)
 
-[node name="KursiMahasiswa4" parent="RoomProps/SetPerabot_R105" unique_id=2051766380 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.75, 0, 1.4)
+[node name="Kursi3" parent="RoomProps/SetPerabot_R105/Baris_2" unique_id=13868450 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 
-[node name="KursiMahasiswa5" parent="RoomProps/SetPerabot_R105" unique_id=1261615353 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.55, 0, 1.4)
+[node name="Kursi4" parent="RoomProps/SetPerabot_R105/Baris_2" unique_id=2075150814 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 1.2)
 
-[node name="KursiMahasiswa6" parent="RoomProps/SetPerabot_R105" unique_id=20006005 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0.65, 0, 1.4)
+[node name="Kursi5" parent="RoomProps/SetPerabot_R105/Baris_2" unique_id=1227717649 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 2.4)
+
+[node name="Baris_3" type="Node3D" parent="RoomProps/SetPerabot_R105" unique_id=314359602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0, 0)
+
+[node name="Kursi1" parent="RoomProps/SetPerabot_R105/Baris_3" unique_id=163297691 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -2.4)
+
+[node name="Kursi2" parent="RoomProps/SetPerabot_R105/Baris_3" unique_id=1597297785 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -1.2)
+
+[node name="Kursi3" parent="RoomProps/SetPerabot_R105/Baris_3" unique_id=1149722644 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="Kursi4" parent="RoomProps/SetPerabot_R105/Baris_3" unique_id=2089809258 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 1.2)
+
+[node name="Kursi5" parent="RoomProps/SetPerabot_R105/Baris_3" unique_id=747933282 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 2.4)
+
+[node name="Baris_4" type="Node3D" parent="RoomProps/SetPerabot_R105" unique_id=253107092]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.95, 0, 0)
+
+[node name="Kursi1" parent="RoomProps/SetPerabot_R105/Baris_4" unique_id=309867690 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -2.4)
+
+[node name="Kursi2" parent="RoomProps/SetPerabot_R105/Baris_4" unique_id=990384847 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -1.2)
+
+[node name="Kursi3" parent="RoomProps/SetPerabot_R105/Baris_4" unique_id=1727338028 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="Kursi4" parent="RoomProps/SetPerabot_R105/Baris_4" unique_id=626254470 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 1.2)
+
+[node name="Kursi5" parent="RoomProps/SetPerabot_R105/Baris_4" unique_id=790509246 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 2.4)
+
+[node name="Baris_5" type="Node3D" parent="RoomProps/SetPerabot_R105" unique_id=1861719245]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.6, 0, 0)
+
+[node name="Kursi1" parent="RoomProps/SetPerabot_R105/Baris_5" unique_id=1583401800 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -2.4)
+
+[node name="Kursi2" parent="RoomProps/SetPerabot_R105/Baris_5" unique_id=1576000342 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -1.2)
+
+[node name="Kursi4" parent="RoomProps/SetPerabot_R105/Baris_5" unique_id=908256519 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 1.2)
+
+[node name="Kursi5" parent="RoomProps/SetPerabot_R105/Baris_5" unique_id=1311163177 instance=ExtResource("7_82yhy")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 2.4)
 
 [node name="SetPerabot_LabR101" type="Node3D" parent="RoomProps" unique_id=104550971]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.5, 0, -5.5)
@@ -679,8 +883,8 @@ transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -6.5
 [node name="MejaDosen" parent="RoomProps/SetPerabot_LabR101" unique_id=1339595680 instance=ExtResource("4_rg8go")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.5, 0, -1.8)
 
-[node name="KursiDosen" parent="RoomProps/SetPerabot_LabR101" unique_id=606613543 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.2, 0, -1.8)
+[node name="KursiDosen" parent="RoomProps/SetPerabot_LabR101" unique_id=852125926 instance=ExtResource("6_vtisv")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.28, 0, -1.8)
 
 [node name="MejaMahasiswa" parent="RoomProps/SetPerabot_LabR101" unique_id=1527386399 instance=ExtResource("4_rg8go")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -3, 0, -1.4)
@@ -766,38 +970,83 @@ transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2, 0
 [node name="MejaStaff9" parent="RoomProps/SetPerabot_RuangStaf" unique_id=1468380119 instance=ExtResource("4_rg8go")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 2, 0, 0)
 
-[node name="MejaStaf_Utama" parent="RoomProps/SetPerabot_RuangStaf" unique_id=1038008103 instance=ExtResource("4_rg8go")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.5, 0, 0)
+[node name="MejaStaff10" parent="RoomProps/SetPerabot_RuangStaf" unique_id=953382797 instance=ExtResource("4_rg8go")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.4, 0, -2.8)
 
-[node name="KursiStaff" parent="RoomProps/SetPerabot_RuangStaf" unique_id=1445171569 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.55, 0, -2.8)
+[node name="MejaStaff11" parent="RoomProps/SetPerabot_RuangStaf" unique_id=455706032 instance=ExtResource("4_rg8go")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.4, 0, 0)
 
-[node name="KursiStaff2" parent="RoomProps/SetPerabot_RuangStaf" unique_id=1871508796 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.55, 0, 2.8)
+[node name="MejaStaff12" parent="RoomProps/SetPerabot_RuangStaf" unique_id=1085167140 instance=ExtResource("4_rg8go")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 4.4, 0, 2.8)
 
-[node name="KursiStaff3" parent="RoomProps/SetPerabot_RuangStaf" unique_id=2024507261 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.55, 0, 0)
+[node name="MejaStaf13" parent="RoomProps/SetPerabot_RuangStaf" unique_id=1038008103 instance=ExtResource("4_rg8go")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.8, 0, 0)
 
-[node name="KursiStaff4" parent="RoomProps/SetPerabot_RuangStaf" unique_id=971444436 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.15, 0, -2.8)
+[node name="MejaStafUtama" parent="RoomProps/SetPerabot_RuangStaf" unique_id=2004785124 instance=ExtResource("4_rg8go")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.8, 0, -2.8)
 
-[node name="KursiStaff5" parent="RoomProps/SetPerabot_RuangStaf" unique_id=1656681077 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.15, 0, 2.8)
+[node name="MejaStaf14" parent="RoomProps/SetPerabot_RuangStaf" unique_id=974957435 instance=ExtResource("4_rg8go")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 6.8, 0, 2.8)
 
-[node name="KursiStaff6" parent="RoomProps/SetPerabot_RuangStaf" unique_id=1116299665 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.15, 0, 0)
+[node name="BarisKursi_1" type="Node3D" parent="RoomProps/SetPerabot_RuangStaf" unique_id=1554417076]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.55, 0, 0)
 
-[node name="KursiStaff7" parent="RoomProps/SetPerabot_RuangStaf" unique_id=2018792854 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.25, 0, -2.8)
+[node name="Kursi1" parent="RoomProps/SetPerabot_RuangStaf/BarisKursi_1" unique_id=1067451970 instance=ExtResource("10_vtisv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -2.8)
 
-[node name="KursiStaff8" parent="RoomProps/SetPerabot_RuangStaf" unique_id=1995668303 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.25, 0, 2.8)
+[node name="Kursi2" parent="RoomProps/SetPerabot_RuangStaf/BarisKursi_1" unique_id=474898657 instance=ExtResource("10_vtisv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
 
-[node name="KursiStaff9" parent="RoomProps/SetPerabot_RuangStaf" unique_id=1697443266 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 1.25, 0, 0)
+[node name="Kursi3" parent="RoomProps/SetPerabot_RuangStaf/BarisKursi_1" unique_id=213808672 instance=ExtResource("10_vtisv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 2.8)
 
-[node name="KursiStaf_Utama" parent="RoomProps/SetPerabot_RuangStaf" unique_id=2115358984 instance=ExtResource("5_82yhy")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 3.75, 0, 0)
+[node name="BarisKursi_2" type="Node3D" parent="RoomProps/SetPerabot_RuangStaf" unique_id=1517192248]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.15, 0, 0)
+
+[node name="Kursi1" parent="RoomProps/SetPerabot_RuangStaf/BarisKursi_2" unique_id=268567077 instance=ExtResource("10_vtisv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -2.8)
+
+[node name="Kursi2" parent="RoomProps/SetPerabot_RuangStaf/BarisKursi_2" unique_id=1950395830 instance=ExtResource("10_vtisv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="Kursi3" parent="RoomProps/SetPerabot_RuangStaf/BarisKursi_2" unique_id=1606234887 instance=ExtResource("10_vtisv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 2.8)
+
+[node name="BarisKursi_3" type="Node3D" parent="RoomProps/SetPerabot_RuangStaf" unique_id=475811818]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.25, 0, 0)
+
+[node name="Kursi1" parent="RoomProps/SetPerabot_RuangStaf/BarisKursi_3" unique_id=89829643 instance=ExtResource("10_vtisv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -2.8)
+
+[node name="Kursi2" parent="RoomProps/SetPerabot_RuangStaf/BarisKursi_3" unique_id=1668264089 instance=ExtResource("10_vtisv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="Kursi3" parent="RoomProps/SetPerabot_RuangStaf/BarisKursi_3" unique_id=1818108108 instance=ExtResource("10_vtisv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 2.8)
+
+[node name="BarisKursi_4" type="Node3D" parent="RoomProps/SetPerabot_RuangStaf" unique_id=2116222177]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.65, 0, 0)
+
+[node name="Kursi1" parent="RoomProps/SetPerabot_RuangStaf/BarisKursi_4" unique_id=1868933578 instance=ExtResource("10_vtisv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -2.8)
+
+[node name="Kursi2" parent="RoomProps/SetPerabot_RuangStaf/BarisKursi_4" unique_id=1660996688 instance=ExtResource("10_vtisv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="Kursi3" parent="RoomProps/SetPerabot_RuangStaf/BarisKursi_4" unique_id=2130083949 instance=ExtResource("10_vtisv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 2.8)
+
+[node name="BarisKursi_5" type="Node3D" parent="RoomProps/SetPerabot_RuangStaf" unique_id=549076422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.05, 0, 0)
+
+[node name="Kursi_Utama" parent="RoomProps/SetPerabot_RuangStaf/BarisKursi_5" unique_id=973226494 instance=ExtResource("10_vtisv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, -2.8)
+
+[node name="Kursi2" parent="RoomProps/SetPerabot_RuangStaf/BarisKursi_5" unique_id=1323025056 instance=ExtResource("10_vtisv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 0)
+
+[node name="Kursi3" parent="RoomProps/SetPerabot_RuangStaf/BarisKursi_5" unique_id=1392125098 instance=ExtResource("10_vtisv")]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, 0, 2.8)
 
 [node name="BatasPelataran" type="StaticBody3D" parent="." unique_id=1359195033]
 collision_mask = 0

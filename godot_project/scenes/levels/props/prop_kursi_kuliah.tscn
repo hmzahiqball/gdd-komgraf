@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dybj0vi4lrnyo"]
+
+[ext_resource type="PackedScene" uid="uid://biwmgcb5ea887" path="res://assets/models/hilmi/kursi_kuliah.glb" id="1_vjggr"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x0myo"]
+size = Vector3(0.52, 0.85, 0.72)
+
+[node name="PropKursiKuliah" type="StaticBody3D" unique_id=357452188]
+collision_mask = 0
+
+[node name="kursi_kuliah" parent="." unique_id=478654959 instance=ExtResource("1_vjggr")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=214284974]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.02, 0.42, 0.1)
+shape = SubResource("BoxShape3D_x0myo")
