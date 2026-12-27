@@ -2,6 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://c3iq7i6art3vp" path="res://assets/models/hilmi/komputer_lab.glb" id="1_xjp1q"]
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0qi7c"]
+albedo_color = Color(0.050980393, 0.05882353, 0.07058824, 1)
+metallic = 0.1
+roughness = 0.15
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_x0myo"]
 size = Vector3(0.78, 0.42, 0.4)
 
@@ -11,6 +16,11 @@ collision_mask = 0
 
 [node name="komputer_lab" parent="." unique_id=220433348 instance=ExtResource("1_xjp1q")]
 
+[node name="SetKomputerLab" parent="komputer_lab" index="0" unique_id=895872215]
+surface_material_override/2 = SubResource("StandardMaterial3D_0qi7c")
+
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=358635200]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.21, 0.02)
 shape = SubResource("BoxShape3D_x0myo")
+
+[editable path="komputer_lab"]

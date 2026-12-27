@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://ce6ry3810y2ca"]
+
+[ext_resource type="PackedScene" uid="uid://b5rn6lf64a1ms" path="res://assets/models/external/jendela_kaca_besar.glb" id="1_0qi7c"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0q1wi"]
+albedo_color = Color(0.6517693, 0.65176934, 0.65176916, 1)
+metallic = 0.45
+roughness = 0.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fy6q2"]
+transparency = 1
+albedo_color = Color(0.72156864, 0.8627451, 1, 0.27450982)
+metallic = 0.15
+roughness = 0.08
+
+[node name="PropJendelaKacaExt" type="Node3D" unique_id=1824836857]
+
+[node name="jendela_kaca_besar" parent="." unique_id=934190222 instance=ExtResource("1_0qi7c")]
+transform = Transform3D(0.552, 0, 0, 0, 0.595, 0, 0, 0, 1.2, 0, -0.505, 0)
+
+[node name="Window_Large2" parent="jendela_kaca_besar/RootNode" parent_id_path=PackedInt32Array(934190222, 391109794) index="0" unique_id=601120488]
+surface_material_override/0 = SubResource("StandardMaterial3D_0q1wi")
+surface_material_override/1 = SubResource("StandardMaterial3D_fy6q2")
+
+[editable path="jendela_kaca_besar"]
