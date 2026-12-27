@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://b7uitagt4l5fp"]
+
+[ext_resource type="PackedScene" uid="uid://c001w24dd4j0f" path="res://assets/models/external/kursi_staf_modern.glb" id="1_ryfso"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7ndqs"]
+albedo_color = Color(0.5411765, 0.5647059, 0.6, 1)
+metallic = 0.75
+roughness = 0.3
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1nao6"]
+albedo_color = Color(0.11764706, 0.1254902, 0.14117648, 1)
+roughness = 0.55
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x0myo"]
+size = Vector3(0.4, 0.92, 0.4)
+
+[node name="PropKursiStafExt" type="StaticBody3D" unique_id=1067451970]
+collision_mask = 0
+
+[node name="kursi_staf_modern" parent="." unique_id=2089571772 instance=ExtResource("1_ryfso")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, -0.2, 0, 0.2)
+
+[node name="chairModernCushion(Clone)" parent="kursi_staf_modern" index="0" unique_id=1947031852]
+surface_material_override/0 = SubResource("StandardMaterial3D_7ndqs")
+surface_material_override/1 = SubResource("StandardMaterial3D_1nao6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=247186963]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46, 0)
+shape = SubResource("BoxShape3D_x0myo")
+
+[editable path="kursi_staf_modern"]
