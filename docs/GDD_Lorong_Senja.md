@@ -10,8 +10,8 @@
 | :--- | :--- |
 | **Judul permainan** | Lorong Senja |
 | **Tim dan kelas** | Not’Okeh, 2B, Semester 3 |
-| **Versi dan tanggal** | Versi 1, 14 Desember 2026 |
-| **Mesin dan platform** | Godot 4.3 .NET (C#), PC (Windows) dengan papan ketik dan tetikus |
+| **Versi dan tanggal** | Versi 1, 16 Desember 2026 |
+| **Mesin dan platform** | Godot 4.7 .NET (C#), PC (Windows) dengan papan ketik dan tetikus |
 | **Repositori GitHub tim** | https://github.com/hmzahiqball/gdd-komgraf |
 
 ---
@@ -36,7 +36,7 @@ Dalam **Lorong Senja**, seorang mahasiswa tertinggal seorang diri di gedung juru
 | :--- | :--- | :--- | :--- |
 | Hilmi Kautsar / 251511041 | `HilLDesse` | Desain level *indoor* & pencahayaan senja (Modul 1), pemodelan 5 aset Python, serta dokumentasi denah dan video demo. | Scene taman & gedung jurusan (`level_utama.tscn`), tata cahaya, denah level, 5 berkas `.py`/`.glb` perabot kelas, dan video demo. |
 | Muhammad Rafi Ardiyansyah / 251511051 | `Rafreaakk` | Pemrograman UI/HUD, timer senja & *game over* penunggu, audio 3 permukaan (Modul 4), uji main (Modul 5), serta pemodelan 5 aset Python. | Scene menu/HUD, skrip timer & sekuens *game over*, sistem audio langkah & latar, 5 berkas `.py`/`.glb` penanda ruang, serta laporan uji & README. |
-| **Putra Suyapratama / 251511056** | `hmzahiqball` | Pemrograman gerak & kamera (Modul 2), interaksi `RayCast3D` & teka-teki kunci (Modul 3), pemodelan 5 aset Python, serta integrasi repositori. | Skrip pemain & kamera (`Player`), sistem interaksi kunci/kartu akses & pintu bernomor, 5 berkas `.py`/`.glb` objek interaktif, dan paket kode. |
+| **Putra Suyapratama / 251511056** | `hmzahiqball` | Pemrograman gerak & kamera (Modul 2), interaksi `RayCast3D` & teka-teki kunci (Modul 3), pemodelan 5 aset Python, serta integrasi repositori. | Skrip pemain & kamera (`Player`), sistem interaksi komputer lab, loker/surat, kartu akses, kunci lobi & pintu, 5 berkas `.py`/`.glb` objek interaktif, dan paket kode. |
 
 ---
 
