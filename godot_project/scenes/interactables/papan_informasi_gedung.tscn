@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/InfoBoard.cs" id="1_info_script"]
+[ext_resource type="PackedScene" path="res://assets/models/rafi/papan_pengumuman.glb" id="2_board_model"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_board"]
+size = Vector3(1.42, 0.94, 0.12)
+
+[node name="PapanInformasiGedung" type="StaticBody3D"]
+collision_layer = 5
+collision_mask = 0
+script = ExtResource("1_info_script")
+
+[node name="Model" parent="." instance=ExtResource("2_board_model")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.04)
+shape = SubResource("BoxShape3D_board")

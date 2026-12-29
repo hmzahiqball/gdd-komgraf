@@ -1,0 +1,31 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/interactables/LockerDoor.cs" id="1_locker_script"]
+[ext_resource type="PackedScene" path="res://assets/models/putra/loker_penyimpanan.glb" id="2_locker_model"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_locker"]
+size = Vector3(0.5, 1.75, 0.48)
+
+[sub_resource type="StandardMaterial3D" id="Mat_kertas_surat"]
+albedo_color = Color(0.95, 0.91, 0.78, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="Mesh_kertas_surat"]
+material = SubResource("Mat_kertas_surat")
+size = Vector3(0.2, 0.005, 0.14)
+
+[node name="LokerPenyimpanan" type="StaticBody3D"]
+collision_layer = 5
+collision_mask = 0
+script = ExtResource("1_locker_script")
+
+[node name="Model" parent="." instance=ExtResource("2_locker_model")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.875, 0)
+shape = SubResource("BoxShape3D_locker")
+
+[node name="KertasSurat" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.978148, 0, 0.207912, 0, 1, 0, -0.207912, 0, 0.978148, 0, 1.095, 0.02)
+visible = false
+mesh = SubResource("Mesh_kertas_surat")

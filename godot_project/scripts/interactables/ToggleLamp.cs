@@ -15,6 +15,8 @@ public partial class ToggleLamp : StaticBody3D, IInteractable
     [Export] public NodePath? BulbMeshPath { get; set; }
     [Export] public float LitEmissionEnergy { get; set; } = 5.0f;
 
+    [Signal] public delegate void LampToggledEventHandler(bool isLit);
+
     private Light3D? _light;
     private MeshInstance3D? _bulbMesh;
     private StandardMaterial3D? _bulbMaterial;
@@ -57,6 +59,8 @@ public partial class ToggleLamp : StaticBody3D, IInteractable
     {
         IsLit = !IsLit;
         ApplyLampState();
+        player.RequestInteractionSfx("lamp_toggle");
+        EmitSignal(SignalName.LampToggled, IsLit);
     }
 
     private void ApplyLampState()
