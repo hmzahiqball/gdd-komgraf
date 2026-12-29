@@ -10,6 +10,13 @@ namespace LorongSenja.Player;
 /// </summary>
 public partial class PlayerController : CharacterBody3D
 {
+    public enum GameStage
+    {
+        Level1Day = 1,
+        Level2Sunset = 2,
+        Level3StaffAndEscape = 3,
+    }
+
     [ExportGroup("Gerak (Modul 2)")]
     [Export] public float WalkSpeed { get; set; } = 4.0f;
     [Export] public float SprintSpeed { get; set; } = 6.8f;
@@ -23,15 +30,31 @@ public partial class PlayerController : CharacterBody3D
     [ExportGroup("Interaksi RayCast3D (Modul 3)")]
     [Export] public float InteractionRange { get; set; } = 2.5f;
 
+    // Signal inti HUD & LightingManager (jangan ubah tanda tangan InventoryUpdated)
     [Signal] public delegate void PromptChangedEventHandler(string promptText);
     [Signal] public delegate void FeedbackMessageEventHandler(string message);
     [Signal] public delegate void InventoryUpdatedEventHandler(bool hasAccessCard, bool hasLobbyKey);
     [Signal] public delegate void PauseToggledEventHandler(bool isPaused);
 
+    // Signal alur level, overlay surat, timer senja, menang, dan SFX (siap dihubungkan ke UI & Audio Rafi)
+    [Signal] public delegate void StageChangedEventHandler(int newStage, string objectiveText);
+    [Signal] public delegate void LabTaskCompletedEventHandler();
+    [Signal] public delegate void StaffTimerTriggeredEventHandler();
+    [Signal] public delegate void ClueLetterOpenedEventHandler(string title, string body);
+    [Signal] public delegate void ClueLetterClosedEventHandler();
+    [Signal] public delegate void GameWonEventHandler();
+    [Signal] public delegate void InteractionAudioRequestedEventHandler(string sfxKey);
+
+    public GameStage CurrentStage { get; private set; } = GameStage.Level1Day;
+    public bool HasCompletedLabTask { get; private set; }
+    public bool HasCheckedLockedLobbyDoor { get; private set; }
+    public bool HasTriggeredStaffTimer { get; private set; }
     public bool HasReadClueLetter { get; private set; }
     public bool HasAccessCard { get; private set; }
     public bool HasLobbyKey { get; private set; }
+    public bool IsClueLetterOpen { get; private set; }
     public bool IsPaused { get; private set; }
+    public bool HasWon { get; private set; }
 
     private Node3D _head = null!;
     private Camera3D _camera = null!;
@@ -53,6 +76,22 @@ public partial class PlayerController : CharacterBody3D
 
     public override void _UnhandledInput(InputEvent inputEvent)
     {
+        if (HasWon)
+        {
+            return;
+        }
+
+        // Sesuai GDD Modul 2: tombol E atau Esc menutup overlay Surat Petunjuk yang sedang tampil
+        if (IsClueLetterOpen)
+        {
+            if (inputEvent.IsActionPressed("interact") || inputEvent.IsActionPressed("pause"))
+            {
+                CloseClueLetter();
+                GetViewport().SetInputAsHandled();
+            }
+            return;
+        }
+
         if (inputEvent.IsActionPressed("pause"))
         {
             TogglePauseMode();
@@ -86,7 +125,7 @@ public partial class PlayerController : CharacterBody3D
 
     public override void _PhysicsProcess(double delta)
     {
-        if (IsPaused)
+        if (IsPaused || IsClueLetterOpen || HasWon)
         {
             return;
         }
@@ -138,6 +177,91 @@ public partial class PlayerController : CharacterBody3D
         EmitSignal(SignalName.FeedbackMessage, message);
     }
 
+    public void RequestInteractionSfx(string sfxKey)
+    {
+        if (!string.IsNullOrWhiteSpace(sfxKey))
+        {
+            EmitSignal(SignalName.InteractionAudioRequested, sfxKey);
+        }
+    }
+
+    public void CompleteLabTask()
+    {
+        if (HasCompletedLabTask)
+        {
+            return;
+        }
+
+        HasCompletedLabTask = true;
+        CurrentStage = GameStage.Level2Sunset;
+        EmitSignal(SignalName.LabTaskCompleted);
+        EmitSignal(SignalName.StageChanged, (int)CurrentStage, "Keluar melalui pintu lobi.");
+    }
+
+    public void NotifyLobbyDoorCheckedLocked()
+    {
+        if (HasCheckedLockedLobbyDoor || HasTriggeredStaffTimer || CurrentStage != GameStage.Level2Sunset)
+        {
+            return;
+        }
+
+        HasCheckedLockedLobbyDoor = true;
+        EmitSignal(SignalName.StageChanged, (int)CurrentStage, "Pintu Lobi terkunci! Periksa Pintu Ruang Staf di ujung utara lorong.");
+    }
+
+    public void TriggerStaffTimer()
+    {
+        if (HasTriggeredStaffTimer || CurrentStage == GameStage.Level1Day)
+        {
+            return;
+        }
+
+        HasTriggeredStaffTimer = true;
+        EmitSignal(SignalName.StaffTimerTriggered);
+        EmitSignal(SignalName.StageChanged, (int)CurrentStage, "Cari petunjuk kartu akses pada loker di ruang kelas terbuka (R-102 s.d. R-105).");
+    }
+
+    public void AdvanceToLevel3()
+    {
+        if (CurrentStage == GameStage.Level3StaffAndEscape)
+        {
+            return;
+        }
+
+        CurrentStage = GameStage.Level3StaffAndEscape;
+        EmitSignal(SignalName.StageChanged, (int)CurrentStage, "Ambil Kunci Lobi Utama di atas meja berlampu Ruang Staf.");
+    }
+
+    public void OpenClueLetter(string title, string body)
+    {
+        OpenReadingOverlay(title, body, isClueLetter: true);
+    }
+
+    public void OpenReadingOverlay(string title, string body, bool isClueLetter)
+    {
+        if (isClueLetter)
+        {
+            HasReadClueLetter = true;
+        }
+
+        IsClueLetterOpen = true;
+        _lastPrompt = string.Empty;
+        EmitSignal(SignalName.PromptChanged, string.Empty);
+        EmitSignal(SignalName.ClueLetterOpened, title, body);
+    }
+
+    public void CloseClueLetter()
+    {
+        if (!IsClueLetterOpen)
+        {
+            return;
+        }
+
+        IsClueLetterOpen = false;
+        EmitSignal(SignalName.ClueLetterClosed);
+        RefreshInteractionPrompt();
+    }
+
     public void MarkClueLetterRead()
     {
         HasReadClueLetter = true;
@@ -148,6 +272,7 @@ public partial class PlayerController : CharacterBody3D
         HasAccessCard = true;
         EmitSignal(SignalName.InventoryUpdated, HasAccessCard, HasLobbyKey);
         ShowFeedback("Kartu Akses Ruang Staf diambil (1/1).");
+        EmitSignal(SignalName.StageChanged, (int)CurrentStage, "Gunakan Kartu Akses pada Panel Pintu Ruang Staf.");
     }
 
     public void GiveLobbyKey()
@@ -155,6 +280,21 @@ public partial class PlayerController : CharacterBody3D
         HasLobbyKey = true;
         EmitSignal(SignalName.InventoryUpdated, HasAccessCard, HasLobbyKey);
         ShowFeedback("Kunci Lobi Utama diambil (1/1). Segera kembali ke Pintu Lobi Utama!");
+        EmitSignal(SignalName.StageChanged, (int)CurrentStage, "Berlari kembali dan buka Pintu Lobi Utama sebelum waktu habis!");
+    }
+
+    public void TriggerWin()
+    {
+        if (HasWon)
+        {
+            return;
+        }
+
+        HasWon = true;
+        _lastPrompt = string.Empty;
+        EmitSignal(SignalName.PromptChanged, string.Empty);
+        Input.MouseMode = Input.MouseModeEnum.Visible;
+        EmitSignal(SignalName.GameWon);
     }
 
     private void UpdateInteractionTarget()
@@ -172,7 +312,7 @@ public partial class PlayerController : CharacterBody3D
 
     private void RefreshInteractionPrompt()
     {
-        string nextPrompt = _currentInteractable?.GetInteractionPrompt() ?? string.Empty;
+        string nextPrompt = IsClueLetterOpen ? string.Empty : (_currentInteractable?.GetInteractionPrompt() ?? string.Empty);
         if (nextPrompt != _lastPrompt)
         {
             _lastPrompt = nextPrompt;

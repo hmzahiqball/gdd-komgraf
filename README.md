@@ -6,7 +6,7 @@ Repositori resmi tim **Not’Okeh (Kelas 2B, Semester 3)** untuk mata kuliah **P
 
 Dalam **Lorong Senja**, seorang mahasiswa tertinggal seorang diri di gedung jurusan yang telah terkunci menjelang malam. Sebelum waktu senja habis dan makhluk penunggu jurusan muncul dalam kegelapan, pemain harus menyusuri lorong ruang kelas bernomor untuk mencari kunci ruangan serta kartu akses pembuka pintu keluar utama.
 
-- **Mesin & Bahasa:** Godot 4.3 .NET (C#)
+- **Mesin & Bahasa:** Godot 4.7 .NET (C#)
 - **Platform:** PC (Windows) dengan papan ketik dan tetikus
 - **Genre:** Eksplorasi teka-teki horor ringan orang pertama (*First-Person Escape Room*)
 - **Repositori:** https://github.com/hmzahiqball/gdd-komgraf
@@ -28,7 +28,7 @@ Dalam **Lorong Senja**, seorang mahasiswa tertinggal seorang diri di gedung juru
 ```text
 gdd-komgraf/
 ├── README.md                      # Ringkasan proyek & panduan tim
-├── .gitignore                     # Aturan ignore Godot 4.3 .NET, Blender, & OS
+├── .gitignore                     # Aturan ignore Godot 4.7 .NET, Blender, & OS
 ├── .gitattributes                 # Normalisasi line-ending & aset biner
 ├── docs/
 │   ├── GDD_Lorong_Senja.md        # Dokumen Desain Permainan (GDD) tim
@@ -40,7 +40,7 @@ gdd-komgraf/
 │   ├── hilmi/                     # H-01 s.d. H-05 (struktur & perabot kelas)
 │   ├── putra/                     # P-01 s.d. P-05 (objek interaktif)
 │   └── rafi/                      # R-01 s.d. R-05 (penanda ruang & properti lobi)
-└── godot_project/                 # Proyek utama Godot 4.3 .NET (C#)
+└── godot_project/                 # Proyek utama Godot 4.7 .NET (C#)
     ├── project.godot              # Konfigurasi proyek & Input Map
     ├── LorongSenja.csproj         # Konfigurasi build C# (.NET 8)
     ├── LorongSenja.sln            # File solusi C#
@@ -73,7 +73,7 @@ gdd-komgraf/
 ## Cara Menjalankan Proyek
 
 1. **Prasyarat:**
-   - [Godot Engine 4.3 .NET](https://godotengine.org/) (versi .NET/C#)
+   - [Godot Engine 4.7 .NET](https://godotengine.org/) (versi .NET/C#)
    - [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0)
    - [Blender](https://www.blender.org/) (untuk menjalankan skrip pemodelan Python `.py` dan ekspor `.glb`)
 2. **Clone Repositori:**
@@ -81,7 +81,7 @@ gdd-komgraf/
    git clone https://github.com/hmzahiqball/gdd-komgraf.git
    cd gdd-komgraf
    ```
-3. **Buka di Godot 4.3 .NET:**
+3. **Buka di Godot 4.7 .NET:**
    - Buka Godot Project Manager → klik **Import** → pilih `godot_project/project.godot`.
    - Klik **Build** (ikon palu di pojok kanan atas) untuk memverifikasi kompilasi proyek C#.
 

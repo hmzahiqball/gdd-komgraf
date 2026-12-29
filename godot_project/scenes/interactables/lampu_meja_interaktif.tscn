@@ -21,9 +21,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
 shape = SubResource("CylinderShape3D_lamp")
 
 [node name="SpotLight3D" type="SpotLight3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 0.898794, 0.438371, 0, -0.438371, 0.898794, 0, 0.31, 0.06)
-light_color = Color(1, 0.84, 0.56, 1)
-light_energy = 2.6
+transform = Transform3D(-1, 0, 0, 0, 0.422618, 0.906308, 0, 0.906308, -0.422618, 0, 0.27, 0.085)
+light_color = Color(1, 0.85, 0.58, 1)
+light_energy = 4.5
 shadow_enabled = true
-spot_range = 3.5
-spot_angle = 48.0
+spot_range = 4.5
+spot_angle = 58.0
