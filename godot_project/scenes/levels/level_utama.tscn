@@ -1425,19 +1425,19 @@ transform = Transform3D(0.819152, 0, -0.573576, 0, 1, 0, 0.573576, 0, 0.819152, 
 StartsHidden = true
 
 [node name="LampuMeja_KelasR102" parent="InteractablesPutra" instance=ExtResource("18_putra_lamp")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 15.95, 0.78, -24.15)
+transform = Transform3D(0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.939693, 16.05, 0.78, -24.18)
 IsLit = false
 
 [node name="LampuMeja_KelasR103" parent="InteractablesPutra" instance=ExtResource("18_putra_lamp")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 27.05, 0.78, -18.65)
+transform = Transform3D(0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.939693, 27.15, 0.78, -18.68)
 IsLit = false
 
 [node name="LampuMeja_KelasR104" parent="InteractablesPutra" instance=ExtResource("18_putra_lamp")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 15.98, 0.78, -2.18)
+transform = Transform3D(0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.939693, 16.05, 0.78, -2.18)
 IsLit = false
 
 [node name="LampuMeja_KelasR105" parent="InteractablesPutra" instance=ExtResource("18_putra_lamp")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 27.08, 0.78, -7.68)
+transform = Transform3D(0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.939693, 27.15, 0.78, -7.68)
 IsLit = false
 
 [node name="Loker_R102" parent="InteractablesPutra" instance=ExtResource("19_putra_locker")]
