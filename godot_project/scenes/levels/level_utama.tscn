@@ -22,6 +22,10 @@
 [ext_resource type="Script" path="res://scripts/ui/SandboxHud.cs" id="20_putra_hud"]
 [ext_resource type="Script" path="res://scripts/interactables/PuzzleCoordinator.cs" id="21_putra_puzzle"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/papan_informasi_gedung.tscn" id="22_putra_board"]
+[ext_resource type="Script" path="res://scripts/interactables/InteractionAudioBridge.cs" id="23_putra_audio"]
+[ext_resource type="PackedScene" path="res://assets/models/rafi/rak_arsip.glb" id="24_rafi_rak"]
+[ext_resource type="PackedScene" path="res://assets/models/rafi/meja_resepsionis.glb" id="25_rafi_meja"]
+[ext_resource type="PackedScene" path="res://assets/models/rafi/bangku_lorong.glb" id="26_rafi_bangku"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_b7qpo"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -145,6 +149,15 @@ size = Vector3(0.2, 2.5, 6.2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_73sfd"]
 size = Vector3(0.2, 2.5, 6.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rafi_rak"]
+size = Vector3(1.1, 1.85, 0.42)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rafi_meja"]
+size = Vector3(2.4, 1.06, 1.46)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rafi_bangku"]
+size = Vector3(1.8, 0.86, 0.56)
 
 [node name="LevelUtama" type="Node3D" unique_id=115130800]
 
@@ -1460,6 +1473,68 @@ ContainsClueLetter = false
 [node name="TempPlaytestHud" type="CanvasLayer" parent="."]
 script = ExtResource("20_putra_hud")
 PlayerPath = NodePath("../Player")
+
+[node name="AudioBridgeRafi" type="Node3D" parent="InteractablesPutra"]
+script = ExtResource("23_putra_audio")
+PlayerPath = NodePath("../../Player")
+LightingManagerPath = NodePath("../../LightingManager")
+
+[node name="PropsRafi" type="Node3D" parent="."]
+
+[node name="MejaResepsionis_Lobi" type="StaticBody3D" parent="PropsRafi"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.2, 0, 2.6)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Model" parent="PropsRafi/MejaResepsionis_Lobi" instance=ExtResource("25_rafi_meja")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PropsRafi/MejaResepsionis_Lobi"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.53, -0.15)
+shape = SubResource("BoxShape3D_rafi_meja")
+
+[node name="RakArsip_Staf1" type="StaticBody3D" parent="PropsRafi"]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 16.95, 0, -34.4)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Model" parent="PropsRafi/RakArsip_Staf1" instance=ExtResource("24_rafi_rak")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PropsRafi/RakArsip_Staf1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.925, 0)
+shape = SubResource("BoxShape3D_rafi_rak")
+
+[node name="RakArsip_Staf2" type="StaticBody3D" parent="PropsRafi"]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 16.95, 0, -31.6)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Model" parent="PropsRafi/RakArsip_Staf2" instance=ExtResource("24_rafi_rak")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PropsRafi/RakArsip_Staf2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.925, 0)
+shape = SubResource("BoxShape3D_rafi_rak")
+
+[node name="BangkuLorong_Lobi" type="StaticBody3D" parent="PropsRafi"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -6.48, 0, 4.5)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Model" parent="PropsRafi/BangkuLorong_Lobi" instance=ExtResource("26_rafi_bangku")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PropsRafi/BangkuLorong_Lobi"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
+shape = SubResource("BoxShape3D_rafi_bangku")
+
+[node name="BangkuLorong_Utama" type="StaticBody3D" parent="PropsRafi"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.2, 0, -14.8)
+collision_layer = 1
+collision_mask = 0
+
+[node name="Model" parent="PropsRafi/BangkuLorong_Utama" instance=ExtResource("26_rafi_bangku")]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PropsRafi/BangkuLorong_Utama"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
+shape = SubResource("BoxShape3D_rafi_bangku")
 
 [editable path="Doors/Pintu_LobiUtama"]
 [editable path="Doors/Pintu_LabR101"]
