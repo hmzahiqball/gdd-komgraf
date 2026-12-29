@@ -16,6 +16,8 @@ public partial class LockerDoor : StaticBody3D, IInteractable
 {
     [ExportGroup("Isi Loker")]
     [Export] public bool ContainsClueLetter { get; set; } = false;
+    [Export] public bool RequireLevel2ForClue { get; set; } = true;
+    [Export] public string EmptyFeedbackText { get; set; } = "Loker kosong.";
     [Export] public string ClueTitle { get; set; } = "SURAT PETUNJUK (LOKER)";
     [Export(PropertyHint.MultilineText)]
     public string ClueText { get; set; } =
@@ -76,6 +78,29 @@ public partial class LockerDoor : StaticBody3D, IInteractable
         }
     }
 
+    public void ConfigureAsClueLocker(string title, string text, PickupItem? accessCard)
+    {
+        ContainsClueLetter = true;
+        ClueTitle = title;
+        ClueText = text;
+        _accessCard = accessCard;
+        _clueRevealed = false;
+        if (_letterProp is not null)
+        {
+            _letterProp.Visible = true;
+        }
+    }
+
+    public void ConfigureAsEmptyLocker(string emptyFeedback)
+    {
+        ContainsClueLetter = false;
+        EmptyFeedbackText = string.IsNullOrWhiteSpace(emptyFeedback) ? "Loker kosong." : emptyFeedback;
+        if (_letterProp is not null)
+        {
+            _letterProp.Visible = false;
+        }
+    }
+
     public string GetInteractionPrompt()
     {
         return IsOpen ? "[E] Tutup loker" : "[E] Periksa Loker Kelas";
@@ -83,6 +108,13 @@ public partial class LockerDoor : StaticBody3D, IInteractable
 
     public void Interact(PlayerController player)
     {
+        // Gating Level 1 (Siang): mencegah pemicu teka-teki Level 2 sebelum mengerjakan tugas di Lab R-101
+        if (RequireLevel2ForClue && player.CurrentStage == PlayerController.GameStage.Level1Day)
+        {
+            player.ShowFeedback("Belum ada alasan memeriksa loker ini. Kerjakan tugas di Lab Komputer R-101 dulu.");
+            return;
+        }
+
         IsOpen = !IsOpen;
         _targetAngleRad = IsOpen
             ? _closedAngleRad + Mathf.DegToRad(OpenAngleDegrees)
@@ -107,7 +139,7 @@ public partial class LockerDoor : StaticBody3D, IInteractable
             }
             else
             {
-                player.ShowFeedback("Loker kosong.");
+                player.ShowFeedback(EmptyFeedbackText);
             }
         }
 

@@ -47,6 +47,7 @@ public partial class PlayerController : CharacterBody3D
 
     public GameStage CurrentStage { get; private set; } = GameStage.Level1Day;
     public bool HasCompletedLabTask { get; private set; }
+    public bool HasCheckedLockedLobbyDoor { get; private set; }
     public bool HasTriggeredStaffTimer { get; private set; }
     public bool HasReadClueLetter { get; private set; }
     public bool HasAccessCard { get; private set; }
@@ -197,6 +198,17 @@ public partial class PlayerController : CharacterBody3D
         EmitSignal(SignalName.StageChanged, (int)CurrentStage, "Keluar melalui pintu lobi.");
     }
 
+    public void NotifyLobbyDoorCheckedLocked()
+    {
+        if (HasCheckedLockedLobbyDoor || HasTriggeredStaffTimer || CurrentStage != GameStage.Level2Sunset)
+        {
+            return;
+        }
+
+        HasCheckedLockedLobbyDoor = true;
+        EmitSignal(SignalName.StageChanged, (int)CurrentStage, "Pintu Lobi terkunci! Periksa Pintu Ruang Staf di ujung utara lorong.");
+    }
+
     public void TriggerStaffTimer()
     {
         if (HasTriggeredStaffTimer || CurrentStage == GameStage.Level1Day)
@@ -206,7 +218,7 @@ public partial class PlayerController : CharacterBody3D
 
         HasTriggeredStaffTimer = true;
         EmitSignal(SignalName.StaffTimerTriggered);
-        EmitSignal(SignalName.StageChanged, (int)CurrentStage, "Cari petunjuk kartu akses pada loker di ruang kelas terbuka.");
+        EmitSignal(SignalName.StageChanged, (int)CurrentStage, "Cari petunjuk kartu akses pada loker di ruang kelas terbuka (R-102 s.d. R-105).");
     }
 
     public void AdvanceToLevel3()
@@ -222,7 +234,16 @@ public partial class PlayerController : CharacterBody3D
 
     public void OpenClueLetter(string title, string body)
     {
-        HasReadClueLetter = true;
+        OpenReadingOverlay(title, body, isClueLetter: true);
+    }
+
+    public void OpenReadingOverlay(string title, string body, bool isClueLetter)
+    {
+        if (isClueLetter)
+        {
+            HasReadClueLetter = true;
+        }
+
         IsClueLetterOpen = true;
         _lastPrompt = string.Empty;
         EmitSignal(SignalName.PromptChanged, string.Empty);

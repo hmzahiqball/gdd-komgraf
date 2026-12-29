@@ -12,6 +12,7 @@ namespace LorongSenja.Interactables;
 public partial class CardReaderPanel : StaticBody3D, IInteractable
 {
     [Export] public NodePath? TargetDoorPath { get; set; }
+    [Export] public bool RequireLevel2ForAccess { get; set; } = true;
     [Export] public string PromptText { get; set; } = "[E] Tempelkan Kartu Akses";
     [Export] public float BlinkDurationSeconds { get; set; } = 1.5f;
     [Export] public float BlinkFrequencyHz { get; set; } = 6.0f;
@@ -73,6 +74,14 @@ public partial class CardReaderPanel : StaticBody3D, IInteractable
     {
         if (IsUnlocked)
         {
+            return;
+        }
+
+        if (RequireLevel2ForAccess && player.CurrentStage == PlayerController.GameStage.Level1Day)
+        {
+            TriggerDeniedBlink();
+            player.RequestInteractionSfx("card_denied");
+            player.ShowFeedback("Akses Ruang Staf terkunci. Kerjakan tugas di Lab Komputer R-101 dulu.");
             return;
         }
 

@@ -156,6 +156,7 @@ public partial class InteractableDoor : Node3D, IInteractable
         if (!player.HasLobbyKey)
         {
             player.RequestInteractionSfx("door_locked");
+            player.NotifyLobbyDoorCheckedLocked();
             player.ShowFeedback("Pintu Lobi terkunci. Periksa Ruang Staf atau cari kunci keluar.");
             return;
         }
@@ -176,6 +177,13 @@ public partial class InteractableDoor : Node3D, IInteractable
             SetDoorOpen(!IsOpen);
             player.RequestInteractionSfx("door_open");
             EmitSignal(SignalName.DoorStateChanged, IsOpen, IsLocked);
+            return;
+        }
+
+        if (player.CurrentStage == PlayerController.GameStage.Level1Day)
+        {
+            player.RequestInteractionSfx("door_locked");
+            player.ShowFeedback("Ruang Staf terkunci. Kerjakan tugas di Lab Komputer R-101 terlebih dahulu.");
             return;
         }
 
