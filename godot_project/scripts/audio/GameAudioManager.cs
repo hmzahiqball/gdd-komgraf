@@ -6,9 +6,9 @@ using LorongSenja.Player;
 namespace LorongSenja.Audio;
 
 /// <summary>
-/// Pengelola Resmi Audio Langkah 3 Permukaan, Suara Latar (-22 dB), Detak Kritis, dan SFX (Modul 4)
+/// Pengelola Resmi Audio Langkah 3 Permukaan, Angin Luar Taman, Detak Kritis, dan SFX (Modul 4)
 /// — Bagian Muhammad Rafi Ardiyansyah (251511051).
-/// Menggantikan node jembatan sementara AudioBridgeRafi secara otomatis saat aktif.
+/// Suara angin hanya aktif di pelataran luar (Z > 9.0) dan memudar hening saat masuk ke dalam gedung.
 /// </summary>
 public partial class GameAudioManager : Node
 {
@@ -19,17 +19,19 @@ public partial class GameAudioManager : Node
         Grass,
     }
 
-    [ExportGroup("Pengaturan Volume (dB) — Modul 4")]
-    [Export] public float DayAmbienceDb { get; set; } = -28.0f;
-    [Export] public float SunsetAmbienceDb { get; set; } = -22.0f;
+    [ExportGroup("Pengaturan Volume & Batas Luar (Modul 4)")]
+    [Export] public float OutdoorAmbienceDb { get; set; } = 8.0f;
+    [Export] public float LobbyDoorThresholdZ { get; set; } = 9.0f;
     [Export] public float FootstepVolumeDb { get; set; } = -9.5f;
     [Export] public float SfxVolumeDb { get; set; } = -5.0f;
-    [Export] public float FlickerVolumeDb { get; set; } = -9.5f;
-    [Export] public float ClockTickVolumeDb { get; set; } = -8.0f;
+    [Export] public float FlickerVolumeDb { get; set; } = 2.0f;
+    [Export] public float ClockTickVolumeDb { get; set; } = 0.0f;
 
     [ExportGroup("Interval Langkah Kaki (Detik)")]
     [Export] public float WalkStepInterval { get; set; } = 0.46f;
     [Export] public float SprintStepInterval { get; set; } = 0.30f;
+
+    private const float SilentDb = -55.0f;
 
     private PlayerController? _player;
     private LightingManager? _lightingManager;
@@ -59,6 +61,7 @@ public partial class GameAudioManager : Node
     private bool _ambienceShouldLoop;
     private bool _flickerShouldLoop;
     private bool _clockShouldLoop;
+    private bool _isBlackout;
 
     public SurfaceKind CurrentSurface { get; private set; } = SurfaceKind.Stone;
 
@@ -91,6 +94,9 @@ public partial class GameAudioManager : Node
             return;
         }
 
+        float dt = (float)delta;
+        UpdateOutdoorAmbience(dt);
+
         if (_player.IsPaused || _player.IsClueLetterOpen || _player.HasWon || !_player.IsOnFloor())
         {
             _stepTimer = 0.06f;
@@ -104,7 +110,7 @@ public partial class GameAudioManager : Node
             return;
         }
 
-        _stepTimer -= (float)delta;
+        _stepTimer -= dt;
         if (_stepTimer <= 0.0f)
         {
             CurrentSurface = DetectFloorSurface(_player);
@@ -112,6 +118,45 @@ public partial class GameAudioManager : Node
 
             bool isSprinting = horizontalSpeed > (_player.WalkSpeed + 0.8f);
             _stepTimer = isSprinting ? SprintStepInterval : WalkStepInterval;
+        }
+    }
+
+    private void UpdateOutdoorAmbience(float dt)
+    {
+        if (_player is null || _ambienceSenja is null || _isBlackout || _player.HasWon)
+        {
+            return;
+        }
+
+        // Angin hanya terdengar ketika pemain berada di taman luar (Z > Pintu Lobi) pada awal permainan
+        bool isOutsideInGarden = _player.GlobalPosition.Z > LobbyDoorThresholdZ && !_player.HasCompletedLabTask;
+
+        if (isOutsideInGarden)
+        {
+            _ambienceShouldLoop = true;
+            if (_ambiencePlayer.Stream != _ambienceSenja)
+            {
+                _ambiencePlayer.Stream = _ambienceSenja;
+            }
+            if (!_ambiencePlayer.Playing)
+            {
+                _ambiencePlayer.VolumeDb = OutdoorAmbienceDb;
+                _ambiencePlayer.Play();
+            }
+            else
+            {
+                _ambiencePlayer.VolumeDb = Mathf.MoveToward(_ambiencePlayer.VolumeDb, OutdoorAmbienceDb, 40.0f * dt);
+            }
+        }
+        else if (_ambiencePlayer.Playing)
+        {
+            // Memudar halus menjadi hening begitu masuk melewati Pintu Lobi
+            _ambiencePlayer.VolumeDb = Mathf.MoveToward(_ambiencePlayer.VolumeDb, SilentDb, 45.0f * dt);
+            if (_ambiencePlayer.VolumeDb <= SilentDb + 0.5f)
+            {
+                _ambienceShouldLoop = false;
+                _ambiencePlayer.Stop();
+            }
         }
     }
 
@@ -142,7 +187,7 @@ public partial class GameAudioManager : Node
 
     private void CreateAudioPlayers()
     {
-        _ambiencePlayer = new AudioStreamPlayer { Name = "AmbiencePlayer", VolumeDb = SunsetAmbienceDb };
+        _ambiencePlayer = new AudioStreamPlayer { Name = "AmbiencePlayer", VolumeDb = OutdoorAmbienceDb };
         _footstepPlayer = new AudioStreamPlayer { Name = "FootstepPlayer", VolumeDb = FootstepVolumeDb };
         _sfxPlayer = new AudioStreamPlayer { Name = "SfxPlayer", VolumeDb = SfxVolumeDb };
         _flickerPlayer = new AudioStreamPlayer { Name = "FlickerPlayer", VolumeDb = FlickerVolumeDb };
@@ -167,7 +212,6 @@ public partial class GameAudioManager : Node
             return;
         }
 
-        // Matikan jembatan sementara Putra agar audio tidak berbunyi ganda (dobel)
         Node? tempBridge = root.FindChild("AudioBridgeRafi", recursive: true, owned: false);
         if (tempBridge is not null)
         {
@@ -254,42 +298,20 @@ public partial class GameAudioManager : Node
         switch (newPhase)
         {
             case LightingManager.LightingPhase.Day:
-                StartAmbience(DayAmbienceDb);
-                SetFlickerLoop(false);
-                break;
-
             case LightingManager.LightingPhase.Sunset:
-                StartAmbience(SunsetAmbienceDb);
+                _isBlackout = false;
                 SetFlickerLoop(false);
                 break;
 
             case LightingManager.LightingPhase.Climax:
-                StartAmbience(SunsetAmbienceDb + 2.0f);
+                _isBlackout = false;
                 SetFlickerLoop(true);
                 break;
 
             case LightingManager.LightingPhase.Blackout:
+                _isBlackout = true;
                 StopAllBackgroundLoops();
                 break;
-        }
-    }
-
-    private void StartAmbience(float volumeDb)
-    {
-        if (_ambienceSenja is null)
-        {
-            return;
-        }
-
-        _ambienceShouldLoop = true;
-        _ambiencePlayer.VolumeDb = volumeDb;
-        if (_ambiencePlayer.Stream != _ambienceSenja)
-        {
-            _ambiencePlayer.Stream = _ambienceSenja;
-        }
-        if (!_ambiencePlayer.Playing)
-        {
-            _ambiencePlayer.Play();
         }
     }
 
@@ -331,6 +353,7 @@ public partial class GameAudioManager : Node
 
     public void PlayJumpscare()
     {
+        _isBlackout = true;
         StopAllBackgroundLoops();
         if (_sfxJumpscare is not null)
         {

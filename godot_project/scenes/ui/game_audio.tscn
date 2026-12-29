@@ -4,3 +4,7 @@
 
 [node name="GameAudioManager" type="Node" unique_id=1562565189]
 script = ExtResource("1_da4n0")
+DayAmbienceDb = 2.0
+SunsetAmbienceDb = 8.0
+FlickerVolumeDb = 2.0
+ClockTickVolumeDb = 0.0
