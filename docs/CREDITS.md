@@ -9,9 +9,9 @@ Dokumen ini mencatat seluruh aset eksternal (audio, tekstur, atau model jika ada
 | `E-01 · jendela_kaca_besar.glb` | Quaternius (https://quaternius.com) | CC0 1.0 (Domain Publik) | `assets/models/external/` — Jendela kaca koridor & ruangan pada `level_utama.tscn` (Hilmi). |
 | `E-02 · kursi_dosen_kantor.glb` | Quaternius (https://quaternius.com) | CC0 1.0 (Domain Publik) | `assets/models/external/` — Kursi meja dosen di ruang kelas (Hilmi). |
 | `E-03 · kursi_staf_modern.glb` | Quaternius (https://quaternius.com) | CC0 1.0 (Domain Publik) | `assets/models/external/` — Kursi meja kerja di Ruang Staf (Hilmi). |
-| `E-04 · step_wood.ogg` | Kenney · *Impact Sounds* (https://kenney.nl/assets/impact-sounds) | CC0 1.0 | `assets/audio/footsteps/` — Dari `footstep_wood_000.ogg`, langkah permukaan Kayu. |
-| `E-05 · step_stone.ogg` | Kenney · *Impact Sounds* (https://kenney.nl/assets/impact-sounds) | CC0 1.0 | `assets/audio/footsteps/` — Dari `footstep_concrete_000.ogg`, langkah permukaan Batu/Keramik. |
-| `E-06 · step_grass.ogg` | Kenney · *Impact Sounds* (https://kenney.nl/assets/impact-sounds) | CC0 1.0 | `assets/audio/footsteps/` — Dari `footstep_grass_000.ogg`, langkah permukaan Rumput. |
+| `E-04 · footstep_wood.ogg` | Kenney · *Impact Sounds* (https://kenney.nl/assets/impact-sounds) | CC0 1.0 | `assets/audio/footsteps/` — Dari `footstep_wood_000.ogg`, langkah permukaan Kayu. |
+| `E-05 · footstep_stone.ogg` | Kenney · *Impact Sounds* (https://kenney.nl/assets/impact-sounds) | CC0 1.0 | `assets/audio/footsteps/` — Dari `footstep_concrete_000.ogg`, langkah permukaan Batu/Keramik. |
+| `E-06 · footstep_grass.ogg` | Kenney · *Impact Sounds* (https://kenney.nl/assets/impact-sounds) | CC0 1.0 | `assets/audio/footsteps/` — Dari `footstep_grass_000.ogg`, langkah permukaan Rumput. |
 | `E-07 · ambience_senja` | Luke.RUSTLTD · *Wind1* (https://opengameart.org/content/wind1) | CC0 1.0 | `assets/audio/ambience/` — Suara latar angin senja & lorong sunyi, disetel ke `-22 dB`. |
 | `E-08 · door_open.ogg` | Kenney · *RPG Audio* (https://kenney.nl/assets/rpg-audio) | CC0 1.0 | `assets/audio/sfx/` — Dari `doorOpen_1.ogg`, efek pintu Lobi/Ruang Staf terbuka. |
 | `E-09 · door_locked.ogg` | Kenney · *RPG Audio* (https://kenney.nl/assets/rpg-audio) | CC0 1.0 | `assets/audio/sfx/` — Dari `doorClose_4.ogg`, efek pintu terkunci saat dicek pemain. |
@@ -19,9 +19,9 @@ Dokumen ini mencatat seluruh aset eksternal (audio, tekstur, atau model jika ada
 | `E-11 · paper_note.ogg` | Kenney · *RPG Audio* (https://kenney.nl/assets/rpg-audio) | CC0 1.0 | `assets/audio/sfx/` — Dari `bookFlip2.ogg`, efek membuka overlay Surat Petunjuk. |
 | `E-12 · item_pickup.ogg` | Kenney · *RPG Audio* (https://kenney.nl/assets/rpg-audio) | CC0 1.0 | `assets/audio/sfx/` — Dari `handleCoins.ogg`, efek mengambil Kartu Akses & Kunci Lobi. |
 | `E-13 · card_beep.ogg` | Kenney · *Interface Sounds* (https://kenney.nl/assets/interface-sounds) | CC0 1.0 | `assets/audio/sfx/` — Dari `confirmation_001.ogg`, umpan balik panel pembaca kartu. |
-| `E-14 · clock_tick` | freesound · (https://freesound.org/s/42139/) | CC0 1.0 | `assets/audio/sfx/` — Suara detak jam saat sisa timer senja memasuki fase kritis (vignette). |
-| `E-15 · light_flicker` | freesound · (https://freesound.org/s/202612/) | CC0 1.0 | `assets/audio/sfx/` — Suara gangguan listrik berkedip saat Kunci Lobi diambil. |
-| `E-16 · jumpscare` | freesound · (https://freesound.org/s/513332/) | CC0 1.0 | `assets/audio/sfx/` — Efek suara kemunculan Siluet Penunggu pada Game Over (`00:00`). |
+| `E-14 · clock_tick.wav` | freesound · (https://freesound.org/s/42139/) | CC0 1.0 | `assets/audio/sfx/` — Suara detak jam saat sisa timer senja memasuki fase kritis (vignette). |
+| `E-15 · light_flicker.wav` | freesound · (https://freesound.org/s/202612/) | CC0 1.0 | `assets/audio/sfx/` — Suara gangguan listrik berkedip saat Kunci Lobi diambil. |
+| `E-16 · jumpscare.wav` | freesound · (https://freesound.org/s/513332/) | CC0 1.0 | `assets/audio/sfx/` — Efek suara kemunculan Siluet Penunggu pada Game Over (`00:00`). |
 
 ## 2. Rekap Rasio Aset
 
