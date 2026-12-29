@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://c3a25limcva80"]
+
+[ext_resource type="Script" uid="uid://bnlrutxu5q0xd" path="res://scripts/audio/GameAudioManager.cs" id="1_da4n0"]
+
+[node name="GameAudioManager" type="Node" unique_id=1562565189]
+script = ExtResource("1_da4n0")
