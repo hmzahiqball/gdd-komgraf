@@ -20,6 +20,8 @@
 [ext_resource type="PackedScene" path="res://scenes/interactables/lampu_meja_interaktif.tscn" id="18_putra_lamp"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/loker_penyimpanan.tscn" id="19_putra_locker"]
 [ext_resource type="Script" path="res://scripts/ui/SandboxHud.cs" id="20_putra_hud"]
+[ext_resource type="Script" path="res://scripts/interactables/PuzzleCoordinator.cs" id="21_putra_puzzle"]
+[ext_resource type="PackedScene" path="res://scenes/interactables/papan_informasi_gedung.tscn" id="22_putra_board"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_b7qpo"]
 sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
@@ -457,30 +459,50 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.54, 0, 0)
 
 [node name="Pintu_LabR101" parent="Doors" unique_id=140004444 instance=ExtResource("2_mh15b")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -1.6, 0, -5.5)
+script = ExtResource("13_putra_door")
+Role = 0
+StartsOpen = true
+StartsLocked = false
 
 [node name="DaunPintu" parent="Doors/Pintu_LabR101" index="1" unique_id=149200221]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.54, 0, 0)
 
 [node name="Pintu_KelasR102" parent="Doors" unique_id=230675457 instance=ExtResource("2_mh15b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.2, 0, -18.1)
+script = ExtResource("13_putra_door")
+Role = 0
+StartsOpen = true
+StartsLocked = false
 
 [node name="DaunPintu" parent="Doors/Pintu_KelasR102" index="1" unique_id=149200221]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.54, 0, 0)
 
 [node name="Pintu_KelasR103" parent="Doors" unique_id=1729369509 instance=ExtResource("2_mh15b")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18.6, 0, -16.5)
+script = ExtResource("13_putra_door")
+Role = 0
+StartsOpen = true
+StartsLocked = false
 
 [node name="DaunPintu" parent="Doors/Pintu_KelasR103" index="1" unique_id=149200221]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.54, 0, 0)
 
 [node name="Pintu_KelasR104" parent="Doors" unique_id=229537888 instance=ExtResource("2_mh15b")]
 transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 9.2, 0, -3.9)
+script = ExtResource("13_putra_door")
+Role = 0
+StartsOpen = true
+StartsLocked = false
 
 [node name="DaunPintu" parent="Doors/Pintu_KelasR104" index="1" unique_id=149200221]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.54, 0, 0)
 
 [node name="Pintu_KelasR105" parent="Doors" unique_id=1093290977 instance=ExtResource("2_mh15b")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 18.6, 0, -5.5)
+script = ExtResource("13_putra_door")
+Role = 0
+StartsOpen = true
+StartsLocked = false
 
 [node name="DaunPintu" parent="Doors/Pintu_KelasR105" index="1" unique_id=149200221]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.54, 0, 0)
@@ -1371,6 +1393,18 @@ transform = Transform3D(1.8, 0, 0, 0, 1.1, 0, 0, 0, 1, 0, 1.95, -36.7)
 
 [node name="InteractablesPutra" type="Node3D" parent="."]
 
+[node name="PuzzleCoordinator" type="Node3D" parent="InteractablesPutra"]
+script = ExtResource("21_putra_puzzle")
+RandomizeEachRun = true
+AccessCardPath = NodePath("../KartuAksesStaf")
+LockerR102Path = NodePath("../Loker_R102")
+LockerR103Path = NodePath("../Loker_R103")
+LockerR104Path = NodePath("../Loker_R104")
+LockerR105Path = NodePath("../Loker_R105")
+
+[node name="PapanInformasi_Lobi" parent="InteractablesPutra" instance=ExtResource("22_putra_board")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 1.55, 0.1)
+
 [node name="PanelPembacaKartu_Staf" parent="InteractablesPutra" instance=ExtResource("17_putra_panel")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 1.5, 1.38, -30.65)
 TargetDoorPath = NodePath("../../Doors/Pintu_RuangStaf")
@@ -1378,6 +1412,10 @@ TargetDoorPath = NodePath("../../Doors/Pintu_RuangStaf")
 [node name="LampuMeja_RuangStaf" parent="InteractablesPutra" instance=ExtResource("18_putra_lamp")]
 transform = Transform3D(0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.939693, 14.55, 0.78, -34.8)
 IsLit = true
+
+[node name="LampuMeja_RuangStafTambahan" parent="InteractablesPutra" instance=ExtResource("18_putra_lamp")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 7.3, 0.78, -31.95)
+IsLit = false
 
 [node name="KunciLobiUtama" parent="InteractablesPutra" instance=ExtResource("15_putra_key")]
 transform = Transform3D(0.882948, 0, 0.469472, 0, 1, 0, -0.469472, 0, 0.882948, 14.42, 0.78, -34.35)
@@ -1390,28 +1428,32 @@ StartsHidden = true
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 15.95, 0.78, -24.15)
 IsLit = false
 
+[node name="LampuMeja_KelasR103" parent="InteractablesPutra" instance=ExtResource("18_putra_lamp")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 27.05, 0.78, -18.65)
+IsLit = false
+
 [node name="LampuMeja_KelasR104" parent="InteractablesPutra" instance=ExtResource("18_putra_lamp")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 15.98, 0.78, -2.18)
 IsLit = false
 
-[node name="Loker_R102_Surat" parent="InteractablesPutra" instance=ExtResource("19_putra_locker")]
+[node name="LampuMeja_KelasR105" parent="InteractablesPutra" instance=ExtResource("18_putra_lamp")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 27.08, 0.78, -7.68)
+IsLit = false
+
+[node name="Loker_R102" parent="InteractablesPutra" instance=ExtResource("19_putra_locker")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 16.94, 0, -19.8)
 ContainsClueLetter = true
-ClueTitle = "SURAT PETUNJUK (LOKER R-102)"
-ClueText = "Kartu Akses Ruang Staf tadi tertinggal di atas meja dosen Ruang Kelas R-104.
-
-[E / Esc] Tutup Surat"
 AccessCardToRevealPath = NodePath("../KartuAksesStaf")
 
-[node name="Loker_R103_Kosong" parent="InteractablesPutra" instance=ExtResource("19_putra_locker")]
+[node name="Loker_R103" parent="InteractablesPutra" instance=ExtResource("19_putra_locker")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 28.04, 0, -14.3)
 ContainsClueLetter = false
 
-[node name="Loker_R104_Kosong" parent="InteractablesPutra" instance=ExtResource("19_putra_locker")]
+[node name="Loker_R104" parent="InteractablesPutra" instance=ExtResource("19_putra_locker")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 16.94, 0, 2.2)
 ContainsClueLetter = false
 
-[node name="Loker_R105_Kosong" parent="InteractablesPutra" instance=ExtResource("19_putra_locker")]
+[node name="Loker_R105" parent="InteractablesPutra" instance=ExtResource("19_putra_locker")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 28.04, 0, -3.3)
 ContainsClueLetter = false
 

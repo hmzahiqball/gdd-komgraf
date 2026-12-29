@@ -114,14 +114,17 @@ StartsHidden = true
 
 [node name="PanelPembacaKartu" parent="." instance=ExtResource("6_panel")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 1.35, -2.7)
+RequireLevel2ForAccess = false
 
 [node name="LokerKosong" parent="." instance=ExtResource("7_locker")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 0, -2.6)
 ContainsClueLetter = false
+RequireLevel2ForClue = false
 
 [node name="LokerSuratPetunjuk" parent="." instance=ExtResource("7_locker")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.75, 0, -2.6)
 ContainsClueLetter = true
+RequireLevel2ForClue = false
 AccessCardToRevealPath = NodePath("../KartuAksesStaf")
 
 [node name="SandboxHud" type="CanvasLayer" parent="."]
