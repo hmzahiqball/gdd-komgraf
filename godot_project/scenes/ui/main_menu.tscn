@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://yg3o83egjb46"]
+
+[ext_resource type="Script" uid="uid://b17lkfw27dje8" path="res://scripts/ui/MainMenu.cs" id="1_sl1te"]
+[ext_resource type="PackedScene" uid="uid://cb44nxa3lfw3s" path="res://assets/models/rafi/rak_arsip.glb" id="2_x2yvf"]
+[ext_resource type="PackedScene" uid="uid://cgb1gib3h3dey" path="res://assets/models/rafi/siluet_penunggu.glb" id="3_uhagc"]
+[ext_resource type="FontFile" uid="uid://demjbvnxmjd6" path="res://assets/textures/font_judul.ttf" id="4_btxxm"]
+[ext_resource type="FontFile" uid="uid://cgs3w4pfsykns" path="res://assets/textures/font_tombol.ttf" id="5_wb0q5"]
+[ext_resource type="PackedScene" uid="uid://b6xig77mv76pc" path="res://assets/models/rafi/papan_pengumuman.glb" id="6_uhagc"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xrivr"]
+albedo_color = Color(0.16470589, 0.0627451, 0.07058824, 1)
+
+[sub_resource type="Environment" id="Environment_xrivr"]
+background_mode = 1
+background_color = Color(0.011764706, 0.011764706, 0.015686275, 1)
+ambient_light_source = 2
+ambient_light_energy = 0.08
+glow_enabled = true
+
+[node name="MainMenu" type="Node3D" unique_id=1423068618]
+script = ExtResource("1_sl1te")
+
+[node name="RuangLorong" type="CSGBox3D" parent="." unique_id=650380695]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.4, -1)
+flip_faces = true
+size = Vector3(3.1, 2.8, 8)
+material = SubResource("StandardMaterial3D_xrivr")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1615593108]
+environment = SubResource("Environment_xrivr")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1168074139]
+transform = Transform3D(0.991373, 0.09808434, -0.08694343, -0.10427384, 0.99209934, -0.06975647, 0.0794145, 0.078220606, 0.9937681, 0.15, 1.15, 2.1)
+
+[node name="LampuRemang" type="OmniLight3D" parent="." unique_id=818634452]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 1.6, 1.1)
+light_color = Color(1, 0.6901961, 0.47843137, 1)
+light_energy = 1.1
+omni_range = 3.6
+
+[node name="RakKiri" parent="." unique_id=1288945605 instance=ExtResource("2_x2yvf")]
+transform = Transform3D(0.087155804, 0, 0.9961947, 0, 1, 0, -0.9961947, 0, 0.087155804, -1.05, 0, 0.6)
+
+[node name="RakRoboh" parent="." unique_id=301302898 instance=ExtResource("2_x2yvf")]
+transform = Transform3D(0.4408027, 0.611188, -0.6573753, -0.8110638, 0.58495766, 0, 0.3845367, 0.5331733, 0.7535634, 0.35, 0.45, -1.4)
+
+[node name="RakRoboh2" parent="." unique_id=261420508 instance=ExtResource("2_x2yvf")]
+transform = Transform3D(-0.601815, 0.7986355, 3.2737894e-08, 4.2833868e-08, -8.7146494e-09, 1, 0.7986355, 0.601815, -2.8964044e-08, -1.05, 0.4, -1)
+
+[node name="papan_pengumuman" parent="." unique_id=923131512 instance=ExtResource("6_uhagc")]
+transform = Transform3D(-0.467898, 0.88303864, -0.0362525, -0.0017505258, 0.040093634, 0.9991944, 0.8837808, 0.46758452, -0.017213948, 0.4, 0, 0.15)
+
+[node name="siluet_penunggu" parent="." unique_id=187386660 instance=ExtResource("3_uhagc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, -0.35, -2.7)
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=61600298]
+
+[node name="CenterBox" type="VBoxContainer" parent="UI" unique_id=1901699435]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -138.0
+offset_top = -137.0
+offset_right = 935.0
+offset_bottom = 79.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = -10
+
+[node name="JudulLabel" type="Label" parent="UI/CenterBox" unique_id=230978439]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("4_btxxm")
+theme_override_font_sizes/font_size = 40
+text = "LORONG"
+horizontal_alignment = 1
+
+[node name="JudulLabel2" type="Label" parent="UI/CenterBox" unique_id=161887832]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_fonts/font = ExtResource("4_btxxm")
+theme_override_font_sizes/font_size = 84
+text = "SENJA"
+horizontal_alignment = 1
+
+[node name="Control" type="Control" parent="UI/CenterBox" unique_id=279690762]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+
+[node name="TombolMulai" type="Button" parent="UI/CenterBox" unique_id=1290365380]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9401709, 0.8568557, 0.8052403, 1)
+theme_override_colors/font_hover_color = Color(1, 0.7019608, 0.4, 1)
+theme_override_fonts/font = ExtResource("5_wb0q5")
+theme_override_font_sizes/font_size = 28
+text = "Play Game"
+flat = true
+
+[node name="TombolKeluar" type="Button" parent="UI/CenterBox" unique_id=653791238]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9411765, 0.85490197, 0.8039216, 0.6862745)
+theme_override_colors/font_hover_color = Color(1, 0.7019608, 0.4, 1)
+theme_override_fonts/font = ExtResource("5_wb0q5")
+theme_override_font_sizes/font_size = 20
+text = "Exit"
+flat = true
