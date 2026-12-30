@@ -22,6 +22,8 @@ Dokumen ini mencatat seluruh aset eksternal (audio, tekstur, atau model jika ada
 | `E-14 · clock_tick.wav` | freesound · (https://freesound.org/s/42139/) | CC0 1.0 | `assets/audio/sfx/` — Suara detak jam saat sisa timer senja memasuki fase kritis (vignette). |
 | `E-15 · light_flicker.wav` | freesound · (https://freesound.org/s/202612/) | CC0 1.0 | `assets/audio/sfx/` — Suara gangguan listrik berkedip saat Kunci Lobi diambil. |
 | `E-16 · jumpscare.wav` | freesound · (https://freesound.org/s/513332/) | CC0 1.0 | `assets/audio/sfx/` — Efek suara kemunculan Siluet Penunggu pada Game Over (`00:00`). |
+| `E-17 · font_judul.ttf` | Google Fonts · (https://fonts.google.com/specimen/Rubik+Wet+Paint) | SIL OFL 1.1 | `assets/textures/` — Efek suara kemunculan Siluet Penunggu pada Game Over (`00:00`). |
+| `E-18 · font_tombol.ttf` | Google Fonts · (https://fonts.google.com/specimen/Rubik+Wet+Paint) | SIL OFL 1.1 | `assets/textures/` — Efek suara kemunculan Siluet Penunggu pada Game Over (`00:00`). |
 
 ## 2. Rekap Rasio Aset
 

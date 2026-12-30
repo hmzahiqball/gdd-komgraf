@@ -1,0 +1,416 @@
+[gd_scene format=3 uid="uid://duaeptre1ypm"]
+
+[ext_resource type="Script" uid="uid://bpfq8d11ixery" path="res://scripts/ui/GameHud.cs" id="1_el006"]
+[ext_resource type="PackedScene" uid="uid://c3a25limcva80" path="res://scenes/ui/game_audio.tscn" id="2_8n052"]
+[ext_resource type="PackedScene" uid="uid://cgb1gib3h3dey" path="res://assets/models/rafi/siluet_penunggu.glb" id="2_acb04"]
+[ext_resource type="FontFile" uid="uid://cgs3w4pfsykns" path="res://assets/textures/font_tombol.ttf" id="3_acb04"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xrivr"]
+draw_center = false
+border_width_left = 110
+border_width_top = 110
+border_width_right = 110
+border_width_bottom = 110
+border_color = Color(0, 0, 0, 1)
+border_blend = true
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_njqwk"]
+content_margin_left = 14.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.05882353, 0.078431375, 0.10980392, 0.84705883)
+border_width_left = 5
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.9411765, 0.61960787, 0.1764706, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wi6ju"]
+bg_color = Color(0.14901961, 0.17254902, 0.21960784, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7f2x3"]
+bg_color = Color(0.92156863, 0.47843137, 0.14117648, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_25bs2"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0.05882353, 0.078431375, 0.10980392, 0.84705883)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.37254903, 0.4509804, 0.5294118, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vtrmx"]
+bg_color = Color(0.9647059, 0.9411765, 0.8784314, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.74509805, 0.60784316, 0.37254903, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7mpdc"]
+bg_color = Color(0.050980393, 0.06666667, 0.09411765, 0.9490196)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.92156863, 0.47843137, 0.14117648, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7ae3m"]
+bg_color = Color(0.050980393, 0.0627451, 0.08627451, 0.9607843)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.8509804, 0.28235295, 0.23137255, 1)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+
+[node name="GameHud" type="CanvasLayer" unique_id=395877176]
+script = ExtResource("1_el006")
+GhostModelScene = ExtResource("2_acb04")
+
+[node name="GameAudioManager" parent="." unique_id=1562565189 instance=ExtResource("2_8n052")]
+
+[node name="VignettePanel" type="Panel" parent="." unique_id=1209315082]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_xrivr")
+
+[node name="HudRoot" type="Control" parent="." unique_id=1336101922]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ObjectiveLabel" type="Label" parent="HudRoot" unique_id=1568646951]
+layout_mode = 1
+offset_left = 24.0
+offset_top = 20.0
+offset_right = 384.0
+offset_bottom = 84.0
+theme_override_colors/font_color = Color(0.93333334, 0.9490196, 0.9647059, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_njqwk")
+text = "INFORMASI TUJUAN
+Masuk ke gedung melalui pintu lobi"
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="TimerBox" type="HBoxContainer" parent="HudRoot" unique_id=1587992021]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -125.5
+offset_top = 20.0
+offset_right = 125.5
+offset_bottom = 43.0
+grow_horizontal = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="SunLabel" type="Label" parent="HudRoot/TimerBox" unique_id=1578736892]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9882353, 0.7294118, 0.20392157, 1)
+theme_override_font_sizes/font_size = 24
+text = "☀"
+
+[node name="SunsetBar" type="ProgressBar" parent="HudRoot/TimerBox" unique_id=1397493312]
+custom_minimum_size = Vector2(220, 18)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_styles/background = SubResource("StyleBoxFlat_wi6ju")
+theme_override_styles/fill = SubResource("StyleBoxFlat_7f2x3")
+max_value = 420.0
+value = 420.0
+show_percentage = false
+
+[node name="MoonLabel" type="Label" parent="HudRoot/TimerBox" unique_id=244140918]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7647059, 0.8156863, 0.9098039, 1)
+theme_override_font_sizes/font_size = 22
+text = "☾"
+
+[node name="InventoryLabel" type="Label" parent="HudRoot" unique_id=969350390]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -324.0
+offset_top = 20.0
+offset_right = -24.0
+offset_bottom = 68.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.88235295, 0.9607843, 0.9411765, 1)
+theme_override_font_sizes/font_size = 14
+theme_override_styles/normal = SubResource("StyleBoxFlat_25bs2")
+text = "Kartu Akses: 0/1  |  Kunci Lobi: 0/1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Crosshair" type="Label" parent="HudRoot" unique_id=68668759]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 22
+text = "+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="HudRoot" unique_id=1246200297]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -180.0
+offset_top = -118.0
+offset_right = 180.0
+offset_bottom = -80.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.8627451, 0.65882355, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 17
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FeedbackLabel" type="Label" parent="HudRoot" unique_id=1618900058]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -290.0
+offset_top = -74.0
+offset_right = 290.0
+offset_bottom = -36.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.92156863, 0.83137256, 0.64705884, 1)
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 14
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="LetterPanel" type="Panel" parent="." unique_id=373996360]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -230.0
+offset_top = -120.0
+offset_right = 230.0
+offset_bottom = 120.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_vtrmx")
+
+[node name="VBox" type="VBoxContainer" parent="LetterPanel" unique_id=1206218632]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 22.0
+offset_top = 18.0
+offset_right = -22.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="LetterTitle" type="Label" parent="LetterPanel/VBox" unique_id=1718956936]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.26666668, 0.1882353, 0.09411765, 1)
+theme_override_font_sizes/font_size = 17
+text = "SURAT PETUNJUK (LOKER)"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LetterBody" type="Label" parent="LetterPanel/VBox" unique_id=1670506586]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.22745098, 0.18039216, 0.1254902, 1)
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="TransitionRect" type="ColorRect" parent="." unique_id=206268420]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.019607844, 0.019607844, 0.03137255, 1)
+
+[node name="TransitionLabel" type="Label" parent="TransitionRect" unique_id=1971648559]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.9490196, 0.92941177, 0.89411765, 1)
+theme_override_fonts/font = ExtResource("3_acb04")
+theme_override_font_sizes/font_size = 22
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="PausePanel" type="Panel" parent="." unique_id=1401638543]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -180.0
+offset_top = -130.0
+offset_right = 180.0
+offset_bottom = 130.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7mpdc")
+
+[node name="VBox" type="VBoxContainer" parent="PausePanel" unique_id=1352788990]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = 24.0
+offset_right = -28.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="PauseTitle" type="Label" parent="PausePanel/VBox" unique_id=670707308]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_acb04")
+theme_override_font_sizes/font_size = 22
+text = "PERMAINAN DIJEDA"
+horizontal_alignment = 1
+
+[node name="BtnResume" type="Button" parent="PausePanel/VBox" unique_id=2026674027]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Lanjutkan"
+
+[node name="BtnRestart" type="Button" parent="PausePanel/VBox" unique_id=121456610]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Mulai Ulang"
+
+[node name="BtnMainMenu" type="Button" parent="PausePanel/VBox" unique_id=1552375823]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Menu Utama"
+
+[node name="EndPanel" type="Panel" parent="." unique_id=1598185767]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -225.0
+offset_top = -140.0
+offset_right = 225.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_7ae3m")
+
+[node name="VBox" type="VBoxContainer" parent="EndPanel" unique_id=1093685469]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = 26.0
+offset_right = -32.0
+offset_bottom = -26.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="EndTitle" type="Label" parent="EndPanel/VBox" unique_id=865189339]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_acb04")
+theme_override_font_sizes/font_size = 36
+text = "GAME OVER"
+horizontal_alignment = 1
+
+[node name="EndSubtitle" type="Label" parent="EndPanel/VBox" unique_id=288540390]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Waktu senja habis..."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BtnRetry" type="Button" parent="EndPanel/VBox" unique_id=1823601305]
+custom_minimum_size = Vector2(0, 42)
+layout_mode = 2
+text = "Coba Lagi"
+
+[node name="BtnMainMenu" type="Button" parent="EndPanel/VBox" unique_id=60360449]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+text = "Menu Utama"
