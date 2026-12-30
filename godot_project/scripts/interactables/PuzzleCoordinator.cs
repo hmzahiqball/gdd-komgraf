@@ -20,10 +20,10 @@ public partial class PuzzleCoordinator : Node3D
 
     private static readonly RoomSlot[] ClassroomSlots =
     {
-        new("R-102", "lorong cabang utara", new Vector3(15.92f, 0.78f, -23.75f), -35.0f),
-        new("R-103", "lorong cabang utara", new Vector3(27.02f, 0.78f, -18.25f), -35.0f),
-        new("R-104", "lorong cabang selatan", new Vector3(15.92f, 0.78f, -1.75f), -35.0f),
-        new("R-105", "lorong cabang selatan", new Vector3(27.02f, 0.78f, -7.25f), -35.0f),
+        new("R-102", "sisi utara koridor Lantai 1", new Vector3(-18.52f, 0.78f, -3.05f), -35.0f),
+        new("R-103", "sisi selatan koridor Lantai 1", new Vector3(-20.28f, 0.78f, 5.25f), -35.0f),
+        new("R-104", "sisi utara koridor Lantai 1", new Vector3(-33.72f, 0.78f, -3.05f), -35.0f),
+        new("R-105", "sisi selatan koridor Lantai 1", new Vector3(-30.08f, 0.78f, 5.25f), -35.0f),
     };
 
     [Export] public bool RandomizeEachRun { get; set; } = true;

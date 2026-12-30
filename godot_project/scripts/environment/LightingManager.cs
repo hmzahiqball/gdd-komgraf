@@ -85,7 +85,10 @@ public partial class LightingManager : Node3D
         }
     }
 
+    public void ApplyDayMode() => SetPhase(LightingPhase.Day);
     public void ApplySunsetMode() => SetPhase(LightingPhase.Sunset);
+    public void ApplyClimaxMode() => SetPhase(LightingPhase.Climax);
+    public void ApplyBlackoutMode() => SetPhase(LightingPhase.Blackout);
 
     public void SetPhase(LightingPhase phase)
     {

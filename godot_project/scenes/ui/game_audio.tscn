@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://c3a25limcva80"]
+
+[ext_resource type="Script" uid="uid://bnlrutxu5q0xd" path="res://scripts/audio/GameAudioManager.cs" id="1_da4n0"]
+[ext_resource type="AudioStream" uid="uid://cpx74bdgeres4" path="res://assets/audio/footsteps/footstep_wood.ogg" id="2_6gaak"]
+[ext_resource type="AudioStream" uid="uid://bw8ijdktk4kt4" path="res://assets/audio/footsteps/footstep_rock.ogg" id="3_or2i3"]
+[ext_resource type="AudioStream" uid="uid://jub7gjm5atnp" path="res://assets/audio/footsteps/footstep_grass.ogg" id="4_iqqvx"]
+[ext_resource type="AudioStream" uid="uid://b1bhca3p8y328" path="res://assets/audio/sfx/door_open.ogg" id="5_v0k4b"]
+[ext_resource type="AudioStream" uid="uid://cjnovjj0v7nae" path="res://assets/audio/sfx/door_locked.ogg" id="6_pv1i0"]
+[ext_resource type="AudioStream" uid="uid://dgbb6nc3of1fr" path="res://assets/audio/sfx/locker_open.ogg" id="7_ef6w7"]
+[ext_resource type="AudioStream" uid="uid://b3pwtf5g4atft" path="res://assets/audio/sfx/paper_note.ogg" id="8_vcsim"]
+[ext_resource type="AudioStream" uid="uid://2lytyeb8sngm" path="res://assets/audio/sfx/item_pickup.ogg" id="9_4ur3k"]
+[ext_resource type="AudioStream" uid="uid://66gbmgb2c0ya" path="res://assets/audio/sfx/card_beep.ogg" id="10_7df5q"]
+[ext_resource type="AudioStream" uid="uid://ceqh0u422wccd" path="res://assets/audio/sfx/jumpscare.wav" id="11_hf8xm"]
+[ext_resource type="AudioStream" uid="uid://tupweu6npw3x" path="res://assets/audio/ambience/ambience_senja.wav" id="12_66e34"]
+[ext_resource type="AudioStream" uid="uid://cwpt1bd3jpnnt" path="res://assets/audio/sfx/light_flicer.wav" id="13_yhmrt"]
+[ext_resource type="AudioStream" uid="uid://c3jj2g8msosxh" path="res://assets/audio/sfx/clock_tick.wav" id="14_t21i8"]
+
+[node name="GameAudioManager" type="Node" unique_id=1562565189]
+script = ExtResource("1_da4n0")
+StepWood = ExtResource("2_6gaak")
+StepStone = ExtResource("3_or2i3")
+StepGrass = ExtResource("4_iqqvx")
+SfxDoorOpen = ExtResource("5_v0k4b")
+SfxDoorLocked = ExtResource("6_pv1i0")
+SfxLockerOpen = ExtResource("7_ef6w7")
+SfxPaperNote = ExtResource("8_vcsim")
+SfxItemPickup = ExtResource("9_4ur3k")
+SfxCardBeep = ExtResource("10_7df5q")
+SfxJumpscare = ExtResource("11_hf8xm")
+
+[node name="AmbiencePlayer" type="AudioStreamPlayer" parent="." unique_id=1062422915]
+stream = ExtResource("12_66e34")
+volume_db = 8.0
+
+[node name="FootstepPlayer" type="AudioStreamPlayer" parent="." unique_id=1354790]
+volume_db = -9.5
+
+[node name="SfxPlayer" type="AudioStreamPlayer" parent="." unique_id=1507071309]
+volume_db = -5.0
+
+[node name="FlickerPlayer" type="AudioStreamPlayer" parent="." unique_id=1849413554]
+stream = ExtResource("13_yhmrt")
+volume_db = 2.0
+
+[node name="ClockTickPlayer" type="AudioStreamPlayer" parent="." unique_id=1993147233]
+stream = ExtResource("14_t21i8")

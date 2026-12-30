@@ -19,11 +19,10 @@
 [ext_resource type="PackedScene" path="res://scenes/interactables/panel_pembaca_kartu.tscn" id="17_putra_panel"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/lampu_meja_interaktif.tscn" id="18_putra_lamp"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/loker_penyimpanan.tscn" id="19_putra_locker"]
-[ext_resource type="Script" uid="uid://dewnlfiu0w2op" path="res://scripts/ui/SandboxHud.cs" id="20_putra_hud"]
 [ext_resource type="Script" uid="uid://cmi61oibonek5" path="res://scripts/interactables/PuzzleCoordinator.cs" id="21_putra_puzzle"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/papan_informasi_gedung.tscn" id="22_putra_board"]
-[ext_resource type="Script" uid="uid://dm5oj2u7gyirp" path="res://scripts/interactables/InteractionAudioBridge.cs" id="23_putra_audio"]
 [ext_resource type="PackedScene" uid="uid://cb44nxa3lfw3s" path="res://assets/models/rafi/rak_arsip.glb" id="24_rafi_rak"]
+[ext_resource type="PackedScene" uid="uid://duaeptre1ypm" path="res://scenes/ui/game_hud.tscn" id="25_qh6hg"]
 [ext_resource type="PackedScene" uid="uid://beyxap0335ddu" path="res://assets/models/rafi/meja_resepsionis.glb" id="25_rafi_meja"]
 [ext_resource type="PackedScene" uid="uid://cmeivj72qqb5f" path="res://assets/models/rafi/bangku_lorong.glb" id="26_rafi_bangku"]
 [ext_resource type="PackedScene" path="res://scenes/levels/props/prop_tangga_keramik_ext.tscn" id="27_hilmi_tangga"]
@@ -2805,15 +2804,6 @@ transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -34.
 [node name="Loker_R105" parent="InteractablesPutra" unique_id=241307574 instance=ExtResource("19_putra_locker")]
 transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, -29.06, 0, 9.6)
 
-[node name="AudioBridgeRafi" type="Node3D" parent="InteractablesPutra" unique_id=1598468965]
-script = ExtResource("23_putra_audio")
-PlayerPath = NodePath("../../Player")
-LightingManagerPath = NodePath("../../LightingManager")
-
-[node name="TempPlaytestHud" type="CanvasLayer" parent="." unique_id=1696060260]
-script = ExtResource("20_putra_hud")
-PlayerPath = NodePath("../Player")
-
 [node name="PropsRafi" type="Node3D" parent="." unique_id=565028908]
 
 [node name="MejaResepsionis_Lobi" type="StaticBody3D" parent="PropsRafi" unique_id=267272797]
@@ -2865,6 +2855,8 @@ collision_mask = 0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PropsRafi/BangkuLorong_Utama" unique_id=6282982]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
 shape = SubResource("BoxShape3D_rafi_bangku")
+
+[node name="GameHud" parent="." unique_id=395877176 instance=ExtResource("25_qh6hg")]
 
 [editable path="RoomProps/SetPerabot_LabR101/BarisLab_1/SetMeja_5/Komputer_TugasUtama"]
 [editable path="RoomProps/SetPerabot_LabR101/BarisLab_1/SetMeja_5/Komputer_TugasUtama/komputer_lab"]
