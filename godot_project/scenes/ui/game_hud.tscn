@@ -99,6 +99,7 @@ corner_radius_bottom_left = 12
 [node name="GameHud" type="CanvasLayer" unique_id=395877176]
 script = ExtResource("1_el006")
 GhostModelScene = ExtResource("2_acb04")
+EnableTestShortcutKeyT = false
 
 [node name="GameAudioManager" parent="." unique_id=1562565189 instance=ExtResource("2_8n052")]
 

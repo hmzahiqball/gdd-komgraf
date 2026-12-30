@@ -22,6 +22,7 @@
 [ext_resource type="Script" uid="uid://cmi61oibonek5" path="res://scripts/interactables/PuzzleCoordinator.cs" id="21_putra_puzzle"]
 [ext_resource type="PackedScene" path="res://scenes/interactables/papan_informasi_gedung.tscn" id="22_putra_board"]
 [ext_resource type="PackedScene" uid="uid://cb44nxa3lfw3s" path="res://assets/models/rafi/rak_arsip.glb" id="24_rafi_rak"]
+[ext_resource type="PackedScene" uid="uid://duaeptre1ypm" path="res://scenes/ui/game_hud.tscn" id="25_qh6hg"]
 [ext_resource type="PackedScene" uid="uid://beyxap0335ddu" path="res://assets/models/rafi/meja_resepsionis.glb" id="25_rafi_meja"]
 [ext_resource type="PackedScene" uid="uid://cmeivj72qqb5f" path="res://assets/models/rafi/bangku_lorong.glb" id="26_rafi_bangku"]
 
@@ -1491,6 +1492,8 @@ collision_mask = 0
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PropsRafi/BangkuLorong_Utama" unique_id=311399847]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43, 0)
 shape = SubResource("BoxShape3D_rafi_bangku")
+
+[node name="GameHud" parent="." unique_id=395877176 instance=ExtResource("25_qh6hg")]
 
 [editable path="Doors/Pintu_LobiUtama"]
 [editable path="Doors/Pintu_LabR101"]

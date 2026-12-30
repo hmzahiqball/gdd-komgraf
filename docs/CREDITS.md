@@ -10,7 +10,7 @@ Dokumen ini mencatat seluruh aset eksternal (audio, tekstur, atau model jika ada
 | `E-02 · kursi_dosen_kantor.glb` | Quaternius (https://quaternius.com) | CC0 1.0 (Domain Publik) | `assets/models/external/` — Kursi meja dosen di ruang kelas (Hilmi). |
 | `E-03 · kursi_staf_modern.glb` | Quaternius (https://quaternius.com) | CC0 1.0 (Domain Publik) | `assets/models/external/` — Kursi meja kerja di Ruang Staf (Hilmi). |
 | `E-04 · footstep_wood.ogg` | Kenney · *Impact Sounds* (https://kenney.nl/assets/impact-sounds) | CC0 1.0 | `assets/audio/footsteps/` — Dari `footstep_wood_000.ogg`, langkah permukaan Kayu. |
-| `E-05 · footstep_stone.ogg` | Kenney · *Impact Sounds* (https://kenney.nl/assets/impact-sounds) | CC0 1.0 | `assets/audio/footsteps/` — Dari `footstep_concrete_000.ogg`, langkah permukaan Batu/Keramik. |
+| `E-05 · footstep_rock.ogg` | Kenney · *Impact Sounds* (https://kenney.nl/assets/impact-sounds) | CC0 1.0 | `assets/audio/footsteps/` — Dari `footstep_concrete_000.ogg`, langkah permukaan Batu/Keramik. |
 | `E-06 · footstep_grass.ogg` | Kenney · *Impact Sounds* (https://kenney.nl/assets/impact-sounds) | CC0 1.0 | `assets/audio/footsteps/` — Dari `footstep_grass_000.ogg`, langkah permukaan Rumput. |
 | `E-07 · ambience_senja` | Luke.RUSTLTD · *Wind1* (https://opengameart.org/content/wind1) | CC0 1.0 | `assets/audio/ambience/` — Suara latar angin senja & lorong sunyi, disetel ke `-22 dB`. |
 | `E-08 · door_open.ogg` | Kenney · *RPG Audio* (https://kenney.nl/assets/rpg-audio) | CC0 1.0 | `assets/audio/sfx/` — Dari `doorOpen_1.ogg`, efek pintu Lobi/Ruang Staf terbuka. |
@@ -22,8 +22,8 @@ Dokumen ini mencatat seluruh aset eksternal (audio, tekstur, atau model jika ada
 | `E-14 · clock_tick.wav` | freesound · (https://freesound.org/s/42139/) | CC0 1.0 | `assets/audio/sfx/` — Suara detak jam saat sisa timer senja memasuki fase kritis (vignette). |
 | `E-15 · light_flicker.wav` | freesound · (https://freesound.org/s/202612/) | CC0 1.0 | `assets/audio/sfx/` — Suara gangguan listrik berkedip saat Kunci Lobi diambil. |
 | `E-16 · jumpscare.wav` | freesound · (https://freesound.org/s/513332/) | CC0 1.0 | `assets/audio/sfx/` — Efek suara kemunculan Siluet Penunggu pada Game Over (`00:00`). |
-| `E-17 · font_judul.ttf` | Google Fonts · (https://fonts.google.com/specimen/Rubik+Wet+Paint) | SIL OFL 1.1 | `assets/textures/` — Efek suara kemunculan Siluet Penunggu pada Game Over (`00:00`). |
-| `E-18 · font_tombol.ttf` | Google Fonts · (https://fonts.google.com/specimen/Rubik+Wet+Paint) | SIL OFL 1.1 | `assets/textures/` — Efek suara kemunculan Siluet Penunggu pada Game Over (`00:00`). |
+| `E-17 · font_judul.ttf` | Google Fonts · (https://fonts.google.com/specimen/Rubik+Wet+Paint) | SIL OFL 1.1 | `assets/textures/` — Font judul utama pada layar Main Menu (`main_menu.tscn`). |
+| `E-18 · font_tombol.ttf` | Google Fonts · (https://fonts.google.com/specimen/Playfair+Display) | SIL OFL 1.1 | `assets/textures/` — Font tombol navigasi & teks overlay HUD. |
 
 ## 2. Rekap Rasio Aset
 
@@ -31,8 +31,8 @@ Dokumen ini mencatat seluruh aset eksternal (audio, tekstur, atau model jika ada
 - **Putra Suyapratama:** 5 aset Python (`python_assets/putra/`, `P-01` s.d. `P-05`) — *progres/selesai*
 - **Muhammad Rafi Ardiyansyah:** 5 aset Python (`python_assets/rafi/`, `R-01` s.d. `R-05`) — *selesai*
 - **Total Python (`P`):** 16 *(syarat minimal ≥ 5 per anggota terpenuhi)*
-- **Total Eksternal (`E`):** 16 *(3 model pendukung + 13 berkas audio)*
-- **Batas Maksimal Eksternal (`3 × P`):** 45 *(16 ≤ 45, **Terpenuhi**)*
+- **Total Eksternal (`E`):** 18 *(3 model pendukung + 13 berkas audio)*
+- **Batas Maksimal Eksternal (`3 × P`):** 45 *(18 ≤ 45, **Terpenuhi**)*
 
 ## 3. Inspirasi dan Modifikasi Desain
 
