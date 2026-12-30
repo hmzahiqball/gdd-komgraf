@@ -6,35 +6,30 @@ using LorongSenja.Player;
 namespace LorongSenja.Audio;
 
 /// <summary>
-/// Pengelola Resmi Audio Langkah 3 Permukaan, Angin Luar Taman, Detak Kritis, dan SFX (Modul 4)
-/// — Bagian Muhammad Rafi Ardiyansyah (251511051).
-/// Suara angin hanya aktif di pelataran luar (Z > 9.0) dan memudar hening saat masuk ke dalam gedung.
+/// Pengelola Audio Modul 4 berbasis Node AudioStreamPlayer — Muhammad Rafi Ardiyansyah (251511051).
 /// </summary>
 public partial class GameAudioManager : Node
 {
-    public enum SurfaceKind
-    {
-        Stone,
-        Wood,
-        Grass,
-    }
-
-    [ExportGroup("Pengaturan Volume & Batas Luar (Modul 4)")]
-    [Export] public float OutdoorAmbienceDb { get; set; } = 8.0f;
+    [ExportGroup("Pengaturan Langkah & Batas Pintu Lobi")]
     [Export] public float LobbyDoorThresholdZ { get; set; } = 9.0f;
-    [Export] public float FootstepVolumeDb { get; set; } = -9.5f;
-    [Export] public float SfxVolumeDb { get; set; } = -5.0f;
-    [Export] public float FlickerVolumeDb { get; set; } = 2.0f;
-    [Export] public float ClockTickVolumeDb { get; set; } = 0.0f;
-
-    [ExportGroup("Interval Langkah Kaki (Detik)")]
     [Export] public float WalkStepInterval { get; set; } = 0.46f;
     [Export] public float SprintStepInterval { get; set; } = 0.30f;
 
-    private const float SilentDb = -55.0f;
+    [ExportGroup("Sampel Langkah 3 Permukaan (Drag & Drop .ogg)")]
+    [Export] public AudioStream? StepWood { get; set; }
+    [Export] public AudioStream? StepStone { get; set; }
+    [Export] public AudioStream? StepGrass { get; set; }
 
-    private PlayerController? _player;
-    private LightingManager? _lightingManager;
+    [ExportGroup("Sampel SFX Interaksi & Horor (Drag & Drop)")]
+    [Export] public AudioStream? SfxDoorOpen { get; set; }
+    [Export] public AudioStream? SfxDoorLocked { get; set; }
+    [Export] public AudioStream? SfxLockerOpen { get; set; }
+    [Export] public AudioStream? SfxPaperNote { get; set; }
+    [Export] public AudioStream? SfxItemPickup { get; set; }
+    [Export] public AudioStream? SfxCardBeep { get; set; }
+    [Export] public AudioStream? SfxJumpscare { get; set; }
+
+    private const float SilentDb = -55.0f;
 
     private AudioStreamPlayer _ambiencePlayer = null!;
     private AudioStreamPlayer _footstepPlayer = null!;
@@ -42,33 +37,37 @@ public partial class GameAudioManager : Node
     private AudioStreamPlayer _flickerPlayer = null!;
     private AudioStreamPlayer _clockPlayer = null!;
 
-    private AudioStream? _stepWood;
-    private AudioStream? _stepStone;
-    private AudioStream? _stepGrass;
-    private AudioStream? _ambienceSenja;
+    private PlayerController? _player;
+    private LightingManager? _lightingManager;
 
-    private AudioStream? _sfxDoorOpen;
-    private AudioStream? _sfxDoorLocked;
-    private AudioStream? _sfxLockerOpen;
-    private AudioStream? _sfxPaperNote;
-    private AudioStream? _sfxItemPickup;
-    private AudioStream? _sfxCardBeep;
-    private AudioStream? _sfxClockTick;
-    private AudioStream? _sfxLightFlicker;
-    private AudioStream? _sfxJumpscare;
-
+    private float _outdoorTargetDb;
+    private float _baseSfxDb;
     private float _stepTimer;
-    private bool _ambienceShouldLoop;
-    private bool _flickerShouldLoop;
-    private bool _clockShouldLoop;
+    private bool _ambienceLoop;
+    private bool _flickerLoop;
+    private bool _clockLoop;
     private bool _isBlackout;
-
-    public SurfaceKind CurrentSurface { get; private set; } = SurfaceKind.Stone;
 
     public override void _Ready()
     {
-        LoadAudioStreams();
-        CreateAudioPlayers();
+        // 1. Ambil 5 node AudioStreamPlayer dari Panel Scene
+        _ambiencePlayer = GetNode<AudioStreamPlayer>("AmbiencePlayer");
+        _footstepPlayer = GetNode<AudioStreamPlayer>("FootstepPlayer");
+        _sfxPlayer = GetNode<AudioStreamPlayer>("SfxPlayer");
+        _flickerPlayer = GetNode<AudioStreamPlayer>("FlickerPlayer");
+        _clockPlayer = GetNode<AudioStreamPlayer>("ClockTickPlayer");
+
+        _outdoorTargetDb = _ambiencePlayer.VolumeDb;
+        _baseSfxDb = _sfxPlayer.VolumeDb;
+
+        // Cadangan otomatis jika ada slot Inspector yang belum sempat di-drag
+        FillFallbackStreamsIfEmpty();
+
+        // Loop otomatis untuk suara latar, lampu kedip, dan detak jam
+        _ambiencePlayer.Finished += () => { if (_ambienceLoop) _ambiencePlayer.Play(); };
+        _flickerPlayer.Finished += () => { if (_flickerLoop) _flickerPlayer.Play(); };
+        _clockPlayer.Finished += () => { if (_clockLoop) _clockPlayer.Play(); };
+
         CallDeferred(MethodName.BindSceneNodes);
     }
 
@@ -103,8 +102,8 @@ public partial class GameAudioManager : Node
             return;
         }
 
-        float horizontalSpeed = new Vector2(_player.Velocity.X, _player.Velocity.Z).Length();
-        if (horizontalSpeed < 0.45f)
+        float speed = new Vector2(_player.Velocity.X, _player.Velocity.Z).Length();
+        if (speed < 0.45f)
         {
             _stepTimer = 0.06f;
             return;
@@ -113,95 +112,82 @@ public partial class GameAudioManager : Node
         _stepTimer -= dt;
         if (_stepTimer <= 0.0f)
         {
-            CurrentSurface = DetectFloorSurface(_player);
-            PlayFootstep(CurrentSurface);
-
-            bool isSprinting = horizontalSpeed > (_player.WalkSpeed + 0.8f);
+            PlayFootstepForCurrentFloor(_player);
+            bool isSprinting = speed > (_player.WalkSpeed + 0.8f);
             _stepTimer = isSprinting ? SprintStepInterval : WalkStepInterval;
         }
     }
 
     private void UpdateOutdoorAmbience(float dt)
     {
-        if (_player is null || _ambienceSenja is null || _isBlackout || _player.HasWon)
+        if (_player is null || _ambiencePlayer.Stream is null || _isBlackout || _player.HasWon)
         {
             return;
         }
 
-        // Angin hanya terdengar ketika pemain berada di taman luar (Z > Pintu Lobi) pada awal permainan
-        bool isOutsideInGarden = _player.GlobalPosition.Z > LobbyDoorThresholdZ && !_player.HasCompletedLabTask;
-
-        if (isOutsideInGarden)
+        bool isOutside = _player.GlobalPosition.Z > LobbyDoorThresholdZ && !_player.HasCompletedLabTask;
+        if (isOutside)
         {
-            _ambienceShouldLoop = true;
-            if (_ambiencePlayer.Stream != _ambienceSenja)
-            {
-                _ambiencePlayer.Stream = _ambienceSenja;
-            }
+            _ambienceLoop = true;
             if (!_ambiencePlayer.Playing)
             {
-                _ambiencePlayer.VolumeDb = OutdoorAmbienceDb;
+                _ambiencePlayer.VolumeDb = _outdoorTargetDb;
                 _ambiencePlayer.Play();
             }
             else
             {
-                _ambiencePlayer.VolumeDb = Mathf.MoveToward(_ambiencePlayer.VolumeDb, OutdoorAmbienceDb, 40.0f * dt);
+                _ambiencePlayer.VolumeDb = Mathf.MoveToward(_ambiencePlayer.VolumeDb, _outdoorTargetDb, 40.0f * dt);
             }
         }
         else if (_ambiencePlayer.Playing)
         {
-            // Memudar halus menjadi hening begitu masuk melewati Pintu Lobi
             _ambiencePlayer.VolumeDb = Mathf.MoveToward(_ambiencePlayer.VolumeDb, SilentDb, 45.0f * dt);
             if (_ambiencePlayer.VolumeDb <= SilentDb + 0.5f)
             {
-                _ambienceShouldLoop = false;
+                _ambienceLoop = false;
                 _ambiencePlayer.Stop();
             }
         }
     }
 
-    private void LoadAudioStreams()
+    private void PlayFootstepForCurrentFloor(PlayerController player)
     {
-        _stepWood = LoadSafe("res://assets/audio/footsteps/footstep_wood.ogg");
-        _stepStone = LoadSafe("res://assets/audio/footsteps/footstep_rock.ogg");
-        _stepGrass = LoadSafe("res://assets/audio/footsteps/footstep_grass.ogg");
+        AudioStream? chosenStream = StepStone;
 
-        _ambienceSenja = LoadSafe("res://assets/audio/ambience/ambience_senja.wav");
+        Vector3 from = player.GlobalPosition + new Vector3(0.0f, 0.25f, 0.0f);
+        Vector3 to = player.GlobalPosition + new Vector3(0.0f, -0.60f, 0.0f);
+        var query = PhysicsRayQueryParameters3D.Create(from, to, collisionMask: 9);
+        query.Exclude = new Godot.Collections.Array<Rid> { player.GetRid() };
 
-        _sfxDoorOpen = LoadSafe("res://assets/audio/sfx/door_open.ogg");
-        _sfxDoorLocked = LoadSafe("res://assets/audio/sfx/door_locked.ogg");
-        _sfxLockerOpen = LoadSafe("res://assets/audio/sfx/locker_open.ogg");
-        _sfxPaperNote = LoadSafe("res://assets/audio/sfx/paper_note.ogg");
-        _sfxItemPickup = LoadSafe("res://assets/audio/sfx/item_pickup.ogg");
-        _sfxCardBeep = LoadSafe("res://assets/audio/sfx/card_beep.ogg");
-        _sfxClockTick = LoadSafe("res://assets/audio/sfx/clock_tick.wav");
-        _sfxLightFlicker = LoadSafe("res://assets/audio/sfx/light_flicker.wav")
-                           ?? LoadSafe("res://assets/audio/sfx/light_flicer.wav");
-        _sfxJumpscare = LoadSafe("res://assets/audio/sfx/jumpscare.wav");
+        var hit = player.GetWorld3D().DirectSpaceState.IntersectRay(query);
+        if (hit.Count > 0 && hit.TryGetValue("collider", out Variant col) && col.AsGodotObject() is Node floorNode)
+        {
+            if (IsInSurfaceGroup(floorNode, "Surface_Wood"))
+                chosenStream = StepWood;
+            else if (IsInSurfaceGroup(floorNode, "Surface_Grass"))
+                chosenStream = StepGrass;
+            else if (IsInSurfaceGroup(floorNode, "Surface_Stone"))
+                chosenStream = StepStone;
+        }
+
+        if (chosenStream is not null)
+        {
+            _footstepPlayer.Stream = chosenStream;
+            _footstepPlayer.PitchScale = (float)GD.RandRange(0.94, 1.06);
+            _footstepPlayer.Play();
+        }
     }
 
-    private static AudioStream? LoadSafe(string resPath)
+    private static bool IsInSurfaceGroup(Node node, string groupName)
     {
-        return ResourceLoader.Exists(resPath) ? GD.Load<AudioStream>(resPath) : null;
-    }
-
-    private void CreateAudioPlayers()
-    {
-        _ambiencePlayer = new AudioStreamPlayer { Name = "AmbiencePlayer", VolumeDb = OutdoorAmbienceDb };
-        _footstepPlayer = new AudioStreamPlayer { Name = "FootstepPlayer", VolumeDb = FootstepVolumeDb };
-        _sfxPlayer = new AudioStreamPlayer { Name = "SfxPlayer", VolumeDb = SfxVolumeDb };
-        _flickerPlayer = new AudioStreamPlayer { Name = "FlickerPlayer", VolumeDb = FlickerVolumeDb };
-        _clockPlayer = new AudioStreamPlayer { Name = "ClockTickPlayer", VolumeDb = ClockTickVolumeDb };
-
-        AddChild(_ambiencePlayer);
-        AddChild(_footstepPlayer);
-        AddChild(_sfxPlayer);
-        AddChild(_flickerPlayer);
-        AddChild(_clockPlayer);
-
-        _ambiencePlayer.Finished += () => { if (_ambienceShouldLoop) _ambiencePlayer.Play(); };
-        _flickerPlayer.Finished += () => { if (_flickerShouldLoop) _flickerPlayer.Play(); };
-        _clockPlayer.Finished += () => { if (_clockShouldLoop) _clockPlayer.Play(); };
+        Node? curr = node;
+        while (curr is not null)
+        {
+            if (curr.IsInGroup(groupName))
+                return true;
+            curr = curr.GetParent();
+        }
+        return false;
     }
 
     private void BindSceneNodes()
@@ -212,6 +198,7 @@ public partial class GameAudioManager : Node
             return;
         }
 
+        // Hapus jembatan sementara Putra agar suara tidak dobel
         Node? tempBridge = root.FindChild("AudioBridgeRafi", recursive: true, owned: false);
         if (tempBridge is not null)
         {
@@ -236,63 +223,6 @@ public partial class GameAudioManager : Node
         }
     }
 
-    private static SurfaceKind DetectFloorSurface(PlayerController player)
-    {
-        Vector3 from = player.GlobalPosition + new Vector3(0.0f, 0.25f, 0.0f);
-        Vector3 to = player.GlobalPosition + new Vector3(0.0f, -0.60f, 0.0f);
-
-        var query = PhysicsRayQueryParameters3D.Create(from, to, collisionMask: 9);
-        query.Exclude = new Godot.Collections.Array<Rid> { player.GetRid() };
-
-        var result = player.GetWorld3D().DirectSpaceState.IntersectRay(query);
-        if (result.Count > 0 && result.TryGetValue("collider", out Variant colliderVar))
-        {
-            if (colliderVar.AsGodotObject() is Node hitNode)
-            {
-                if (IsNodeInSurfaceGroup(hitNode, "Surface_Wood"))
-                    return SurfaceKind.Wood;
-                if (IsNodeInSurfaceGroup(hitNode, "Surface_Grass"))
-                    return SurfaceKind.Grass;
-                if (IsNodeInSurfaceGroup(hitNode, "Surface_Stone"))
-                    return SurfaceKind.Stone;
-            }
-        }
-
-        return SurfaceKind.Stone;
-    }
-
-    private static bool IsNodeInSurfaceGroup(Node node, string groupName)
-    {
-        Node? current = node;
-        while (current is not null)
-        {
-            if (current.IsInGroup(groupName))
-                return true;
-            current = current.GetParent();
-        }
-        return false;
-    }
-
-    private void PlayFootstep(SurfaceKind surface)
-    {
-        AudioStream? stream = surface switch
-        {
-            SurfaceKind.Wood => _stepWood,
-            SurfaceKind.Grass => _stepGrass,
-            _ => _stepStone,
-        };
-
-        if (stream is null)
-        {
-            return;
-        }
-
-        _footstepPlayer.Stream = stream;
-        _footstepPlayer.VolumeDb = FootstepVolumeDb;
-        _footstepPlayer.PitchScale = (float)GD.RandRange(0.94, 1.06);
-        _footstepPlayer.Play();
-    }
-
     private void OnLightingPhaseChanged(LightingManager.LightingPhase newPhase)
     {
         switch (newPhase)
@@ -300,12 +230,15 @@ public partial class GameAudioManager : Node
             case LightingManager.LightingPhase.Day:
             case LightingManager.LightingPhase.Sunset:
                 _isBlackout = false;
-                SetFlickerLoop(false);
+                _flickerLoop = false;
+                _flickerPlayer.Stop();
                 break;
 
             case LightingManager.LightingPhase.Climax:
                 _isBlackout = false;
-                SetFlickerLoop(true);
+                _flickerLoop = true;
+                if (_flickerPlayer.Stream is not null && !_flickerPlayer.Playing)
+                    _flickerPlayer.Play();
                 break;
 
             case LightingManager.LightingPhase.Blackout:
@@ -315,35 +248,13 @@ public partial class GameAudioManager : Node
         }
     }
 
-    private void SetFlickerLoop(bool active)
-    {
-        _flickerShouldLoop = active;
-        if (active && _sfxLightFlicker is not null)
-        {
-            _flickerPlayer.Stream = _sfxLightFlicker;
-            _flickerPlayer.VolumeDb = FlickerVolumeDb;
-            if (!_flickerPlayer.Playing)
-            {
-                _flickerPlayer.Play();
-            }
-        }
-        else
-        {
-            _flickerPlayer.Stop();
-        }
-    }
-
     public void SetCriticalTimerTicking(bool active)
     {
-        _clockShouldLoop = active;
-        if (active && _sfxClockTick is not null)
+        _clockLoop = active;
+        if (active && _clockPlayer.Stream is not null)
         {
-            _clockPlayer.Stream = _sfxClockTick;
-            _clockPlayer.VolumeDb = ClockTickVolumeDb;
             if (!_clockPlayer.Playing)
-            {
                 _clockPlayer.Play();
-            }
         }
         else
         {
@@ -355,9 +266,9 @@ public partial class GameAudioManager : Node
     {
         _isBlackout = true;
         StopAllBackgroundLoops();
-        if (_sfxJumpscare is not null)
+        if (SfxJumpscare is not null)
         {
-            _sfxPlayer.Stream = _sfxJumpscare;
+            _sfxPlayer.Stream = SfxJumpscare;
             _sfxPlayer.VolumeDb = 0.0f;
             _sfxPlayer.PitchScale = 1.0f;
             _sfxPlayer.Play();
@@ -366,9 +277,9 @@ public partial class GameAudioManager : Node
 
     public void StopAllBackgroundLoops()
     {
-        _ambienceShouldLoop = false;
-        _flickerShouldLoop = false;
-        _clockShouldLoop = false;
+        _ambienceLoop = false;
+        _flickerLoop = false;
+        _clockLoop = false;
         _ambiencePlayer.Stop();
         _flickerPlayer.Stop();
         _clockPlayer.Stop();
@@ -376,45 +287,19 @@ public partial class GameAudioManager : Node
 
     public void PlayInteractionSfx(string sfxKey)
     {
-        AudioStream? stream = null;
-        float pitch = 1.0f;
-        float volOffset = 0.0f;
-
-        switch (sfxKey)
+        (AudioStream? stream, float pitch) = sfxKey switch
         {
-            case "door_open":
-                stream = _sfxDoorOpen;
-                break;
-            case "door_locked":
-            case "card_denied":
-                stream = _sfxDoorLocked;
-                break;
-            case "card_granted":
-                stream = _sfxCardBeep;
-                break;
-            case "computer_use":
-                stream = _sfxCardBeep;
-                pitch = 1.15f;
-                break;
-            case "locker_open":
-                stream = _sfxLockerOpen;
-                break;
-            case "locker_close":
-                stream = _sfxLockerOpen;
-                pitch = 0.85f;
-                break;
-            case "paper_letter":
-                stream = _sfxPaperNote;
-                break;
-            case "item_pickup":
-                stream = _sfxItemPickup;
-                break;
-            case "lamp_toggle":
-                stream = _sfxCardBeep;
-                pitch = 1.35f;
-                volOffset = -4.0f;
-                break;
-        }
+            "door_open" => (SfxDoorOpen, 1.0f),
+            "door_locked" or "card_denied" => (SfxDoorLocked, 1.0f),
+            "card_granted" => (SfxCardBeep, 1.0f),
+            "computer_use" => (SfxCardBeep, 1.15f),
+            "locker_open" => (SfxLockerOpen, 1.0f),
+            "locker_close" => (SfxLockerOpen, 0.85f),
+            "paper_letter" => (SfxPaperNote, 1.0f),
+            "item_pickup" => (SfxItemPickup, 1.0f),
+            "lamp_toggle" => (SfxCardBeep, 1.35f),
+            _ => (null, 1.0f),
+        };
 
         if (stream is null)
         {
@@ -422,7 +307,7 @@ public partial class GameAudioManager : Node
         }
 
         _sfxPlayer.Stream = stream;
-        _sfxPlayer.VolumeDb = SfxVolumeDb + volOffset;
+        _sfxPlayer.VolumeDb = _baseSfxDb;
         _sfxPlayer.PitchScale = pitch;
         _sfxPlayer.Play();
     }
@@ -433,4 +318,25 @@ public partial class GameAudioManager : Node
         _flickerPlayer.StreamPaused = isPaused;
         _clockPlayer.StreamPaused = isPaused;
     }
+
+    private void FillFallbackStreamsIfEmpty()
+    {
+        StepWood ??= LoadSafe("res://assets/audio/footsteps/footstep_wood.ogg");
+        StepStone ??= LoadSafe("res://assets/audio/footsteps/footstep_rock.ogg");
+        StepGrass ??= LoadSafe("res://assets/audio/footsteps/footstep_grass.ogg");
+        SfxDoorOpen ??= LoadSafe("res://assets/audio/sfx/door_open.ogg");
+        SfxDoorLocked ??= LoadSafe("res://assets/audio/sfx/door_locked.ogg");
+        SfxLockerOpen ??= LoadSafe("res://assets/audio/sfx/locker_open.ogg");
+        SfxPaperNote ??= LoadSafe("res://assets/audio/sfx/paper_note.ogg");
+        SfxItemPickup ??= LoadSafe("res://assets/audio/sfx/item_pickup.ogg");
+        SfxCardBeep ??= LoadSafe("res://assets/audio/sfx/card_beep.ogg");
+        SfxJumpscare ??= LoadSafe("res://assets/audio/sfx/jumpscare.wav");
+        _ambiencePlayer.Stream ??= LoadSafe("res://assets/audio/ambience/ambience_senja.wav");
+        _flickerPlayer.Stream ??= LoadSafe("res://assets/audio/sfx/light_flicker.wav")
+                                  ?? LoadSafe("res://assets/audio/sfx/light_flicer.wav");
+        _clockPlayer.Stream ??= LoadSafe("res://assets/audio/sfx/clock_tick.wav");
+    }
+
+    private static AudioStream? LoadSafe(string path) =>
+        ResourceLoader.Exists(path) ? GD.Load<AudioStream>(path) : null;
 }
