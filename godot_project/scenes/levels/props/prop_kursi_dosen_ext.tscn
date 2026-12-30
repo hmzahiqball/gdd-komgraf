@@ -7,11 +7,6 @@ albedo_color = Color(0.5411765, 0.5647059, 0.6, 1)
 metallic = 0.75
 roughness = 0.3
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ui32p"]
-albedo_color = Color(0.5411765, 0.5647059, 0.6, 1)
-metallic = 0.75
-roughness = 0.3
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pbsg2"]
 albedo_color = Color(0.11764706, 0.1254902, 0.14117648, 1)
 roughness = 0.55
@@ -31,7 +26,6 @@ transform = Transform3D(1.6, 0, 0, 0, 1.6, 0, 0, 0, 1.6, -0.27, 0, 0.25)
 
 [node name="chairDesk(Clone)" parent="kursi_dosen_kantor" index="0" unique_id=2005917617]
 material_override = SubResource("StandardMaterial3D_ycyxi")
-surface_material_override/0 = SubResource("StandardMaterial3D_ui32p")
 
 [node name="chair" parent="kursi_dosen_kantor/chairDesk(Clone)" index="0" unique_id=199691568]
 surface_material_override/0 = SubResource("StandardMaterial3D_pbsg2")

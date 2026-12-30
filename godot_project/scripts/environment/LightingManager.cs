@@ -21,7 +21,6 @@ public partial class LightingManager : Node3D
     [ExportGroup("Referensi Node Level")]
     [Export] public WorldEnvironment? WorldEnv { get; set; }
     [Export] public DirectionalLight3D? SunLight { get; set; }
-    [Export] public Node3D? DayCeilingLights { get; set; }
     [Export] public CorridorLightFlicker? CorridorFlicker { get; set; }
     [Export] public PlayerController? Player { get; set; }
 
@@ -40,7 +39,6 @@ public partial class LightingManager : Node3D
     {
         WorldEnv ??= GetNodeOrNull<WorldEnvironment>("../WorldEnvironment");
         SunLight ??= GetNodeOrNull<DirectionalLight3D>("../DirectionalLight3D");
-        DayCeilingLights ??= GetNodeOrNull<Node3D>("../DayCeilingLights");
         CorridorFlicker ??= GetNodeOrNull<CorridorLightFlicker>("../CorridorLights");
         Player ??= GetNodeOrNull<PlayerController>("../Player");
 
@@ -87,10 +85,7 @@ public partial class LightingManager : Node3D
         }
     }
 
-    public void ApplyDayMode() => SetPhase(LightingPhase.Day);
     public void ApplySunsetMode() => SetPhase(LightingPhase.Sunset);
-    public void ApplyClimaxMode() => SetPhase(LightingPhase.Climax);
-    public void ApplyBlackoutMode() => SetPhase(LightingPhase.Blackout);
 
     public void SetPhase(LightingPhase phase)
     {
@@ -103,17 +98,16 @@ public partial class LightingManager : Node3D
                     skyTop: new Color(0.24f, 0.48f, 0.82f),
                     skyHorizon: new Color(0.72f, 0.82f, 0.94f),
                     groundHorizon: new Color(0.52f, 0.56f, 0.60f),
-                    ambientColor: new Color(0.76f, 0.80f, 0.88f),
-                    ambientEnergy: 0.68f
+                    ambientColor: new Color(0.78f, 0.81f, 0.86f),
+                    ambientEnergy: 0.56f
                 );
                 ConfigureSun(
                     visible: true,
                     rotationDeg: new Vector3(-55.0f, -45.0f, 0.0f),
-                    color: new Color(1.0f, 0.97f, 0.90f),
-                    energy: 1.25f
+                    color: new Color(0.98f, 0.98f, 1.0f),
+                    energy: 1.0f
                 );
-                SetCeilingLightsVisible(true);
-                CorridorFlicker?.SetLightsSteady(false);
+                CorridorFlicker?.SetDayWhiteLights();
                 break;
 
             case LightingPhase.Sunset:
@@ -130,7 +124,6 @@ public partial class LightingManager : Node3D
                     color: new Color(1.0f, 0.62f, 0.34f),
                     energy: 0.85f
                 );
-                SetCeilingLightsVisible(false);
                 CorridorFlicker?.SetLightsSteady(true);
                 break;
 
@@ -148,7 +141,6 @@ public partial class LightingManager : Node3D
                     color: new Color(0.88f, 0.40f, 0.22f),
                     energy: 0.35f
                 );
-                SetCeilingLightsVisible(false);
                 CorridorFlicker?.StartClimaxFlicker();
                 break;
 
@@ -166,7 +158,6 @@ public partial class LightingManager : Node3D
                     color: Colors.Black,
                     energy: 0.0f
                 );
-                SetCeilingLightsVisible(false);
                 CorridorFlicker?.SetLightsSteady(false);
                 break;
         }
@@ -230,16 +221,6 @@ public partial class LightingManager : Node3D
         SunLight.RotationDegrees = rotationDeg;
         SunLight.LightColor = color;
         SunLight.LightEnergy = energy;
-    }
-
-    private void SetCeilingLightsVisible(bool visible)
-    {
-        if (DayCeilingLights is null)
-        {
-            return;
-        }
-
-        DayCeilingLights.Visible = visible;
     }
 
     private void OnPlayerInventoryUpdated(bool hasAccessCard, bool hasLobbyKey)
