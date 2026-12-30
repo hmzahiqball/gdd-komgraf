@@ -4,7 +4,6 @@ Membentuk kursi kuliah dengan dudukan, sandaran miring, 4 kaki pipa silinder, da
 
 Penggunaan:
     blender --background --python python_assets/hilmi/kursi_kelas.py
-    blender --background --python python_assets/hilmi/kursi_kelas.py -- --preview docs/assets_list/previews/H04_kursi_kelas_blender.png
 """
 
 import math

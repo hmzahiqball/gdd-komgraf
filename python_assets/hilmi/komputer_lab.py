@@ -4,7 +4,6 @@ Membentuk monitor beremisi lembut, penyangga silinder, CPU, dan keyboard untuk L
 
 Penggunaan:
     blender --background --python python_assets/hilmi/komputer_lab.py
-    blender --background --python python_assets/hilmi/komputer_lab.py -- --preview docs/assets_list/previews/H03_komputer_lab_blender.png
 """
 
 import math

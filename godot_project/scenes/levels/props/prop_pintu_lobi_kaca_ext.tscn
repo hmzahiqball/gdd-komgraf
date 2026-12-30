@@ -1,0 +1,72 @@
+[gd_scene format=3]
+
+[ext_resource type="ArrayMesh" path="res://assets/models/external/pintu_lobi_kusen_atas.res" id="1_kusen_atas"]
+[ext_resource type="ArrayMesh" path="res://assets/models/external/pintu_lobi_daun_kiri.res" id="2_daun_kiri"]
+[ext_resource type="ArrayMesh" path="res://assets/models/external/pintu_lobi_daun_kanan.res" id="3_daun_kanan"]
+
+[sub_resource type="StandardMaterial3D" id="Mat_KacaPintuLobi"]
+transparency = 1
+albedo_color = Color(0.76, 0.87, 0.96, 0.22)
+metallic = 0.15
+roughness = 0.08
+
+[sub_resource type="BoxMesh" id="Mesh_KacaAtas"]
+material = SubResource("Mat_KacaPintuLobi")
+size = Vector3(1.62, 0.25, 0.015)
+
+[sub_resource type="BoxMesh" id="Mesh_KacaDaun"]
+material = SubResource("Mat_KacaPintuLobi")
+size = Vector3(0.68, 1.72, 0.015)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_Daun"]
+size = Vector3(0.84, 2.02, 0.12)
+
+[node name="PropPintuLobiKacaExt" type="Node3D"]
+
+[node name="KusenAtas" type="Node3D" parent="."]
+
+[node name="MeshKusenAtas" type="MeshInstance3D" parent="KusenAtas"]
+transform = Transform3D(1.163, 0, 0, 0, 1.163, 0, 0, 0, 1.163, 0, 1.16, 0)
+mesh = ExtResource("1_kusen_atas")
+
+[node name="KacaAtas" type="MeshInstance3D" parent="KusenAtas"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.18, 0)
+mesh = SubResource("Mesh_KacaAtas")
+
+[node name="DaunPintu" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.866, 0, 0)
+
+[node name="MeshDaunKiri" type="MeshInstance3D" parent="DaunPintu"]
+transform = Transform3D(1.163, 0, 0, 0, 1.163, 0, 0, 0, 1.163, 0, 1.16, 0)
+mesh = ExtResource("2_daun_kiri")
+
+[node name="KacaKiri" type="MeshInstance3D" parent="DaunPintu"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.43, 1.0, 0)
+mesh = SubResource("Mesh_KacaDaun")
+
+[node name="DoorBody" type="StaticBody3D" parent="DaunPintu"]
+collision_layer = 5
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DaunPintu/DoorBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.42, 1.01, 0)
+shape = SubResource("BoxShape3D_Daun")
+
+[node name="DaunPintuKanan" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.866, 0, 0)
+
+[node name="MeshDaunKanan" type="MeshInstance3D" parent="DaunPintuKanan"]
+transform = Transform3D(1.163, 0, 0, 0, 1.163, 0, 0, 0, 1.163, 0, 1.16, 0)
+mesh = ExtResource("3_daun_kanan")
+
+[node name="KacaKanan" type="MeshInstance3D" parent="DaunPintuKanan"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.43, 1.0, 0)
+mesh = SubResource("Mesh_KacaDaun")
+
+[node name="DoorBodyKanan" type="StaticBody3D" parent="DaunPintuKanan"]
+collision_layer = 5
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DaunPintuKanan/DoorBodyKanan"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 1.01, 0)
+shape = SubResource("BoxShape3D_Daun")

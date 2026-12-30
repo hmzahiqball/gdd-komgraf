@@ -16,6 +16,16 @@ public partial class CorridorLightFlicker : Node3D
         public float NextTickSeconds { get; set; }
     }
 
+    [ExportGroup("Cahaya Siang (Putih Lembut)")]
+    [Export] public Color DayLightColor { get; set; } = new(0.96f, 0.97f, 1.0f);
+    [Export] public Color DayBulbAlbedoColor { get; set; } = new(0.96f, 0.97f, 0.99f);
+    [Export] public float DayLightEnergy { get; set; } = 0.38f;
+    [Export] public float DayEmissionEnergy { get; set; } = 1.10f;
+
+    [ExportGroup("Cahaya Senja & Klimaks")]
+    [Export] public Color SunsetLightColor { get; set; } = new(1.0f, 0.80f, 0.45f);
+    [Export] public Color SunsetBulbAlbedoColor { get; set; } = new(1.0f, 0.93f, 0.78f);
+    [Export] public Color SunsetEmissionColor { get; set; } = new(1.0f, 0.80f, 0.40f);
     [Export] public float BaseLightEnergy { get; set; } = 1.15f;
     [Export] public float BaseEmissionEnergy { get; set; } = 4.0f;
     [Export] public float MinFlickerInterval { get; set; } = 0.05f;
@@ -64,9 +74,42 @@ public partial class CorridorLightFlicker : Node3D
         }
     }
 
+    public void SetDayWhiteLights()
+    {
+        if (_lamps.Count == 0)
+        {
+            CollectCorridorLamps();
+        }
+
+        IsFlickering = false;
+        foreach (LampUnit lamp in _lamps)
+        {
+            if (lamp.Light is not null)
+            {
+                lamp.Light.Visible = true;
+                lamp.Light.LightColor = DayLightColor;
+                lamp.Light.LightEnergy = DayLightEnergy;
+            }
+
+            if (lamp.BulbMaterial is not null)
+            {
+                lamp.BulbMaterial.AlbedoColor = DayBulbAlbedoColor;
+                lamp.BulbMaterial.EmissionEnabled = true;
+                lamp.BulbMaterial.Emission = DayLightColor;
+                lamp.BulbMaterial.EmissionEnergyMultiplier = DayEmissionEnergy;
+            }
+        }
+    }
+
     public void SetLightsSteady(bool enabled)
     {
+        if (_lamps.Count == 0)
+        {
+            CollectCorridorLamps();
+        }
+
         IsFlickering = false;
+        ApplySunsetPalette();
         float factor = enabled ? 1.0f : 0.0f;
         foreach (LampUnit lamp in _lamps)
         {
@@ -81,10 +124,28 @@ public partial class CorridorLightFlicker : Node3D
             CollectCorridorLamps();
         }
 
+        ApplySunsetPalette();
         IsFlickering = true;
         foreach (LampUnit lamp in _lamps)
         {
             lamp.NextTickSeconds = _rng.RandfRange(0.0f, MaxFlickerInterval);
+        }
+    }
+
+    private void ApplySunsetPalette()
+    {
+        foreach (LampUnit lamp in _lamps)
+        {
+            if (lamp.Light is not null)
+            {
+                lamp.Light.LightColor = SunsetLightColor;
+            }
+
+            if (lamp.BulbMaterial is not null)
+            {
+                lamp.BulbMaterial.AlbedoColor = SunsetBulbAlbedoColor;
+                lamp.BulbMaterial.Emission = SunsetEmissionColor;
+            }
         }
     }
 

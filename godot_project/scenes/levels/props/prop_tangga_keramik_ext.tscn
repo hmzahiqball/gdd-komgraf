@@ -1,0 +1,164 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://assets/models/external/tangga_terbuka.glb" id="1_tangga"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_keramik"]
+resource_name = "Mat_TanggaKeramik"
+albedo_color = Color(0.847, 0.863, 0.878, 1)
+metallic = 0.1
+roughness = 0.22
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_besi"]
+resource_name = "Mat_TanggaBesiHitam"
+albedo_color = Color(0.11, 0.118, 0.133, 1)
+metallic = 0.65
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="BoxMesh_bordes"]
+material = SubResource("StandardMaterial3D_keramik")
+size = Vector3(4.6, 0.16, 2.2)
+
+[sub_resource type="BoxMesh" id="BoxMesh_handrail"]
+material = SubResource("StandardMaterial3D_besi")
+size = Vector3(0.06, 0.06, 4.2944)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bar"]
+material = SubResource("StandardMaterial3D_besi")
+size = Vector3(0.035, 0.035, 4.2944)
+
+[sub_resource type="BoxMesh" id="BoxMesh_post"]
+material = SubResource("StandardMaterial3D_besi")
+size = Vector3(0.05, 1, 0.05)
+[sub_resource type="BoxShape3D" id="BoxShape3D_lajur"]
+size = Vector3(2, 0.12, 4.3)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_bordes"]
+size = Vector3(4.6, 0.16, 2.2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pembatas"]
+size = Vector3(0.12, 4.2, 3.8)
+
+[node name="PropTanggaKeramikExt" type="StaticBody3D" groups=["Surface_Stone"]]
+collision_layer = 9
+collision_mask = 0
+
+[node name="TanggaLajur_1" parent="." instance=ExtResource("1_tangga")]
+transform = Transform3D(0, 0, -2.53165, 0, 1.49307, 0, 2.0839, 0, 0, -2.15, 0, 0)
+
+[node name="stairsOpen(Clone)" parent="TanggaLajur_1" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_keramik")
+
+[node name="Group" parent="TanggaLajur_1/stairsOpen(Clone)" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.395, 0.02, 0, -0.65)
+surface_material_override/0 = SubResource("StandardMaterial3D_besi")
+surface_material_override/1 = SubResource("StandardMaterial3D_besi")
+
+[node name="Group2" parent="TanggaLajur_1/stairsOpen(Clone)" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.395, 0.02, 0, -0.08)
+surface_material_override/0 = SubResource("StandardMaterial3D_besi")
+surface_material_override/1 = SubResource("StandardMaterial3D_besi")
+
+[node name="TanggaLajur_2" parent="." instance=ExtResource("1_tangga")]
+transform = Transform3D(0, 0, 2.53165, 0, 1.49307, 0, -2.0839, 0, 0, 2.15, 2, 3.8)
+
+[node name="stairsOpen(Clone)" parent="TanggaLajur_2" index="0"]
+surface_material_override/0 = SubResource("StandardMaterial3D_keramik")
+
+[node name="Group" parent="TanggaLajur_2/stairsOpen(Clone)" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.395, 0.02, 0, -0.65)
+surface_material_override/0 = SubResource("StandardMaterial3D_besi")
+surface_material_override/1 = SubResource("StandardMaterial3D_besi")
+
+[node name="Group2" parent="TanggaLajur_2/stairsOpen(Clone)" index="1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.395, 0.02, 0, -0.08)
+surface_material_override/0 = SubResource("StandardMaterial3D_besi")
+surface_material_override/1 = SubResource("StandardMaterial3D_besi")
+
+[node name="BordesKeramik" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.92, 4.9)
+mesh = SubResource("BoxMesh_bordes")
+
+[node name="Railing" type="Node3D" parent="."]
+
+[node name="Lajur1_Handrail" type="MeshInstance3D" parent="Railing"]
+transform = Transform3D(1, 0, 0, 0, 0.88487, 0.46574, 0, -0.46574, 0.88487, -0.2, 2, 1.9)
+mesh = SubResource("BoxMesh_handrail")
+
+[node name="Lajur1_Bar1" type="MeshInstance3D" parent="Railing"]
+transform = Transform3D(1, 0, 0, 0, 0.88487, 0.46574, 0, -0.46574, 0.88487, -0.2, 1.75, 1.9)
+mesh = SubResource("BoxMesh_bar")
+
+[node name="Lajur1_Bar2" type="MeshInstance3D" parent="Railing"]
+transform = Transform3D(1, 0, 0, 0, 0.88487, 0.46574, 0, -0.46574, 0.88487, -0.2, 1.45, 1.9)
+mesh = SubResource("BoxMesh_bar")
+
+[node name="Lajur1_Tiang1" type="MeshInstance3D" parent="Railing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.60526, 0.2)
+mesh = SubResource("BoxMesh_post")
+
+[node name="Lajur1_Tiang2" type="MeshInstance3D" parent="Railing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 1.05263, 1.05)
+mesh = SubResource("BoxMesh_post")
+
+[node name="Lajur1_Tiang3" type="MeshInstance3D" parent="Railing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 1.5, 1.9)
+mesh = SubResource("BoxMesh_post")
+
+[node name="Lajur1_Tiang4" type="MeshInstance3D" parent="Railing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 1.94737, 2.75)
+mesh = SubResource("BoxMesh_post")
+
+[node name="Lajur1_Tiang5" type="MeshInstance3D" parent="Railing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 2.39474, 3.6)
+mesh = SubResource("BoxMesh_post")
+
+[node name="Lajur2_Handrail" type="MeshInstance3D" parent="Railing"]
+transform = Transform3D(1, 0, 0, 0, 0.88487, -0.46574, 0, 0.46574, 0.88487, 0.2, 4, 1.9)
+mesh = SubResource("BoxMesh_handrail")
+
+[node name="Lajur2_Bar1" type="MeshInstance3D" parent="Railing"]
+transform = Transform3D(1, 0, 0, 0, 0.88487, -0.46574, 0, 0.46574, 0.88487, 0.2, 3.75, 1.9)
+mesh = SubResource("BoxMesh_bar")
+
+[node name="Lajur2_Bar2" type="MeshInstance3D" parent="Railing"]
+transform = Transform3D(1, 0, 0, 0, 0.88487, -0.46574, 0, 0.46574, 0.88487, 0.2, 3.45, 1.9)
+mesh = SubResource("BoxMesh_bar")
+
+[node name="Lajur2_Tiang1" type="MeshInstance3D" parent="Railing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 4.39474, 0.2)
+mesh = SubResource("BoxMesh_post")
+
+[node name="Lajur2_Tiang2" type="MeshInstance3D" parent="Railing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 3.94737, 1.05)
+mesh = SubResource("BoxMesh_post")
+
+[node name="Lajur2_Tiang3" type="MeshInstance3D" parent="Railing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 3.5, 1.9)
+mesh = SubResource("BoxMesh_post")
+
+[node name="Lajur2_Tiang4" type="MeshInstance3D" parent="Railing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 3.05263, 2.75)
+mesh = SubResource("BoxMesh_post")
+
+[node name="Lajur2_Tiang5" type="MeshInstance3D" parent="Railing"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 2.60526, 3.6)
+mesh = SubResource("BoxMesh_post")
+
+[node name="Collider_Lajur1" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.88487, 0.46574, 0, -0.46574, 0.88487, -1.15, 0.98, 1.9)
+shape = SubResource("BoxShape3D_lajur")
+
+[node name="Collider_Bordes" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.92, 4.9)
+shape = SubResource("BoxShape3D_bordes")
+
+[node name="Collider_Lajur2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.88487, -0.46574, 0, 0.46574, 0.88487, 1.15, 2.98, 1.9)
+shape = SubResource("BoxShape3D_lajur")
+
+[node name="Collider_PembatasTengah" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.1, 1.9)
+shape = SubResource("BoxShape3D_pembatas")
+
+[editable path="TanggaLajur_1"]
+[editable path="TanggaLajur_2"]

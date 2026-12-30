@@ -4,7 +4,6 @@ Membentuk meja kayu kontras untuk Ruang Kelas (tempat Kartu Akses) dan Ruang Sta
 
 Penggunaan:
     blender --background --python python_assets/hilmi/meja_dosen.py
-    blender --background --python python_assets/hilmi/meja_dosen.py -- --preview docs/assets_list/previews/H02_meja_dosen_blender.png
 """
 
 import os

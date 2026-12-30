@@ -25,6 +25,7 @@ public partial class InteractableDoor : Node3D, IInteractable
 
     [ExportGroup("Animasi Daun Pintu")]
     [Export] public NodePath DoorLeafPath { get; set; } = new("DaunPintu");
+    [Export] public NodePath? SecondDoorLeafPath { get; set; }
     [Export] public float ClosedAngleDegrees { get; set; } = 0.0f;
     [Export] public float OpenAngleDegrees { get; set; } = 90.0f;
     [Export] public float OpenSpeed { get; set; } = 5.5f;
@@ -38,6 +39,7 @@ public partial class InteractableDoor : Node3D, IInteractable
     public bool IsLocked { get; private set; }
 
     private Node3D? _doorLeaf;
+    private Node3D? _secondDoorLeaf;
     private CardReaderPanel? _linkedPanel;
     private float _targetAngleRad;
 
@@ -45,6 +47,15 @@ public partial class InteractableDoor : Node3D, IInteractable
     {
         _doorLeaf = GetNodeOrNull<Node3D>(DoorLeafPath)
             ?? FindChild("DaunPintu", recursive: true, owned: false) as Node3D;
+
+        if (SecondDoorLeafPath is not null && !SecondDoorLeafPath.IsEmpty)
+        {
+            _secondDoorLeaf = GetNodeOrNull<Node3D>(SecondDoorLeafPath);
+        }
+        else
+        {
+            _secondDoorLeaf = FindChild("DaunPintuKanan", recursive: true, owned: false) as Node3D;
+        }
 
         if (LinkedPanelPath is not null && !LinkedPanelPath.IsEmpty)
         {
@@ -61,20 +72,36 @@ public partial class InteractableDoor : Node3D, IInteractable
             rot.Y = _targetAngleRad;
             _doorLeaf.Rotation = rot;
         }
+
+        if (_secondDoorLeaf is not null)
+        {
+            Vector3 rot = _secondDoorLeaf.Rotation;
+            rot.Y = -_targetAngleRad;
+            _secondDoorLeaf.Rotation = rot;
+        }
     }
 
     public override void _Process(double delta)
     {
-        if (_doorLeaf is null)
+        if (_doorLeaf is not null)
         {
-            return;
+            Vector3 rot = _doorLeaf.Rotation;
+            if (!Mathf.IsEqualApprox(rot.Y, _targetAngleRad, 0.002f))
+            {
+                rot.Y = Mathf.LerpAngle(rot.Y, _targetAngleRad, Mathf.Clamp((float)delta * OpenSpeed, 0.0f, 1.0f));
+                _doorLeaf.Rotation = rot;
+            }
         }
 
-        Vector3 rot = _doorLeaf.Rotation;
-        if (!Mathf.IsEqualApprox(rot.Y, _targetAngleRad, 0.002f))
+        if (_secondDoorLeaf is not null)
         {
-            rot.Y = Mathf.LerpAngle(rot.Y, _targetAngleRad, Mathf.Clamp((float)delta * OpenSpeed, 0.0f, 1.0f));
-            _doorLeaf.Rotation = rot;
+            float mirrorTarget = -_targetAngleRad;
+            Vector3 rot = _secondDoorLeaf.Rotation;
+            if (!Mathf.IsEqualApprox(rot.Y, mirrorTarget, 0.002f))
+            {
+                rot.Y = Mathf.LerpAngle(rot.Y, mirrorTarget, Mathf.Clamp((float)delta * OpenSpeed, 0.0f, 1.0f));
+                _secondDoorLeaf.Rotation = rot;
+            }
         }
     }
 
@@ -224,6 +251,13 @@ public partial class InteractableDoor : Node3D, IInteractable
             Vector3 rot = _doorLeaf.Rotation;
             rot.Y = _targetAngleRad;
             _doorLeaf.Rotation = rot;
+        }
+
+        if (instant && _secondDoorLeaf is not null)
+        {
+            Vector3 rot = _secondDoorLeaf.Rotation;
+            rot.Y = -_targetAngleRad;
+            _secondDoorLeaf.Rotation = rot;
         }
     }
 }

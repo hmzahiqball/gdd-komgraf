@@ -11,7 +11,7 @@ namespace LorongSenja.Audio;
 public partial class GameAudioManager : Node
 {
     [ExportGroup("Pengaturan Langkah & Batas Pintu Lobi")]
-    [Export] public float LobbyDoorThresholdZ { get; set; } = 9.0f;
+    [Export] public float LobbyDoorThresholdZ { get; set; } = 11.3f;
     [Export] public float WalkStepInterval { get; set; } = 0.46f;
     [Export] public float SprintStepInterval { get; set; } = 0.30f;
 

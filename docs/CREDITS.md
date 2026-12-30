@@ -24,15 +24,17 @@ Dokumen ini mencatat seluruh aset eksternal (audio, tekstur, atau model jika ada
 | `E-16 · jumpscare.wav` | freesound · (https://freesound.org/s/513332/) | CC0 1.0 | `assets/audio/sfx/` — Efek suara kemunculan Siluet Penunggu pada Game Over (`00:00`). |
 | `E-17 · font_judul.ttf` | Google Fonts · (https://fonts.google.com/specimen/Rubik+Wet+Paint) | SIL OFL 1.1 | `assets/textures/` — Font judul utama pada layar Main Menu (`main_menu.tscn`). |
 | `E-18 · font_tombol.ttf` | Google Fonts · (https://fonts.google.com/specimen/Playfair+Display) | SIL OFL 1.1 | `assets/textures/` — Font tombol navigasi & teks overlay HUD. |
+| `E-19 · tangga_terbuka.glb` | Kenney · *Furniture Kit* (https://kenney.nl/assets/furniture-kit) | CC0 1.0 (Domain Publik) | `assets/models/external/` — Dari `stairsOpen.glb`, diubah material anak tangga keramik & railing besi pada `prop_tangga_keramik_ext.tscn` (Hilmi). |
+| `E-20 · pintu_lobi_*.res` | Sketchfab / Aset Pintu Kaca Ganda (CC / Bebas Pakai) | CC / Bebas Pakai | `assets/models/external/` — Dipisah menjadi kusen atas & 2 daun pintu ayun dua arah pada `prop_pintu_lobi_kaca_ext.tscn` (Hilmi). |
 
 ## 2. Rekap Rasio Aset
 
 - **Hilmi Kautsar:** 6 aset Python (`python_assets/hilmi/`, `H-01` s.d. `H-06`) — *selesai*
-- **Putra Suyapratama:** 5 aset Python (`python_assets/putra/`, `P-01` s.d. `P-05`) — *progres/selesai*
+- **Putra Suyapratama:** 5 aset Python (`python_assets/putra/`, `P-01` s.d. `P-05`) — *selesai*
 - **Muhammad Rafi Ardiyansyah:** 5 aset Python (`python_assets/rafi/`, `R-01` s.d. `R-05`) — *selesai*
 - **Total Python (`P`):** 16 *(syarat minimal ≥ 5 per anggota terpenuhi)*
-- **Total Eksternal (`E`):** 18 *(3 model pendukung + 13 berkas audio)*
-- **Batas Maksimal Eksternal (`3 × P`):** 45 *(18 ≤ 45, **Terpenuhi**)*
+- **Total Eksternal (`E`):** 20 *(5 model pendukung + 13 berkas audio + 2 font)*
+- **Batas Maksimal Eksternal (`3 × P`):** 48 *(20 ≤ 48, **Terpenuhi**)*
 
 ## 3. Inspirasi dan Modifikasi Desain
 
